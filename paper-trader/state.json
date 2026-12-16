@@ -2247,19 +2247,24 @@
    "first_seen": "2026-12-16T08:13:27-05:00",
    "result": "skipped:not_new",
    "symbol": "POD"
+  },
+  "FZzJ9iV7qP2X4nyCCE3oR8ay4ZzqDRsj6oyzarRjpump": {
+   "first_seen": "2026-12-16T08:33:27-05:00",
+   "result": "skipped:not_new|liquidity_under_10k|top10_over_30",
+   "symbol": "GIWAdex"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 119,
-  "scanned": 322,
-  "skipped": 294,
+  "cycles": 120,
+  "scanned": 323,
+  "skipped": 295,
   "skip_reasons": {
-   "liquidity_under_10k": 217,
-   "top10_over_30": 68,
+   "liquidity_under_10k": 218,
+   "top10_over_30": 69,
    "rugcheck_danger": 68,
    "lp_not_locked": 15,
-   "not_new": 96,
+   "not_new": 97,
    "lp_lock_unknown": 2,
    "no_price": 13,
    "no_pair_data": 12,
@@ -2272,5 +2277,5 @@
   "rugs": 0,
   "wins": 7
  },
- "last_cycle": "2026-12-16T08:28:25-05:00"
+ "last_cycle": "2026-12-16T08:33:27-05:00"
 }
