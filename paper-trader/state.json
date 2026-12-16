@@ -1905,24 +1905,36 @@
    "first_seen": "2026-12-15T23:12:40-05:00",
    "result": "skipped:not_new|liquidity_under_10k",
    "symbol": "fade"
+  },
+  "4MK5fnyijNkPhWPgPzjz1qYnuUtcuN1TgdfLePT1pump": {
+   "first_seen": "2026-12-15T23:42:41-05:00",
+   "result": "skipped:liquidity_under_10k",
+   "symbol": "MOTION"
+  },
+  "CacK7Whp7tomTrmFpkeuUfx2BZ1kjhH2atnfnbq9pump": {
+   "first_seen": "2026-12-15T23:42:42-05:00",
+   "result": "skipped:liquidity_under_10k",
+   "symbol": "2AGENTS"
+  },
+  "CdUiCizQ1SZpWRdyexaYhDd3TvDCEKMHTADZ5osKRAis": {
+   "first_seen": "2026-12-15T23:42:42-05:00",
+   "result": "skipped:no_pair_data"
   }
  },
- "pending_no_pair": {
-  "CdUiCizQ1SZpWRdyexaYhDd3TvDCEKMHTADZ5osKRAis": 1797392479.7595978
- },
+ "pending_no_pair": {},
  "counters": {
-  "cycles": 47,
-  "scanned": 270,
-  "skipped": 245,
+  "cycles": 48,
+  "scanned": 273,
+  "skipped": 248,
   "skip_reasons": {
-   "liquidity_under_10k": 180,
+   "liquidity_under_10k": 182,
    "top10_over_30": 58,
    "rugcheck_danger": 62,
    "lp_not_locked": 15,
    "not_new": 88,
    "lp_lock_unknown": 1,
    "no_price": 11,
-   "no_pair_data": 10,
+   "no_pair_data": 11,
    "no_created_time": 1,
    "mint_authority": 1
   },
@@ -1932,5 +1944,5 @@
   "rugs": 0,
   "wins": 7
  },
- "last_cycle": "2026-12-15T23:37:40-05:00"
+ "last_cycle": "2026-12-15T23:42:42-05:00"
 }
