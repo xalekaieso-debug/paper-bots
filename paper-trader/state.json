@@ -587,23 +587,42 @@
    "first_seen": "2026-12-16T13:02:04-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
    "symbol": "SPEND"
+  },
+  "FhkiWnxbiaapADPkcAaYNv68w8x7tLtghy7Jdqjvpump": {
+   "first_seen": "2026-12-16T13:22:03-05:00",
+   "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k|top10_over_30",
+   "symbol": "VLX"
+  },
+  "7TQR99HRSvHBV5eqW57AMFjmtEch28bxuzuKAcasQo5c": {
+   "first_seen": "2026-12-16T13:22:04-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k|top10_over_30|lp_lock_unknown|rugcheck_danger",
+   "symbol": "Blanda"
+  },
+  "F1r5AqRj8bJyzM4nUZpVBH1JQT8ToR4Rvjj2YwxHmoon": {
+   "first_seen": "2026-12-16T13:22:05-05:00",
+   "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k|top10_over_30",
+   "symbol": "ONELOVE"
   }
  },
- "pending_no_pair": {},
+ "pending_no_pair": {
+  "2ApypKi6n2XBEa79RYuA2ftf3DuuY5zinKTBTBPpNB1D": 1797445324.7542732,
+  "Hmr6c9ACdsWpf4iBbpjtAac6oSzKzzsLppaPC4H2agen": 1797445324.7542756
+ },
  "counters": {
-  "cycles": 44,
-  "scanned": 93,
-  "skipped": 89,
+  "cycles": 45,
+  "scanned": 96,
+  "skipped": 92,
   "skip_reasons": {
-   "liquidity_under_10k": 60,
-   "volume_1h_under_80k": 84,
-   "top10_over_30": 29,
+   "liquidity_under_10k": 63,
+   "volume_1h_under_80k": 87,
+   "top10_over_30": 32,
    "no_price": 6,
    "lp_not_locked": 4,
-   "rugcheck_danger": 18,
-   "not_new": 40,
+   "rugcheck_danger": 19,
+   "not_new": 42,
    "no_created_time": 1,
-   "no_pair_data": 3
+   "no_pair_data": 3,
+   "lp_lock_unknown": 1
   },
   "passed_not_bought": 0,
   "buys": 4,
@@ -611,5 +630,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T13:17:01-05:00"
+ "last_cycle": "2026-12-16T13:22:05-05:00"
 }
