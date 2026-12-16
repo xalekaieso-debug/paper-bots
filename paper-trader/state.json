@@ -13,9 +13,9 @@
    "entry_price": 0.000163812,
    "amount_usd": 4.0,
    "qty": 24418.235538300003,
-   "last_price": 0.000219,
-   "last_liq": 28702.34,
-   "last_seen_epoch": 1797452538.858193,
+   "last_price": 0.0001741,
+   "last_liq": 25493.31,
+   "last_seen_epoch": 1797452838.9771073,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 26.04435702368338,
@@ -924,21 +924,31 @@
    "first_seen": "2026-12-16T15:22:22-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
    "symbol": "BAND"
+  },
+  "HEz6PS8v81JtPKihqvLoh1Ex9zEEbFtCUDVHs23zpump": {
+   "first_seen": "2026-12-16T15:27:22-05:00",
+   "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k|top10_over_30",
+   "symbol": "Pigger"
+  },
+  "GjmXaGCZBZgQPXPGvfAtwRQX3iW9GW3EUdy3uZzypump": {
+   "first_seen": "2026-12-16T15:27:23-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "CATEMAS"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 70,
-  "scanned": 126,
-  "skipped": 116,
+  "cycles": 71,
+  "scanned": 128,
+  "skipped": 118,
   "skip_reasons": {
-   "liquidity_under_10k": 78,
-   "volume_1h_under_80k": 105,
-   "top10_over_30": 38,
+   "liquidity_under_10k": 80,
+   "volume_1h_under_80k": 107,
+   "top10_over_30": 39,
    "no_price": 6,
    "lp_not_locked": 7,
    "rugcheck_danger": 23,
-   "not_new": 48,
+   "not_new": 49,
    "no_created_time": 1,
    "no_pair_data": 5,
    "lp_lock_unknown": 1
@@ -949,5 +959,5 @@
   "rugs": 0,
   "wins": 4
  },
- "last_cycle": "2026-12-16T15:22:22-05:00"
+ "last_cycle": "2026-12-16T15:27:23-05:00"
 }
