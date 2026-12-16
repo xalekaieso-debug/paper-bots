@@ -13,9 +13,9 @@
    "entry_price": 7.84584e-05,
    "amount_usd": 4.0,
    "qty": 50982.43145412091,
-   "last_price": 0.0001185,
-   "last_liq": 20711.59,
-   "last_seen_epoch": 1797437819.9789553,
+   "last_price": 0.0001206,
+   "last_liq": 20915.31,
+   "last_seen_epoch": 1797438119.518765,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 3.02298632362265,
@@ -427,18 +427,28 @@
    "first_seen": "2026-12-16T11:12:05-05:00",
    "result": "bought",
    "symbol": "ONPAPER"
+  },
+  "HYi3Kg8mBRXxu4sFKB5mVFPbia3NJbgPE9a1bzPApump": {
+   "first_seen": "2026-12-16T11:22:03-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "AGEN/V2"
+  },
+  "DGNqUqWshGKqxXaQ6cxS7gvDDSTUwpesKa1dbaCwZkht": {
+   "first_seen": "2026-12-16T11:22:04-05:00",
+   "result": "skipped:volume_1h_under_80k",
+   "symbol": "MUSK"
   }
  },
  "pending_no_pair": {
   "7mcAx4zqaMSF4h9tpREHwKWFHzPaHb5WtaUsWsyRbnum": 1797434823.1216512
  },
  "counters": {
-  "cycles": 20,
-  "scanned": 74,
-  "skipped": 72,
+  "cycles": 21,
+  "scanned": 76,
+  "skipped": 74,
   "skip_reasons": {
-   "liquidity_under_10k": 48,
-   "volume_1h_under_80k": 69,
+   "liquidity_under_10k": 49,
+   "volume_1h_under_80k": 71,
    "top10_over_30": 26,
    "no_price": 4,
    "lp_not_locked": 2,
@@ -453,5 +463,5 @@
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-16T11:17:02-05:00"
+ "last_cycle": "2026-12-16T11:22:04-05:00"
 }
