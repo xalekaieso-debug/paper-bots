@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: paper-trader
@@ -27,3 +28,8 @@ jobs:
         env:
           TZ: America/New_York
         run: bash .github/scripts/loop.sh paper-trader 300 python3 trader.py --once
+      - name: start the next loop
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run paper-trader.yml --ref main -R ${{ github.repository }}
