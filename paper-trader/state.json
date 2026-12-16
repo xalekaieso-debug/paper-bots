@@ -2067,17 +2067,22 @@
    "first_seen": "2026-12-16T04:02:41-05:00",
    "result": "skipped:no_created_time|liquidity_under_10k",
    "symbol": "BAG"
+  },
+  "4W1GkTQSZHNuJjGe7YCMM6Z8VuAShb86BaWsur6bpump": {
+   "first_seen": "2026-12-16T04:22:41-05:00",
+   "result": "skipped:liquidity_under_10k",
+   "symbol": "Miu"
   }
  },
  "pending_no_pair": {
   "8ATYw5PXLsfJE3KmXzn7P7n3tdkxte7L1QNa8LfZzeNz": 1797411159.857594
  },
  "counters": {
-  "cycles": 103,
-  "scanned": 297,
-  "skipped": 271,
+  "cycles": 104,
+  "scanned": 298,
+  "skipped": 272,
   "skip_reasons": {
-   "liquidity_under_10k": 200,
+   "liquidity_under_10k": 201,
    "top10_over_30": 62,
    "rugcheck_danger": 65,
    "lp_not_locked": 15,
@@ -2094,5 +2099,5 @@
   "rugs": 0,
   "wins": 7
  },
- "last_cycle": "2026-12-16T04:17:40-05:00"
+ "last_cycle": "2026-12-16T04:22:41-05:00"
 }
