@@ -13,9 +13,9 @@
    "entry_price": 0.00012464399999999998,
    "amount_usd": 4.0,
    "qty": 32091.39629665287,
-   "last_price": 0.0001586,
-   "last_liq": 24460.46,
-   "last_seen_epoch": 1797448919.9471128,
+   "last_price": 0.0001468,
+   "last_liq": 23471.78,
+   "last_seen_epoch": 1797449219.5020828,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 14.800721039785318,
@@ -746,26 +746,41 @@
    "first_seen": "2026-12-16T14:22:03-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k|lp_not_locked|rugcheck_danger",
    "symbol": "FAIRWAY"
+  },
+  "3bPGJoV7deu27yS7wJ78szze3PYcoKs9E7qg2rHspump": {
+   "first_seen": "2026-12-16T14:27:03-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "CADET"
+  },
+  "nti5rQLTGsoxTLGzQq4eyvBFZ8bGxX12yFYQbuMpump": {
+   "first_seen": "2026-12-16T14:27:04-05:00",
+   "result": "skipped:not_new",
+   "symbol": "MCU"
+  },
+  "2ApypKi6n2XBEa79RYuA2ftf3DuuY5zinKTBTBPpNB1D": {
+   "first_seen": "2026-12-16T14:27:04-05:00",
+   "result": "skipped:no_pair_data"
+  },
+  "Hmr6c9ACdsWpf4iBbpjtAac6oSzKzzsLppaPC4H2agen": {
+   "first_seen": "2026-12-16T14:27:04-05:00",
+   "result": "skipped:no_pair_data"
   }
  },
- "pending_no_pair": {
-  "2ApypKi6n2XBEa79RYuA2ftf3DuuY5zinKTBTBPpNB1D": 1797445324.7542732,
-  "Hmr6c9ACdsWpf4iBbpjtAac6oSzKzzsLppaPC4H2agen": 1797445324.7542756
- },
+ "pending_no_pair": {},
  "counters": {
-  "cycles": 57,
-  "scanned": 108,
-  "skipped": 101,
+  "cycles": 58,
+  "scanned": 112,
+  "skipped": 105,
   "skip_reasons": {
-   "liquidity_under_10k": 70,
-   "volume_1h_under_80k": 95,
+   "liquidity_under_10k": 71,
+   "volume_1h_under_80k": 96,
    "top10_over_30": 33,
    "no_price": 6,
    "lp_not_locked": 6,
    "rugcheck_danger": 22,
-   "not_new": 44,
+   "not_new": 45,
    "no_created_time": 1,
-   "no_pair_data": 3,
+   "no_pair_data": 5,
    "lp_lock_unknown": 1
   },
   "passed_not_bought": 0,
@@ -774,5 +789,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T14:22:03-05:00"
+ "last_cycle": "2026-12-16T14:27:04-05:00"
 }
