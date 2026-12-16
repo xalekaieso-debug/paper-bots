@@ -1,8 +1,32 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 25.8983204960219,
- "open_positions": [],
+ "cash": 21.8983204960219,
+ "open_positions": [
+  {
+   "mint": "EJoG4mp1UFo5aaiuuW8Y9MVHgNYbPReqd7fUanNZpump",
+   "symbol": "AI",
+   "pair": "HRWV3YToPFJkMrVrFbZ8DXSpHz1BM8ZZtQgaKVUyXK3g",
+   "buy_time": "2026-12-16T14:12:03-05:00",
+   "buy_epoch": 1797448323.3484738,
+   "market_price_at_buy": 0.0001222,
+   "entry_price": 0.00012464399999999998,
+   "amount_usd": 4.0,
+   "qty": 32091.39629665287,
+   "last_price": 0.0001222,
+   "last_liq": 21207.45,
+   "last_seen_epoch": 1797448323.348475,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 14.800721039785318,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.17396412109375,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 311691.68,
+    "liq": 21207.45
+   }
+  }
+ ],
  "closed_trades": [
   {
    "mint": "BR8R9S2psoJehA5DRDQqcYsjH8j5dtcuxADqvmFpump",
@@ -707,6 +731,11 @@
    "first_seen": "2026-12-16T14:02:04-05:00",
    "result": "skipped:volume_1h_under_80k",
    "symbol": "SANTA"
+  },
+  "EJoG4mp1UFo5aaiuuW8Y9MVHgNYbPReqd7fUanNZpump": {
+   "first_seen": "2026-12-16T14:12:03-05:00",
+   "result": "bought",
+   "symbol": "AI"
   }
  },
  "pending_no_pair": {
@@ -714,8 +743,8 @@
   "Hmr6c9ACdsWpf4iBbpjtAac6oSzKzzsLppaPC4H2agen": 1797445324.7542756
  },
  "counters": {
-  "cycles": 54,
-  "scanned": 105,
+  "cycles": 55,
+  "scanned": 106,
   "skipped": 99,
   "skip_reasons": {
    "liquidity_under_10k": 69,
@@ -730,10 +759,10 @@
    "lp_lock_unknown": 1
   },
   "passed_not_bought": 0,
-  "buys": 6,
+  "buys": 7,
   "sells": 6,
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T14:07:02-05:00"
+ "last_cycle": "2026-12-16T14:12:03-05:00"
 }
