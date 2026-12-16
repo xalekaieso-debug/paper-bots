@@ -1,7 +1,7 @@
 {
  "start_time": "2026-12-14T23:06:04-05:00",
  "start_bankroll": 40.0,
- "cash": 18.19042209160026,
+ "cash": 20.78667481491181,
  "open_positions": [
   {
    "mint": "79ubShUkQFqNmGycif7CfVekAHXjDv2KHx3HFD6Hpump",
@@ -13,35 +13,14 @@
    "entry_price": 3.0365400000000002e-05,
    "amount_usd": 4.0,
    "qty": 131728.87562818205,
-   "last_price": 2.623e-05,
-   "last_liq": 9328.88,
-   "last_seen_epoch": 1797423802.933073,
+   "last_price": 2.23e-05,
+   "last_liq": 8594.9,
+   "last_seen_epoch": 1797424102.47206,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 21.68753858045352,
     "lp_locked_pct": 100.0,
     "age_h": 0.2791237761094835,
-    "market_type": "pump_fun_amm"
-   }
-  },
-  {
-   "mint": "7iPC3r6vN5f7VDvYYziD7oQcuW6PJpaTEWSq5ruzETCH",
-   "symbol": "BDOG",
-   "pair": "ABe5zqfPSJwjB2pYzAvNDAcHQiJRiCTirnpiXUhxrB6z",
-   "buy_time": "2026-12-16T07:18:33-05:00",
-   "buy_epoch": 1797423513.7690852,
-   "market_price_at_buy": 3.6e-05,
-   "entry_price": 3.672e-05,
-   "amount_usd": 4.0,
-   "qty": 108932.46187363834,
-   "last_price": 3.27e-05,
-   "last_liq": 14165.16,
-   "last_seen_epoch": 1797423803.3797703,
-   "miss_count": 0,
-   "details": {
-    "top10_ex_pools": 25.500604307772047,
-    "lp_locked_pct": 100.0,
-    "age_h": 1.1427063212076822,
     "market_type": "pump_fun_amm"
    }
   }
@@ -632,6 +611,34 @@
    "proceeds_usd": 2.595030633829831,
    "pnl_usd": -1.4049693661701692,
    "pnl_pct": -35.12423415425423,
+   "exit_reason": "stop_loss",
+   "rug": false
+  },
+  {
+   "mint": "7iPC3r6vN5f7VDvYYziD7oQcuW6PJpaTEWSq5ruzETCH",
+   "symbol": "BDOG",
+   "pair": "ABe5zqfPSJwjB2pYzAvNDAcHQiJRiCTirnpiXUhxrB6z",
+   "buy_time": "2026-12-16T07:18:33-05:00",
+   "buy_epoch": 1797423513.7690852,
+   "market_price_at_buy": 3.6e-05,
+   "entry_price": 3.672e-05,
+   "amount_usd": 4.0,
+   "qty": 108932.46187363834,
+   "last_price": 2.432e-05,
+   "last_liq": 11998.43,
+   "last_seen_epoch": 1797424102.9211612,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 25.500604307772047,
+    "lp_locked_pct": 100.0,
+    "age_h": 1.1427063212076822,
+    "market_type": "pump_fun_amm"
+   },
+   "sell_time": "2026-12-16T07:28:22-05:00",
+   "exit_price": 2.432e-05,
+   "proceeds_usd": 2.596252723311547,
+   "pnl_usd": -1.4037472766884531,
+   "pnl_pct": -35.09368191721133,
    "exit_reason": "stop_loss",
    "rug": false
   }
@@ -2193,7 +2200,7 @@
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 106,
+  "cycles": 107,
   "scanned": 313,
   "skipped": 285,
   "skip_reasons": {
@@ -2210,9 +2217,9 @@
   },
   "passed_not_bought": 5,
   "buys": 23,
-  "sells": 21,
+  "sells": 22,
   "rugs": 0,
   "wins": 7
  },
- "last_cycle": "2026-12-16T07:23:25-05:00"
+ "last_cycle": "2026-12-16T07:28:24-05:00"
 }
