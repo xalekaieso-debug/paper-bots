@@ -13,9 +13,9 @@
    "entry_price": 3.0365400000000002e-05,
    "amount_usd": 4.0,
    "qty": 131728.87562818205,
-   "last_price": 2.23e-05,
-   "last_liq": 8594.9,
-   "last_seen_epoch": 1797424102.47206,
+   "last_price": 2.409e-05,
+   "last_liq": 8981.65,
+   "last_seen_epoch": 1797424402.6681163,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 21.68753858045352,
@@ -2196,15 +2196,20 @@
    "first_seen": "2026-12-16T07:18:39-05:00",
    "result": "skipped:not_new|top10_over_30",
    "symbol": "COWORKER"
+  },
+  "2GRPWGfdqETWXPV5ARBhKXkwu53f98wRxct7uxcZpump": {
+   "first_seen": "2026-12-16T07:33:26-05:00",
+   "result": "skipped:liquidity_under_10k",
+   "symbol": "PUMPGPT"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 107,
-  "scanned": 313,
-  "skipped": 285,
+  "cycles": 108,
+  "scanned": 314,
+  "skipped": 286,
   "skip_reasons": {
-   "liquidity_under_10k": 212,
+   "liquidity_under_10k": 213,
    "top10_over_30": 65,
    "rugcheck_danger": 66,
    "lp_not_locked": 15,
@@ -2221,5 +2226,5 @@
   "rugs": 0,
   "wins": 7
  },
- "last_cycle": "2026-12-16T07:28:24-05:00"
+ "last_cycle": "2026-12-16T07:33:26-05:00"
 }
