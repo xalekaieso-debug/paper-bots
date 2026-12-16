@@ -13,9 +13,9 @@
    "entry_price": 5.53248e-05,
    "amount_usd": 4.0,
    "qty": 72300.30655329979,
-   "last_price": 4.321e-05,
-   "last_liq": 12373.56,
-   "last_seen_epoch": 1797430403.882728,
+   "last_price": 4.001e-05,
+   "last_liq": 11956.09,
+   "last_seen_epoch": 1797430704.1686442,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 13.414910632267995,
@@ -2294,15 +2294,22 @@
    "first_seen": "2026-12-16T09:08:27-05:00",
    "result": "skipped:liquidity_under_10k",
    "symbol": "LEVIATHAN"
+  },
+  "CFZbTs6RZdd3Kueba11Y2Fm1xrXDyYpGpgs4Ku15pump": {
+   "first_seen": "2026-12-16T09:18:27-05:00",
+   "result": "skipped:liquidity_under_10k",
+   "symbol": "TWOPUMPS"
   }
  },
- "pending_no_pair": {},
+ "pending_no_pair": {
+  "9BySdih23rwDPZB8auQXX9k5u6a2Nk4GSDji2MB6pump": 1797430707.80559
+ },
  "counters": {
-  "cycles": 128,
-  "scanned": 327,
-  "skipped": 298,
+  "cycles": 129,
+  "scanned": 328,
+  "skipped": 299,
   "skip_reasons": {
-   "liquidity_under_10k": 221,
+   "liquidity_under_10k": 222,
    "top10_over_30": 70,
    "rugcheck_danger": 68,
    "lp_not_locked": 15,
@@ -2319,5 +2326,5 @@
   "rugs": 0,
   "wins": 7
  },
- "last_cycle": "2026-12-16T09:13:25-05:00"
+ "last_cycle": "2026-12-16T09:18:27-05:00"
 }
