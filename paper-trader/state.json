@@ -315,6 +315,21 @@
    "first_seen": "2026-12-16T10:07:04-05:00",
    "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k|top10_over_30",
    "symbol": "WIAP"
+  },
+  "2Y4gMcaK7M5s1DA6pMVSgao6LnGXimrVehdpSv2Spump": {
+   "first_seen": "2026-12-16T10:17:03-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k|top10_over_30",
+   "symbol": "EDGAR"
+  },
+  "Gu1CMryCDwkACFnUFYjaCR9QtjvRSURDEPRak2q9pump": {
+   "first_seen": "2026-12-16T10:17:04-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "PLOG"
+  },
+  "AdYBMHvESWWma5ELra9St5YjQo9iWzuS56m7Pswapump": {
+   "first_seen": "2026-12-16T10:17:05-05:00",
+   "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k|top10_over_30",
+   "symbol": "ALGA"
   }
  },
  "pending_no_pair": {
@@ -322,17 +337,17 @@
   "3JvjHipKxQ3YErP8BfJVYq3Jt6NpAfX77tKeTVskbonk": 1797432722.956086
  },
  "counters": {
-  "cycles": 7,
-  "scanned": 56,
-  "skipped": 55,
+  "cycles": 8,
+  "scanned": 59,
+  "skipped": 58,
   "skip_reasons": {
-   "liquidity_under_10k": 35,
-   "volume_1h_under_80k": 55,
-   "top10_over_30": 21,
+   "liquidity_under_10k": 38,
+   "volume_1h_under_80k": 58,
+   "top10_over_30": 23,
    "no_price": 3,
    "lp_not_locked": 2,
    "rugcheck_danger": 13,
-   "not_new": 33,
+   "not_new": 34,
    "no_created_time": 1
   },
   "passed_not_bought": 0,
@@ -341,5 +356,5 @@
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-16T10:12:02-05:00"
+ "last_cycle": "2026-12-16T10:17:05-05:00"
 }
