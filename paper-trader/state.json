@@ -1,31 +1,8 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 23.861405666524448,
+ "cash": 25.416559186631964,
  "open_positions": [
-  {
-   "mint": "53Ls9xiSTZd1P4RwkqeTbHdWo5pGLeQwqFrQi5FdSTNK",
-   "symbol": "\ud83d\udee1\ufe0f",
-   "pair": "6Kvf3ytZmCdPNsR99AtCgCGW3Gi2fiQViRUCP7imMkki",
-   "buy_time": "2026-12-16T15:37:23-05:00",
-   "buy_epoch": 1797453443.7249966,
-   "market_price_at_buy": 2.276e-05,
-   "entry_price": 2.32152e-05,
-   "amount_usd": 3.0,
-   "qty": 129225.67972707536,
-   "last_price": 2.196e-05,
-   "last_liq": 9391.66,
-   "last_seen_epoch": 1797454038.8277185,
-   "miss_count": 0,
-   "details": {
-    "top10_ex_pools": 24.634801843353898,
-    "lp_locked_pct": 99.99999999078847,
-    "age_h": 0.213820359632704,
-    "market_type": "raydium_cpmm",
-    "vol_h1": 49626.24,
-    "liq": 9476.38
-   }
-  },
   {
    "mint": "EMEbUKFjJbnUifZJQEXkaRqrTd7cbwgocniMX5VPpump",
    "symbol": "LLM",
@@ -36,9 +13,9 @@
    "entry_price": 2.4877799999999998e-05,
    "amount_usd": 3.0,
    "qty": 120589.44118852954,
-   "last_price": 1.992e-05,
-   "last_liq": 7895.15,
-   "last_seen_epoch": 1797454039.281007,
+   "last_price": 2.109e-05,
+   "last_liq": 8047.88,
+   "last_seen_epoch": 1797454339.0500162,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 27.197075238878178,
@@ -59,9 +36,9 @@
    "entry_price": 2.2256400000000003e-05,
    "amount_usd": 3.0,
    "qty": 134792.68884455707,
-   "last_price": 2.532e-05,
-   "last_liq": 12268.44,
-   "last_seen_epoch": 1797454039.7577612,
+   "last_price": 2.355e-05,
+   "last_liq": 11761.13,
+   "last_seen_epoch": 1797454339.537925,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 27.899545675626502,
@@ -82,9 +59,9 @@
    "entry_price": 0.00196248,
    "amount_usd": 3.0,
    "qty": 1528.6779992662346,
-   "last_price": 0.002155,
-   "last_liq": 131892.03,
-   "last_seen_epoch": 1797454040.224687,
+   "last_price": 0.002224,
+   "last_liq": 133669.12,
+   "last_seen_epoch": 1797454339.9985857,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 44.70255256823347,
@@ -394,6 +371,36 @@
    "proceeds_usd": 2.5030644885600566,
    "pnl_usd": -1.4969355114399434,
    "pnl_pct": -37.423387785998585,
+   "exit_reason": "stop_loss",
+   "rug": false
+  },
+  {
+   "mint": "53Ls9xiSTZd1P4RwkqeTbHdWo5pGLeQwqFrQi5FdSTNK",
+   "symbol": "\ud83d\udee1\ufe0f",
+   "pair": "6Kvf3ytZmCdPNsR99AtCgCGW3Gi2fiQViRUCP7imMkki",
+   "buy_time": "2026-12-16T15:37:23-05:00",
+   "buy_epoch": 1797453443.7249966,
+   "market_price_at_buy": 2.276e-05,
+   "entry_price": 2.32152e-05,
+   "amount_usd": 3.0,
+   "qty": 129225.67972707536,
+   "last_price": 1.228e-05,
+   "last_liq": 7056.46,
+   "last_seen_epoch": 1797454339.0014048,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 24.634801843353898,
+    "lp_locked_pct": 99.99999999078847,
+    "age_h": 0.213820359632704,
+    "market_type": "raydium_cpmm",
+    "vol_h1": 49626.24,
+    "liq": 9476.38
+   },
+   "sell_time": "2026-12-16T15:52:19-05:00",
+   "exit_price": 1.228e-05,
+   "proceeds_usd": 1.5551535201075155,
+   "pnl_usd": -1.4448464798924845,
+   "pnl_pct": -48.161549329749484,
    "exit_reason": "stop_loss",
    "rug": false
   }
@@ -1118,7 +1125,7 @@
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 75,
+  "cycles": 76,
   "scanned": 187,
   "skipped": 170,
   "skip_reasons": {
@@ -1138,9 +1145,9 @@
   },
   "passed_not_bought": 3,
   "buys": 14,
-  "sells": 10,
+  "sells": 11,
   "rugs": 0,
   "wins": 4
  },
- "last_cycle": "2026-12-16T15:47:23-05:00"
+ "last_cycle": "2026-12-16T15:52:22-05:00"
 }
