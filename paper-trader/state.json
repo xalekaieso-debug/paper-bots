@@ -487,20 +487,30 @@
    "first_seen": "2026-12-16T11:37:03-05:00",
    "result": "bought",
    "symbol": "EVE"
+  },
+  "qzZu6Vxtjsk7nZnuyqX56tTkz2J9LJT2e6o4CM2pump": {
+   "first_seen": "2026-12-16T11:52:03-05:00",
+   "result": "skipped:volume_1h_under_80k|top10_over_30|rugcheck_danger",
+   "symbol": "RiskOn"
+  },
+  "FnZe71E34eAn1fbdBZHz3cYQuHvhejsaz7jV2CUtpump": {
+   "first_seen": "2026-12-16T11:52:04-05:00",
+   "result": "skipped:lp_not_locked|rugcheck_danger",
+   "symbol": "DOOMSDAY"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 26,
-  "scanned": 79,
-  "skipped": 76,
+  "cycles": 27,
+  "scanned": 81,
+  "skipped": 78,
   "skip_reasons": {
    "liquidity_under_10k": 50,
-   "volume_1h_under_80k": 72,
-   "top10_over_30": 26,
+   "volume_1h_under_80k": 73,
+   "top10_over_30": 27,
    "no_price": 4,
-   "lp_not_locked": 2,
-   "rugcheck_danger": 13,
+   "lp_not_locked": 3,
+   "rugcheck_danger": 15,
    "not_new": 40,
    "no_created_time": 1,
    "no_pair_data": 3
@@ -511,5 +521,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T11:47:01-05:00"
+ "last_cycle": "2026-12-16T11:52:04-05:00"
 }
