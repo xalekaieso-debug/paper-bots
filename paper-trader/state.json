@@ -13,9 +13,9 @@
    "entry_price": 0.00012464399999999998,
    "amount_usd": 4.0,
    "qty": 32091.39629665287,
-   "last_price": 0.0001677,
-   "last_liq": 25221.4,
-   "last_seen_epoch": 1797450420.104826,
+   "last_price": 0.0001738,
+   "last_liq": 25688.31,
+   "last_seen_epoch": 1797450719.7483945,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 14.800721039785318,
@@ -36,9 +36,9 @@
    "entry_price": 9.45642e-05,
    "amount_usd": 4.0,
    "qty": 42299.305656897646,
-   "last_price": 9.271e-05,
-   "last_liq": 26263.68,
-   "last_seen_epoch": 1797450423.978808,
+   "last_price": 8.039e-05,
+   "last_liq": 23763.49,
+   "last_seen_epoch": 1797450720.1782844,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 20.04015317167326,
@@ -812,16 +812,21 @@
    "first_seen": "2026-12-16T14:47:03-05:00",
    "result": "bought",
    "symbol": "BEANIE"
+  },
+  "EMEbUKFjJbnUifZJQEXkaRqrTd7cbwgocniMX5VPpump": {
+   "first_seen": "2026-12-16T14:52:03-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "LLM"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 62,
-  "scanned": 117,
-  "skipped": 109,
+  "cycles": 63,
+  "scanned": 118,
+  "skipped": 110,
   "skip_reasons": {
-   "liquidity_under_10k": 73,
-   "volume_1h_under_80k": 99,
+   "liquidity_under_10k": 74,
+   "volume_1h_under_80k": 100,
    "top10_over_30": 35,
    "no_price": 6,
    "lp_not_locked": 6,
@@ -837,5 +842,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T14:47:03-05:00"
+ "last_cycle": "2026-12-16T14:52:03-05:00"
 }
