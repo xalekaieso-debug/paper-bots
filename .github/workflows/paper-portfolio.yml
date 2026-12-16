@@ -1,0 +1,29 @@
+name: paper-portfolio
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-portfolio
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run paper-portfolio every 900s for ~5h45m
+        env:
+          TZ: America/New_York
+        run: bash .github/scripts/loop.sh paper-portfolio 900 python3 daytrader.py cycle
