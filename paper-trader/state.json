@@ -572,20 +572,35 @@
    "first_seen": "2026-12-16T12:57:03-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k|rugcheck_danger",
    "symbol": "TALENT"
+  },
+  "92MY6p4MqQD28B2Ty1gEjg8zYRDgcLqCvFFAdhU6pump": {
+   "first_seen": "2026-12-16T13:02:02-05:00",
+   "result": "skipped:liquidity_under_10k|no_price|volume_1h_under_80k|top10_over_30",
+   "symbol": "FluenC"
+  },
+  "7Z1rLv1HX9eW4GAXSaCdiBjXeBDSKm97WgEFj3Typump": {
+   "first_seen": "2026-12-16T13:02:03-05:00",
+   "result": "skipped:volume_1h_under_80k|top10_over_30|rugcheck_danger",
+   "symbol": "ASSTRA"
+  },
+  "9hDZ2z6N1dRwARrfh2KaFFN1ZPUgFJ6VfDReeo1Xpump": {
+   "first_seen": "2026-12-16T13:02:04-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "SPEND"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 40,
-  "scanned": 90,
-  "skipped": 86,
+  "cycles": 41,
+  "scanned": 93,
+  "skipped": 89,
   "skip_reasons": {
-   "liquidity_under_10k": 58,
-   "volume_1h_under_80k": 81,
-   "top10_over_30": 27,
-   "no_price": 5,
+   "liquidity_under_10k": 60,
+   "volume_1h_under_80k": 84,
+   "top10_over_30": 29,
+   "no_price": 6,
    "lp_not_locked": 4,
-   "rugcheck_danger": 17,
+   "rugcheck_danger": 18,
    "not_new": 40,
    "no_created_time": 1,
    "no_pair_data": 3
@@ -596,5 +611,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T12:57:03-05:00"
+ "last_cycle": "2026-12-16T13:02:04-05:00"
 }
