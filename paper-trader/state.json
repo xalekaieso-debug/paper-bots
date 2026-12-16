@@ -1,8 +1,32 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 35.02762516183988,
- "open_positions": [],
+ "cash": 31.02762516183988,
+ "open_positions": [
+  {
+   "mint": "6KUQAFrQ1h27cRnefot2o9xMH5fyrH2LNxwGrnDHpump",
+   "symbol": "MIMI",
+   "pair": "EGjFZ69qkwrQJwqcJTmY2xXFVvEjt4WXB8e2aFArRwFu",
+   "buy_time": "2026-12-16T12:27:03-05:00",
+   "buy_epoch": 1797442023.035041,
+   "market_price_at_buy": 0.0001576,
+   "entry_price": 0.000160752,
+   "amount_usd": 4.0,
+   "qty": 24883.049666567134,
+   "last_price": 0.0001576,
+   "last_liq": 24159.23,
+   "last_seen_epoch": 1797442023.0350418,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 14.654001022782431,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.20665333875868055,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 326901.07,
+    "liq": 24159.23
+   }
+  }
+ ],
  "closed_trades": [
   {
    "mint": "BR8R9S2psoJehA5DRDQqcYsjH8j5dtcuxADqvmFpump",
@@ -517,12 +541,17 @@
    "first_seen": "2026-12-16T12:22:03-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
    "symbol": "GPURR"
+  },
+  "6KUQAFrQ1h27cRnefot2o9xMH5fyrH2LNxwGrnDHpump": {
+   "first_seen": "2026-12-16T12:27:03-05:00",
+   "result": "bought",
+   "symbol": "MIMI"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 33,
-  "scanned": 85,
+  "cycles": 34,
+  "scanned": 86,
   "skipped": 82,
   "skip_reasons": {
    "liquidity_under_10k": 54,
@@ -536,10 +565,10 @@
    "no_pair_data": 3
   },
   "passed_not_bought": 0,
-  "buys": 3,
+  "buys": 4,
   "sells": 3,
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T12:22:03-05:00"
+ "last_cycle": "2026-12-16T12:27:03-05:00"
 }
