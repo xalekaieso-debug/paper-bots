@@ -1,31 +1,8 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 17.8983204960219,
+ "cash": 21.735552934005277,
  "open_positions": [
-  {
-   "mint": "EJoG4mp1UFo5aaiuuW8Y9MVHgNYbPReqd7fUanNZpump",
-   "symbol": "AI",
-   "pair": "HRWV3YToPFJkMrVrFbZ8DXSpHz1BM8ZZtQgaKVUyXK3g",
-   "buy_time": "2026-12-16T14:12:03-05:00",
-   "buy_epoch": 1797448323.3484738,
-   "market_price_at_buy": 0.0001222,
-   "entry_price": 0.00012464399999999998,
-   "amount_usd": 4.0,
-   "qty": 32091.39629665287,
-   "last_price": 0.0002027,
-   "last_liq": 27860.3,
-   "last_seen_epoch": 1797451019.5735755,
-   "miss_count": 0,
-   "details": {
-    "top10_ex_pools": 14.800721039785318,
-    "lp_locked_pct": 100.0,
-    "age_h": 0.17396412109375,
-    "market_type": "pump_fun_amm",
-    "vol_h1": 311691.68,
-    "liq": 21207.45
-   }
-  },
   {
    "mint": "jHT5o1s9yMBgjfeGEUAsVxfmLDN6YBKtTL5eMJCpump",
    "symbol": "BEANIE",
@@ -36,9 +13,9 @@
    "entry_price": 9.45642e-05,
    "amount_usd": 4.0,
    "qty": 42299.305656897646,
-   "last_price": 0.0001268,
-   "last_liq": 30728.04,
-   "last_seen_epoch": 1797451020.061852,
+   "last_price": 0.0001192,
+   "last_liq": 29979.09,
+   "last_seen_epoch": 1797451319.9613,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 20.04015317167326,
@@ -47,6 +24,29 @@
     "market_type": "pump_fun_amm",
     "vol_h1": 151076.4,
     "liq": 26263.68
+   }
+  },
+  {
+   "mint": "E5zTAfCtH1LADYc8DRPADcdtEByZhka9nHCVCjXjpump",
+   "symbol": "LOOT",
+   "pair": "Ee8NkJZ5n5YMby2r1rD4ARmKXpnct4LKVPQBwzzjVE9X",
+   "buy_time": "2026-12-16T15:02:03-05:00",
+   "buy_epoch": 1797451323.6083767,
+   "market_price_at_buy": 5.118e-05,
+   "entry_price": 5.22036e-05,
+   "amount_usd": 4.0,
+   "qty": 76623.0681408945,
+   "last_price": 5.118e-05,
+   "last_liq": 13240.01,
+   "last_seen_epoch": 1797451323.6083777,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 22.42533224230147,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.44737061197916667,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 123096.68,
+    "liq": 13240.01
    }
   }
  ],
@@ -229,6 +229,36 @@
    "pnl_usd": -3.901888879670345,
    "pnl_pct": -97.54722199175862,
    "exit_reason": "stop_loss",
+   "rug": false
+  },
+  {
+   "mint": "EJoG4mp1UFo5aaiuuW8Y9MVHgNYbPReqd7fUanNZpump",
+   "symbol": "AI",
+   "pair": "HRWV3YToPFJkMrVrFbZ8DXSpHz1BM8ZZtQgaKVUyXK3g",
+   "buy_time": "2026-12-16T14:12:03-05:00",
+   "buy_epoch": 1797448323.3484738,
+   "market_price_at_buy": 0.0001222,
+   "entry_price": 0.00012464399999999998,
+   "amount_usd": 4.0,
+   "qty": 32091.39629665287,
+   "last_price": 0.0002492,
+   "last_liq": 31023.09,
+   "last_seen_epoch": 1797451319.783156,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 14.800721039785318,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.17396412109375,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 311691.68,
+    "liq": 21207.45
+   },
+   "sell_time": "2026-12-16T15:01:59-05:00",
+   "exit_price": 0.0002492,
+   "proceeds_usd": 7.837232437983377,
+   "pnl_usd": 3.837232437983377,
+   "pnl_pct": 95.93081094958443,
+   "exit_reason": "take_profit",
    "rug": false
   }
  ],
@@ -822,12 +852,17 @@
    "first_seen": "2026-12-16T14:57:03-05:00",
    "result": "skipped:not_new|volume_1h_under_80k",
    "symbol": "SNIBBU"
+  },
+  "E5zTAfCtH1LADYc8DRPADcdtEByZhka9nHCVCjXjpump": {
+   "first_seen": "2026-12-16T15:02:03-05:00",
+   "result": "bought",
+   "symbol": "LOOT"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 64,
-  "scanned": 119,
+  "cycles": 65,
+  "scanned": 120,
   "skipped": 111,
   "skip_reasons": {
    "liquidity_under_10k": 74,
@@ -842,10 +877,10 @@
    "lp_lock_unknown": 1
   },
   "passed_not_bought": 0,
-  "buys": 8,
-  "sells": 6,
+  "buys": 9,
+  "sells": 7,
   "rugs": 0,
-  "wins": 1
+  "wins": 2
  },
- "last_cycle": "2026-12-16T14:57:03-05:00"
+ "last_cycle": "2026-12-16T15:02:03-05:00"
 }
