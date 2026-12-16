@@ -502,20 +502,25 @@
    "first_seen": "2026-12-16T12:02:03-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
    "symbol": "FEE"
+  },
+  "PNqkuM4Jfapci6AE2x3uwezbotgfG9HJU4rAcryGsvm": {
+   "first_seen": "2026-12-16T12:07:03-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k|lp_not_locked|rugcheck_danger",
+   "symbol": "Hilbert"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 29,
-  "scanned": 82,
-  "skipped": 79,
+  "cycles": 30,
+  "scanned": 83,
+  "skipped": 80,
   "skip_reasons": {
-   "liquidity_under_10k": 51,
-   "volume_1h_under_80k": 74,
+   "liquidity_under_10k": 52,
+   "volume_1h_under_80k": 75,
    "top10_over_30": 27,
    "no_price": 4,
-   "lp_not_locked": 3,
-   "rugcheck_danger": 15,
+   "lp_not_locked": 4,
+   "rugcheck_danger": 16,
    "not_new": 40,
    "no_created_time": 1,
    "no_pair_data": 3
@@ -526,5 +531,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T12:02:03-05:00"
+ "last_cycle": "2026-12-16T12:07:03-05:00"
 }
