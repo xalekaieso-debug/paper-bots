@@ -512,16 +512,21 @@
    "first_seen": "2026-12-16T12:17:03-05:00",
    "result": "skipped:liquidity_under_10k|no_price|volume_1h_under_80k",
    "symbol": "AGENT"
+  },
+  "HTS2es9z12nrVEtDKDQvKyzED9a4VwrWwc9jYPw7pump": {
+   "first_seen": "2026-12-16T12:22:03-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "GPURR"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 32,
-  "scanned": 84,
-  "skipped": 81,
+  "cycles": 33,
+  "scanned": 85,
+  "skipped": 82,
   "skip_reasons": {
-   "liquidity_under_10k": 53,
-   "volume_1h_under_80k": 76,
+   "liquidity_under_10k": 54,
+   "volume_1h_under_80k": 77,
    "top10_over_30": 27,
    "no_price": 5,
    "lp_not_locked": 4,
@@ -536,5 +541,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T12:17:03-05:00"
+ "last_cycle": "2026-12-16T12:22:03-05:00"
 }
