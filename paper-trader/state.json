@@ -13,9 +13,9 @@
    "entry_price": 0.00012464399999999998,
    "amount_usd": 4.0,
    "qty": 32091.39629665287,
-   "last_price": 0.0001468,
-   "last_liq": 23471.78,
-   "last_seen_epoch": 1797449219.5020828,
+   "last_price": 0.0001801,
+   "last_liq": 26147.14,
+   "last_seen_epoch": 1797449520.2787418,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 14.800721039785318,
@@ -764,17 +764,22 @@
   "Hmr6c9ACdsWpf4iBbpjtAac6oSzKzzsLppaPC4H2agen": {
    "first_seen": "2026-12-16T14:27:04-05:00",
    "result": "skipped:no_pair_data"
+  },
+  "5ncjxroYnJJ9DaXQA3gCNRCVDx6XgdioHb1BCXxrcMYt": {
+   "first_seen": "2026-12-16T14:32:04-05:00",
+   "result": "skipped:top10_over_30",
+   "symbol": "NOAH"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 58,
-  "scanned": 112,
-  "skipped": 105,
+  "cycles": 59,
+  "scanned": 113,
+  "skipped": 106,
   "skip_reasons": {
    "liquidity_under_10k": 71,
    "volume_1h_under_80k": 96,
-   "top10_over_30": 33,
+   "top10_over_30": 34,
    "no_price": 6,
    "lp_not_locked": 6,
    "rugcheck_danger": 22,
@@ -789,5 +794,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T14:27:04-05:00"
+ "last_cycle": "2026-12-16T14:32:04-05:00"
 }
