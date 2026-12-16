@@ -1974,15 +1974,20 @@
    "first_seen": "2026-12-16T01:42:41-05:00",
    "result": "skipped:not_new|liquidity_under_10k",
    "symbol": "TWOD"
+  },
+  "CTrWrrzLBbhNwvYFVquJ5G6Kd6WfENnmFKYAqaGZpump": {
+   "first_seen": "2026-12-16T02:02:40-05:00",
+   "result": "skipped:liquidity_under_10k",
+   "symbol": "FYP"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 75,
-  "scanned": 284,
-  "skipped": 259,
+  "cycles": 76,
+  "scanned": 285,
+  "skipped": 260,
   "skip_reasons": {
-   "liquidity_under_10k": 190,
+   "liquidity_under_10k": 191,
    "top10_over_30": 60,
    "rugcheck_danger": 64,
    "lp_not_locked": 15,
@@ -1999,5 +2004,5 @@
   "rugs": 0,
   "wins": 7
  },
- "last_cycle": "2026-12-16T01:57:39-05:00"
+ "last_cycle": "2026-12-16T02:02:40-05:00"
 }
