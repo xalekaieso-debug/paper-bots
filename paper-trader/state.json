@@ -1,30 +1,8 @@
 {
  "start_time": "2026-12-14T23:06:04-05:00",
  "start_bankroll": 40.0,
- "cash": 19.004641257721097,
- "open_positions": [
-  {
-   "mint": "AcYu4BAEuaFpD5C9cnRYE7fv9fvkU8dSLdFqwPjqpump",
-   "symbol": "MIMI",
-   "pair": "6KCyMUGCQjXZkSjN4zPrQdeo7eV1yD1zYKw4Yq9tzxHk",
-   "buy_time": "2026-12-15T22:41:19-05:00",
-   "buy_epoch": 1797392479.7550454,
-   "market_price_at_buy": 6.518e-05,
-   "entry_price": 6.64836e-05,
-   "amount_usd": 4.0,
-   "qty": 60165.21367675638,
-   "last_price": 6.518e-05,
-   "last_liq": 15463.05,
-   "last_seen_epoch": 1797392479.7550457,
-   "miss_count": 0,
-   "details": {
-    "top10_ex_pools": 20.27301660674178,
-    "lp_locked_pct": 100.0,
-    "age_h": 0.14993554423014324,
-    "market_type": "pump_fun_amm"
-   }
-  }
- ],
+ "cash": 27.595391457770432,
+ "open_positions": [],
  "closed_trades": [
   {
    "mint": "9dx8gaSoreRFRWrpsPhgVd2GzpTdMyGco898fsD8pump",
@@ -555,6 +533,34 @@
    "proceeds_usd": 8.186249000901315,
    "pnl_usd": 4.186249000901315,
    "pnl_pct": 104.65622502253287,
+   "exit_reason": "take_profit",
+   "rug": false
+  },
+  {
+   "mint": "AcYu4BAEuaFpD5C9cnRYE7fv9fvkU8dSLdFqwPjqpump",
+   "symbol": "MIMI",
+   "pair": "6KCyMUGCQjXZkSjN4zPrQdeo7eV1yD1zYKw4Yq9tzxHk",
+   "buy_time": "2026-12-15T22:41:19-05:00",
+   "buy_epoch": 1797392479.7550454,
+   "market_price_at_buy": 6.518e-05,
+   "entry_price": 6.64836e-05,
+   "amount_usd": 4.0,
+   "qty": 60165.21367675638,
+   "last_price": 0.0001457,
+   "last_liq": 23606.84,
+   "last_seen_epoch": 1797392557.110084,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 20.27301660674178,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.14993554423014324,
+    "market_type": "pump_fun_amm"
+   },
+   "sell_time": "2026-12-15T22:42:37-05:00",
+   "exit_price": 0.0001457,
+   "proceeds_usd": 8.590750200049337,
+   "pnl_usd": 4.590750200049337,
+   "pnl_pct": 114.76875500123343,
    "exit_reason": "take_profit",
    "rug": false
   }
@@ -1882,7 +1888,7 @@
   "CdUiCizQ1SZpWRdyexaYhDd3TvDCEKMHTADZ5osKRAis": 1797392479.7595978
  },
  "counters": {
-  "cycles": 35,
+  "cycles": 36,
   "scanned": 265,
   "skipped": 240,
   "skip_reasons": {
@@ -1899,9 +1905,9 @@
   },
   "passed_not_bought": 5,
   "buys": 20,
-  "sells": 19,
+  "sells": 20,
   "rugs": 0,
-  "wins": 6
+  "wins": 7
  },
- "last_cycle": "2026-12-15T22:41:19-05:00"
+ "last_cycle": "2026-12-15T22:42:39-05:00"
 }
