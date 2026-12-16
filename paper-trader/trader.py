@@ -14,12 +14,13 @@ START_BANKROLL = 40.0
 MAX_TRADE = 4.0          # 10% of starting bankroll
 MAX_OPEN = 5
 SLIP = 0.02
-TP = 1.00                # +100% vs effective entry
+TP = 0.75                # +75% vs effective entry (was +100% before 2026-12-16)
 SL = -0.30               # -30% vs effective entry
 MAX_HOLD_S = 6 * 3600
 CYCLE_S = 300
 NEW_MAX_AGE_H = 6.0      # "brand-new": pair created within last 6h
 MIN_LIQ = 10000.0
+MIN_VOL_H1 = 80000.0     # skip coins with under $80k traded in the last hour (thin coins bled out)
 RUG_LIQ = 100.0
 MIN_LP_LOCKED = 90.0
 TOP10_MAX = 30.0
@@ -225,6 +226,10 @@ def evaluate(mint, pair):
         reasons.append("liquidity_under_10k")
     if price is None or price <= 0:
         reasons.append("no_price")
+    vol_h1 = fnum((pair.get("volume") or {}).get("h1"))
+    det["vol_h1"] = vol_h1
+    if vol_h1 is None or vol_h1 < MIN_VOL_H1:
+        reasons.append("volume_1h_under_80k")
     time.sleep(0.6)
     try:
         rc = rugcheck(mint)
@@ -270,7 +275,7 @@ def buy(s, mint, det):
            "market_price_at_buy": det["price"], "entry_price": entry,
            "amount_usd": amount, "qty": qty, "last_price": det["price"],
            "last_liq": det.get("liq"), "last_seen_epoch": time.time(), "miss_count": 0,
-           "details": {k: det.get(k) for k in ("top10_ex_pools", "lp_locked_pct", "age_h", "market_type")}}
+           "details": {k: det.get(k) for k in ("top10_ex_pools", "lp_locked_pct", "age_h", "market_type", "vol_h1", "liq")}}
     s["open_positions"].append(pos)
     s["counters"]["buys"] += 1
     csv_row(event="buy", token_symbol=pos["symbol"], mint=mint, pair_address=pos["pair"],
