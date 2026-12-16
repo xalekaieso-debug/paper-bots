@@ -1,7 +1,7 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 32.11639870698822,
+ "cash": 28.11639870698822,
  "open_positions": [
   {
    "mint": "oBt1ZWZDm4cP5uV35PtdcpqaiRHcaHyfLPGhbCYpump",
@@ -13,9 +13,9 @@
    "entry_price": 7.84584e-05,
    "amount_usd": 4.0,
    "qty": 50982.43145412091,
-   "last_price": 0.0001151,
-   "last_liq": 20445.04,
-   "last_seen_epoch": 1797438719.9418383,
+   "last_price": 0.0001117,
+   "last_liq": 20130.25,
+   "last_seen_epoch": 1797439019.9991906,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 3.02298632362265,
@@ -24,6 +24,29 @@
     "market_type": "pump_fun_amm",
     "vol_h1": 81202.95,
     "liq": 16459.66
+   }
+  },
+  {
+   "mint": "ACGSV7aC9whDCcjvRij7T1vGAtrRAqzEr7x7TqrUpump",
+   "symbol": "EVE",
+   "pair": "3wYShtMdvdbEVS4XDYLuQgzM2str2D7HhKximcdZ9Y3u",
+   "buy_time": "2026-12-16T11:37:03-05:00",
+   "buy_epoch": 1797439023.6481519,
+   "market_price_at_buy": 0.0001125,
+   "entry_price": 0.00011475,
+   "amount_usd": 4.0,
+   "qty": 34858.38779956427,
+   "last_price": 0.0001125,
+   "last_liq": 20074.55,
+   "last_seen_epoch": 1797439023.6481526,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 21.962631684099517,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.18542964274088541,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 220417.87,
+    "liq": 20074.55
    }
   }
  ],
@@ -446,12 +469,17 @@
    "first_seen": "2026-12-16T11:32:03-05:00",
    "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k",
    "symbol": "unc"
+  },
+  "ACGSV7aC9whDCcjvRij7T1vGAtrRAqzEr7x7TqrUpump": {
+   "first_seen": "2026-12-16T11:37:03-05:00",
+   "result": "bought",
+   "symbol": "EVE"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 23,
-  "scanned": 78,
+  "cycles": 24,
+  "scanned": 79,
   "skipped": 76,
   "skip_reasons": {
    "liquidity_under_10k": 50,
@@ -465,10 +493,10 @@
    "no_pair_data": 3
   },
   "passed_not_bought": 0,
-  "buys": 2,
+  "buys": 3,
   "sells": 1,
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-16T11:32:03-05:00"
+ "last_cycle": "2026-12-16T11:37:03-05:00"
 }
