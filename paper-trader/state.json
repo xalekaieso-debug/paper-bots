@@ -13,9 +13,9 @@
    "entry_price": 5.22036e-05,
    "amount_usd": 4.0,
    "qty": 76623.0681408945,
-   "last_price": 6.449e-05,
-   "last_liq": 15048.33,
-   "last_seen_epoch": 1797451938.6828384,
+   "last_price": 5.068e-05,
+   "last_liq": 13282.71,
+   "last_seen_epoch": 1797452239.3928487,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 22.42533224230147,
@@ -36,9 +36,9 @@
    "entry_price": 0.000163812,
    "amount_usd": 4.0,
    "qty": 24418.235538300003,
-   "last_price": 0.0002151,
-   "last_liq": 28293.54,
-   "last_seen_epoch": 1797451939.137404,
+   "last_price": 0.0001964,
+   "last_liq": 27119.45,
+   "last_seen_epoch": 1797452239.858398,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 26.04435702368338,
@@ -907,21 +907,26 @@
    "first_seen": "2026-12-16T15:12:04-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k|top10_over_30",
    "symbol": "CITEY"
+  },
+  "28tfMDJpxtMX2ALs6rsA6g6doyrqVh3hoDFsLgEmpump": {
+   "first_seen": "2026-12-16T15:17:23-05:00",
+   "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k|top10_over_30|rugcheck_danger",
+   "symbol": "FROK"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 68,
-  "scanned": 124,
-  "skipped": 114,
+  "cycles": 69,
+  "scanned": 125,
+  "skipped": 115,
   "skip_reasons": {
-   "liquidity_under_10k": 76,
-   "volume_1h_under_80k": 103,
-   "top10_over_30": 37,
+   "liquidity_under_10k": 77,
+   "volume_1h_under_80k": 104,
+   "top10_over_30": 38,
    "no_price": 6,
    "lp_not_locked": 7,
-   "rugcheck_danger": 22,
-   "not_new": 47,
+   "rugcheck_danger": 23,
+   "not_new": 48,
    "no_created_time": 1,
    "no_pair_data": 5,
    "lp_lock_unknown": 1
@@ -932,5 +937,5 @@
   "rugs": 0,
   "wins": 3
  },
- "last_cycle": "2026-12-16T15:12:21-05:00"
+ "last_cycle": "2026-12-16T15:17:23-05:00"
 }
