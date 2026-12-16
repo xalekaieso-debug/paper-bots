@@ -13,9 +13,9 @@
    "entry_price": 0.00012464399999999998,
    "amount_usd": 4.0,
    "qty": 32091.39629665287,
-   "last_price": 0.0001125,
-   "last_liq": 20468.26,
-   "last_seen_epoch": 1797449819.951534,
+   "last_price": 0.000115,
+   "last_liq": 20687.47,
+   "last_seen_epoch": 1797450119.4818356,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 14.800721039785318,
@@ -774,17 +774,27 @@
    "first_seen": "2026-12-16T14:37:03-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
    "symbol": "Spread"
+  },
+  "5Xym2TPX4VoLJmcaY9mjumf8qpYhdh2HwF5V9AMjzNN8": {
+   "first_seen": "2026-12-16T14:42:03-05:00",
+   "result": "skipped:volume_1h_under_80k",
+   "symbol": "REPO"
+  },
+  "C4Wa65ntw3KaSAHkbuJeyRR1iDatXQDfTNaQ7u8Wpump": {
+   "first_seen": "2026-12-16T14:42:04-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k|top10_over_30",
+   "symbol": "Ripoozi"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 60,
-  "scanned": 114,
-  "skipped": 107,
+  "cycles": 61,
+  "scanned": 116,
+  "skipped": 109,
   "skip_reasons": {
-   "liquidity_under_10k": 72,
-   "volume_1h_under_80k": 97,
-   "top10_over_30": 34,
+   "liquidity_under_10k": 73,
+   "volume_1h_under_80k": 99,
+   "top10_over_30": 35,
    "no_price": 6,
    "lp_not_locked": 6,
    "rugcheck_danger": 22,
@@ -799,5 +809,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T14:37:03-05:00"
+ "last_cycle": "2026-12-16T14:42:04-05:00"
 }
