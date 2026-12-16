@@ -1,55 +1,8 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 28.11639870698822,
- "open_positions": [
-  {
-   "mint": "oBt1ZWZDm4cP5uV35PtdcpqaiRHcaHyfLPGhbCYpump",
-   "symbol": "ONPAPER",
-   "pair": "GGHz3QZwbaEqvP7PfCSMVunMoFKCc3i6gBzznjopMsXT",
-   "buy_time": "2026-12-16T11:12:05-05:00",
-   "buy_epoch": 1797437525.1988952,
-   "market_price_at_buy": 7.692e-05,
-   "entry_price": 7.84584e-05,
-   "amount_usd": 4.0,
-   "qty": 50982.43145412091,
-   "last_price": 0.0001117,
-   "last_liq": 20130.25,
-   "last_seen_epoch": 1797439019.9991906,
-   "miss_count": 0,
-   "details": {
-    "top10_ex_pools": 3.02298632362265,
-    "lp_locked_pct": 100.0,
-    "age_h": 2.174468862236871,
-    "market_type": "pump_fun_amm",
-    "vol_h1": 81202.95,
-    "liq": 16459.66
-   }
-  },
-  {
-   "mint": "ACGSV7aC9whDCcjvRij7T1vGAtrRAqzEr7x7TqrUpump",
-   "symbol": "EVE",
-   "pair": "3wYShtMdvdbEVS4XDYLuQgzM2str2D7HhKximcdZ9Y3u",
-   "buy_time": "2026-12-16T11:37:03-05:00",
-   "buy_epoch": 1797439023.6481519,
-   "market_price_at_buy": 0.0001125,
-   "entry_price": 0.00011475,
-   "amount_usd": 4.0,
-   "qty": 34858.38779956427,
-   "last_price": 0.0001125,
-   "last_liq": 20074.55,
-   "last_seen_epoch": 1797439023.6481526,
-   "miss_count": 0,
-   "details": {
-    "top10_ex_pools": 21.962631684099517,
-    "lp_locked_pct": 100.0,
-    "age_h": 0.18542964274088541,
-    "market_type": "pump_fun_amm",
-    "vol_h1": 220417.87,
-    "liq": 20074.55
-   }
-  }
- ],
+ "cash": 35.02762516183988,
+ "open_positions": [],
  "closed_trades": [
   {
    "mint": "BR8R9S2psoJehA5DRDQqcYsjH8j5dtcuxADqvmFpump",
@@ -78,6 +31,66 @@
    "proceeds_usd": 0.1163987069882183,
    "pnl_usd": -3.8836012930117816,
    "pnl_pct": -97.09003232529454,
+   "exit_reason": "stop_loss",
+   "rug": false
+  },
+  {
+   "mint": "oBt1ZWZDm4cP5uV35PtdcpqaiRHcaHyfLPGhbCYpump",
+   "symbol": "ONPAPER",
+   "pair": "GGHz3QZwbaEqvP7PfCSMVunMoFKCc3i6gBzznjopMsXT",
+   "buy_time": "2026-12-16T11:12:05-05:00",
+   "buy_epoch": 1797437525.1988952,
+   "market_price_at_buy": 7.692e-05,
+   "entry_price": 7.84584e-05,
+   "amount_usd": 4.0,
+   "qty": 50982.43145412091,
+   "last_price": 0.0001376,
+   "last_liq": 22446.32,
+   "last_seen_epoch": 1797439320.3251834,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 3.02298632362265,
+    "lp_locked_pct": 100.0,
+    "age_h": 2.174468862236871,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 81202.95,
+    "liq": 16459.66
+   },
+   "sell_time": "2026-12-16T11:42:00-05:00",
+   "exit_price": 0.0001376,
+   "proceeds_usd": 6.874878916725297,
+   "pnl_usd": 2.8748789167252973,
+   "pnl_pct": 71.87197291813243,
+   "exit_reason": "take_profit",
+   "rug": false
+  },
+  {
+   "mint": "ACGSV7aC9whDCcjvRij7T1vGAtrRAqzEr7x7TqrUpump",
+   "symbol": "EVE",
+   "pair": "3wYShtMdvdbEVS4XDYLuQgzM2str2D7HhKximcdZ9Y3u",
+   "buy_time": "2026-12-16T11:37:03-05:00",
+   "buy_epoch": 1797439023.6481519,
+   "market_price_at_buy": 0.0001125,
+   "entry_price": 0.00011475,
+   "amount_usd": 4.0,
+   "qty": 34858.38779956427,
+   "last_price": 1.064e-06,
+   "last_liq": 1108.77,
+   "last_seen_epoch": 1797439320.3584561,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 21.962631684099517,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.18542964274088541,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 220417.87,
+    "liq": 20074.55
+   },
+   "sell_time": "2026-12-16T11:42:00-05:00",
+   "exit_price": 1.064e-06,
+   "proceeds_usd": 0.03634753812636166,
+   "pnl_usd": -3.963652461873638,
+   "pnl_pct": -99.09131154684096,
    "exit_reason": "stop_loss",
    "rug": false
   }
@@ -478,7 +491,7 @@
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 24,
+  "cycles": 25,
   "scanned": 79,
   "skipped": 76,
   "skip_reasons": {
@@ -494,9 +507,9 @@
   },
   "passed_not_bought": 0,
   "buys": 3,
-  "sells": 1,
+  "sells": 3,
   "rugs": 0,
-  "wins": 0
+  "wins": 1
  },
- "last_cycle": "2026-12-16T11:37:03-05:00"
+ "last_cycle": "2026-12-16T11:42:02-05:00"
 }
