@@ -13,9 +13,9 @@
    "entry_price": 0.000163812,
    "amount_usd": 4.0,
    "qty": 24418.235538300003,
-   "last_price": 0.0001741,
-   "last_liq": 25493.31,
-   "last_seen_epoch": 1797452838.9771073,
+   "last_price": 0.0001412,
+   "last_liq": 22920.93,
+   "last_seen_epoch": 1797453138.6309803,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 26.04435702368338,
@@ -934,21 +934,36 @@
    "first_seen": "2026-12-16T15:27:23-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
    "symbol": "CATEMAS"
+  },
+  "53Ls9xiSTZd1P4RwkqeTbHdWo5pGLeQwqFrQi5FdSTNK": {
+   "first_seen": "2026-12-16T15:32:22-05:00",
+   "result": "skipped:volume_1h_under_80k",
+   "symbol": "\ud83d\udee1\ufe0f"
+  },
+  "4YcdxvaKHvbwYMmochL3LLfgH6qYV1G7oeHX67dXpump": {
+   "first_seen": "2026-12-16T15:32:23-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k|rugcheck_danger",
+   "symbol": "AGENTA"
+  },
+  "GSCcgumuunx1zS6MyGANdspuq2mMKjouZvo3oP6PQV8R": {
+   "first_seen": "2026-12-16T15:32:24-05:00",
+   "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k|top10_over_30|lp_not_locked|rugcheck_danger",
+   "symbol": "RTM"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 71,
-  "scanned": 128,
-  "skipped": 118,
+  "cycles": 72,
+  "scanned": 131,
+  "skipped": 121,
   "skip_reasons": {
-   "liquidity_under_10k": 80,
-   "volume_1h_under_80k": 107,
-   "top10_over_30": 39,
+   "liquidity_under_10k": 82,
+   "volume_1h_under_80k": 110,
+   "top10_over_30": 40,
    "no_price": 6,
-   "lp_not_locked": 7,
-   "rugcheck_danger": 23,
-   "not_new": 49,
+   "lp_not_locked": 8,
+   "rugcheck_danger": 25,
+   "not_new": 50,
    "no_created_time": 1,
    "no_pair_data": 5,
    "lp_lock_unknown": 1
@@ -959,5 +974,5 @@
   "rugs": 0,
   "wins": 4
  },
- "last_cycle": "2026-12-16T15:27:23-05:00"
+ "last_cycle": "2026-12-16T15:32:24-05:00"
 }
