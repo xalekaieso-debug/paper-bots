@@ -11,19 +11,21 @@ LOG = os.path.join(BASE, "trader.log")
 PID = os.path.join(BASE, "trader.pid")
 
 START_BANKROLL = 40.0
-MAX_TRADE = 4.0          # 10% of starting bankroll
-MAX_OPEN = 5
+MAX_TRADE = 3.0          # was $4; smaller bets so more positions fit in the $40 (2026-12-16 frequent buying)
+MAX_OPEN = 10            # was 5
+MAX_BUYS_PER_CYCLE = 4   # buy up to this many passing coins in one 5-minute cycle
+RECHECK_SKIPPED_S = 15 * 60  # re-check coins skipped earlier (they may pass later) at most every 15 min
 SLIP = 0.02
 TP = 0.75                # +75% vs effective entry (was +100% before 2026-12-16)
 SL = -0.30               # -30% vs effective entry
 MAX_HOLD_S = 6 * 3600
 CYCLE_S = 300
-NEW_MAX_AGE_H = 6.0      # "brand-new": pair created within last 6h
-MIN_LIQ = 10000.0
-MIN_VOL_H1 = 80000.0     # skip coins with under $80k traded in the last hour (thin coins bled out)
+NEW_MAX_AGE_H = 72.0     # pair created within last 72h (was 6h; Nate 2026-12-16: buy like all the time)
+MIN_LIQ = 5000.0         # was $10k
+MIN_VOL_H1 = 5000.0      # was $80k: skip only coins with under $5k traded in the last hour
 RUG_LIQ = 100.0
 MIN_LP_LOCKED = 90.0
-TOP10_MAX = 30.0
+TOP10_MAX = 55.0         # was 30%
 MISS_CHECKS = 3
 MISS_SECS = 30 * 60
 NO_PAIR_GIVEUP_S = 3600
@@ -223,13 +225,13 @@ def evaluate(mint, pair):
     else:
         reasons.append("no_created_time")
     if liq is None or liq < MIN_LIQ:
-        reasons.append("liquidity_under_10k")
+        reasons.append("liquidity_under_5k")
     if price is None or price <= 0:
         reasons.append("no_price")
     vol_h1 = fnum((pair.get("volume") or {}).get("h1"))
     det["vol_h1"] = vol_h1
     if vol_h1 is None or vol_h1 < MIN_VOL_H1:
-        reasons.append("volume_1h_under_80k")
+        reasons.append("volume_1h_under_5k")
     time.sleep(0.6)
     try:
         rc = rugcheck(mint)
@@ -246,7 +248,7 @@ def evaluate(mint, pair):
     if nh == 0:
         reasons.append("no_holder_data")
     elif t10 > TOP10_MAX:
-        reasons.append("top10_over_30")
+        reasons.append("top10_over_55")
     lp, mtype = lp_locked_for_pair(rc, pair.get("pairAddress"))
     det["lp_locked_pct"] = lp; det["market_type"] = mtype
     if lp is None:
@@ -363,6 +365,20 @@ def check_positions(s):
         time.sleep(0.4)
     save_state(s)
 
+def recheckable(s, m, now):
+    """A coin skipped earlier (never bought) may be checked again after RECHECK_SKIPPED_S."""
+    info = s["seen"].get(m)
+    if info is None:
+        return True
+    res = str(info.get("result", ""))
+    if not res.startswith("skipped:") or res == "skipped:no_pair_data":
+        return False
+    if any(p["mint"] == m for p in s["open_positions"]):
+        return False
+    if any(t.get("mint") == m for t in s["closed_trades"]):
+        return False
+    return now - float(info.get("checked_epoch") or 0) >= RECHECK_SKIPPED_S
+
 def scan(s):
     c = s["counters"]
     mints, ok = discover()
@@ -372,14 +388,17 @@ def scan(s):
         return {"discovered": 0, "new": 0, "scanned": 0, "skipped": 0, "buys": 0, "reasons": {}}
     # retry previously pair-less mints
     pend = list(s["pending_no_pair"].keys())
-    cand = [m for m in mints if m not in s["seen"]]
+    t_scan = time.time()
+    cand = [m for m in mints if recheckable(s, m, t_scan)]
     for m in pend:
         if m not in cand and m not in s["seen"]:
             cand.append(m)
     pairs_by = fetch_pairs_for_tokens(cand) if cand else {}
     cyc = {"discovered": len(mints), "new": len(cand), "scanned": 0, "skipped": 0, "buys": 0, "reasons": {}}
     for m in cand:
-        if m in s["seen"]:
+        if m in s["seen"] and not str(s["seen"][m].get("result", "")).startswith("skipped:"):
+            continue
+        if m in s["seen"] and not recheckable(s, m, t_scan) and m not in pend:
             continue
         plist = pairs_by.get(m, [])
         if plist is None:
@@ -409,14 +428,17 @@ def scan(s):
             c["skipped"] += 1; cyc["skipped"] += 1
             for r in reasons:
                 bump_reason(s, r); cyc["reasons"][r] = cyc["reasons"].get(r, 0) + 1
-            s["seen"][m] = {"first_seen": now_iso(), "result": "skipped:" + "|".join(reasons),
-                            "symbol": det.get("symbol")}
+            prev = s["seen"].get(m) or {}
+            s["seen"][m] = {"first_seen": prev.get("first_seen") or now_iso(), "result": "skipped:" + "|".join(reasons),
+                            "symbol": det.get("symbol"), "checked_epoch": time.time()}
             csv_row(event="skip", token_symbol=det.get("symbol"), mint=m, pair_address=det.get("pair"),
                     price_usd=det.get("price"), reason="|".join(reasons), cash_after=s["cash"],
                     scanned_total=c["scanned"], skipped_total=c["skipped"])
         else:
             if any(p["mint"] == m for p in s["open_positions"]):
                 res = "passed_already_open"
+            elif cyc["buys"] >= MAX_BUYS_PER_CYCLE:
+                res = "passed_cycle_buy_cap"
             elif len(s["open_positions"]) >= MAX_OPEN:
                 res = "passed_max_open_positions"
             elif s["cash"] <= 0:
@@ -428,7 +450,12 @@ def scan(s):
                 csv_row(event="pass_no_buy", token_symbol=det.get("symbol"), mint=m,
                         pair_address=det.get("pair"), price_usd=det.get("price"), reason=res,
                         cash_after=s["cash"], scanned_total=c["scanned"], skipped_total=c["skipped"])
-            s["seen"][m] = {"first_seen": now_iso(), "result": res, "symbol": det.get("symbol")}
+            prev = s["seen"].get(m) or {}
+            # passed but not bought because slots/cash/cycle cap were full: keep it re-checkable
+            stored = ("skipped:" + res) if res in ("passed_cycle_buy_cap", "passed_max_open_positions",
+                                                   "passed_no_cash") else res
+            s["seen"][m] = {"first_seen": prev.get("first_seen") or now_iso(), "result": stored,
+                            "symbol": det.get("symbol"), "checked_epoch": time.time()}
         save_state(s)
     return cyc
 

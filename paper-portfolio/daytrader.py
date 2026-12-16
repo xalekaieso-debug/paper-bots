@@ -82,6 +82,11 @@ UNIVERSE_N = 30
 UNIVERSE_REFRESH = 24 * 3600
 Q8 = D("0.00000001")
 DETROIT = ZoneInfo("America/Detroit")
+NEW_YORK = ZoneInfo("America/New_York")
+MORNING_START = (9, 30)    # buy window opens 9:30 AM ET
+MORNING_END = (10, 30)     # ...and closes 10:30 AM ET (late ticks still get in)
+CLOSE_TIME = (16, 0)       # sell everything at/after 4:00 PM ET
+MOMENTUM_BARS = 16         # 4 hours of 15m candles
 
 STABLES = {"USDT", "USDC", "DAI", "PYUSD", "EURC", "USDS", "FDUSD", "GUSD", "PAX", "USD1",
            "BUSD", "TUSD", "USDP", "UST", "USTC", "MUSD", "USDE", "USDD", "FRAX", "LUSD",
@@ -323,6 +328,34 @@ def check_exit_candles(pos, candles):
     return None
 
 
+def in_morning_window(ts):
+    """True from 9:30 AM ET (inclusive) to 10:30 AM ET (exclusive)."""
+    d = datetime.fromtimestamp(ts, NEW_YORK)
+    return MORNING_START <= (d.hour, d.minute) < MORNING_END
+
+
+def is_market_closed(ts):
+    """True outside 9:30 AM - 4:00 PM ET, i.e. when daytrader positions must be sold."""
+    d = datetime.fromtimestamp(ts, NEW_YORK)
+    return not (MORNING_START <= (d.hour, d.minute) < CLOSE_TIME)
+
+
+def morning_entry_due(daytrader, ts):
+    """Morning buy happens only inside the window and only once per ET calendar day."""
+    today_et = datetime.fromtimestamp(ts, NEW_YORK).date().isoformat()
+    return in_morning_window(ts) and daytrader.get("last_entry_date_et") != today_et
+
+
+def momentum_4h(candles):
+    """Return over the last 4 hours of closed 15m candles (latest close vs close 16 candles earlier)."""
+    if len(candles) < MOMENTUM_BARS + 1:
+        return None
+    base = candles[-1 - MOMENTUM_BARS]["close"]
+    if base <= 0:
+        return None
+    return candles[-1]["close"] / base - 1
+
+
 def evaluate_signal(candles):
     if len(candles) < LOOKBACK + 1:
         return False, D(0), None, "not enough candles"
@@ -411,9 +444,34 @@ def run_cycle(verbose=True):
                 log(f"universe refresh failed, keeping old list: {e}")
 
         # exits
+        # outside 9:30 AM - 4:00 PM ET every open daytrader position is sold at market
+        # (4:00 PM close; also clears anything left over before the next morning's buy)
+        close_due = is_market_closed(now)
         still = []
         for pos in dt["positions"]:
             entry_t = int(pos["entry_ts"])
+            if close_due:
+                try:
+                    exit_price = cached_price(cache, pos["product"])
+                except Exception as e:
+                    errors.append(f"market_close price {pos['product']}: {e}")
+                    still.append(pos)
+                    continue
+                n, f, proceeds = sell_proceeds(pos["qty"], exit_price)
+                pnl = proceeds - D(pos["cost"])
+                dt["cash"] = str(D(dt["cash"]) + proceeds)
+                dt["fees_paid"] = str(D(dt["fees_paid"]) + f)
+                dt["closed_trades"] += 1
+                if pnl > 0:
+                    dt["wins"] += 1
+                else:
+                    dt["losses"] += 1
+                dt["realized_pnl"] = str(D(dt["realized_pnl"]) + pnl)
+                dt["last_exit_candle"][pos["product"]] = slot - 900
+                record_trade(now, "daytrader", pos["product"], "sell", pos["qty"], exit_price, n, f,
+                             "market_close", down8(pnl))
+                events.append(f"SELL {pos['product']} market_close @ {exit_price} pnl {down8(pnl)}")
+                continue
             checked = int(pos.get("checked_until", entry_t))
             exit_reason = exit_price = None
             candles = None
@@ -455,58 +513,66 @@ def run_cycle(verbose=True):
                 still.append(pos)
         dt["positions"] = still
 
-        # btc filter + entries
-        filt_on, btc_last, btc_sma = btc_filter()
-        st["btc_filter"] = {"on": bool(filt_on), "btc_1h_close": str(btc_last), "sma20": str(btc_sma),
-                            "checked_utc": iso_utc(now)}
+        # morning entries (9:30-10:30 AM ET, once per ET day). The BTC 20h SMA filter was
+        # removed on 2026-12-16 (Nate: buy in the morning, sell at close).
+        ny_now = datetime.fromtimestamp(now, NEW_YORK)
+        today_et = ny_now.date().isoformat()
         signals = []
         checked_n = 0
-        held = {p["product"] for p in dt["positions"]}
-        for u in st["universe"]:
-            pid = u["product"]
-            try:
-                candles = get_candles(pid, 900)
-            except Exception as e:
-                errors.append(f"{pid}: {e}")
-                continue
-            checked_n += 1
-            if not candles or candles[-1]["t"] < slot - 2 * 900:
-                errors.append(f"{pid}: stale/no candles")
-                continue
-            ok, ratio, ct, info = evaluate_signal(candles)
-            if ok:
-                signals.append({"product": pid, "ratio": ratio, "candle_t": ct, "info": info})
-        signals.sort(key=lambda s: -s["ratio"])
         entries = []
-        if filt_on:
-            for s in signals:
-                if len(dt["positions"]) >= MAX_POS:
-                    break
-                pid = s["product"]
-                if pid in held or dt["last_exit_candle"].get(pid) == s["candle_t"]:
-                    continue
-                price = cached_price(cache, pid)
-                eq = daytrader_equity(st, cache)
-                budget = min(POS_FRAC * eq, D(dt["cash"]))
-                if budget < D("1"):
-                    break
-                q, n, f, cost = buy_with_budget(budget, price)
-                if q <= 0 or cost > D(dt["cash"]):
-                    continue
-                dt["cash"] = str(D(dt["cash"]) - cost)
-                dt["fees_paid"] = str(D(dt["fees_paid"]) + f)
-                dt["positions"].append({
-                    "product": pid, "qty": str(q), "entry_price": str(price), "entry_ts": now,
-                    "entry_utc": iso_utc(now), "stop": str(price * (1 - SL)),
-                    "target": str(price * (1 + TP)), "cost": str(cost), "fee": str(f),
-                    "checked_until": slot, "vol_ratio": str(s["ratio"])})
-                held.add(pid)
-                record_trade(now, "daytrader", pid, "buy", q, price, n, f, "entry")
-                entries.append(pid)
-                events.append(f"BUY {pid} @ {price} qty {q} cost {cost} ({s['info']})")
-        st["last_signals"] = [{"product": s["product"], "vol_ratio": str(s["ratio"].quantize(D('0.01'))),
-                               "info": s["info"]} for s in signals]
-
+        ranked = []
+        entry_due = morning_entry_due(dt, now)
+        if entry_due:
+            held = {p["product"] for p in dt["positions"]}
+            scored, unscored = [], []
+            for u in st["universe"]:
+                pid = u["product"]
+                try:
+                    candles = get_candles(pid, 900)
+                except Exception as e:
+                    errors.append(f"{pid}: {e}")
+                    candles = []
+                checked_n += 1
+                mom = momentum_4h(candles) if candles and candles[-1]["t"] >= slot - 2 * 900 else None
+                if mom is None:
+                    unscored.append(pid)   # fallback: universe order = 24h USD volume rank
+                else:
+                    scored.append((mom, pid))
+            scored.sort(key=lambda x: (-x[0], x[1]))
+            ranked = [pid for _, pid in scored] + unscored
+            mom_by = {pid: mom for mom, pid in scored}
+            picks = [pid for pid in ranked if pid not in held][:max(0, MAX_POS - len(dt["positions"]))]
+            cash0 = D(dt["cash"])
+            if picks and cash0 >= D("1") * len(picks):
+                budget = cash0 / len(picks)
+                for i, pid in enumerate(picks):
+                    try:
+                        price = cached_price(cache, pid)
+                    except Exception as e:
+                        errors.append(f"price {pid}: {e}")
+                        continue
+                    b = D(dt["cash"]) if i == len(picks) - 1 else min(budget, D(dt["cash"]))
+                    if b < D("1"):
+                        continue
+                    q, n, f, cost = buy_with_budget(b, price)
+                    if q <= 0 or cost > D(dt["cash"]):
+                        continue
+                    dt["cash"] = str(D(dt["cash"]) - cost)
+                    dt["fees_paid"] = str(D(dt["fees_paid"]) + f)
+                    mom = mom_by.get(pid)
+                    dt["positions"].append({
+                        "product": pid, "qty": str(q), "entry_price": str(price), "entry_ts": now,
+                        "entry_utc": iso_utc(now), "stop": str(price * (1 - SL)),
+                        "target": str(price * (1 + TP)), "cost": str(cost), "fee": str(f),
+                        "checked_until": slot, "strategy": "morning_close",
+                        "momentum_4h": None if mom is None else str(mom.quantize(D("0.0001")))})
+                    held.add(pid)
+                    record_trade(now, "daytrader", pid, "buy", q, price, n, f, "morning_entry")
+                    entries.append(pid)
+                    events.append(f"BUY {pid} @ {price} qty {q} cost {cost} (morning entry, 4h momentum {mom})")
+            if entries:
+                dt["last_entry_date_et"] = today_et
+        signals = [{"product": pid, "ratio": D(0), "info": "morning rank"} for pid in ranked]
         # valuation
         dv = daytrader_equity(st, cache)
         bv = btc_value(st, cache)
@@ -527,10 +593,11 @@ def run_cycle(verbose=True):
         st["last_cycle_ts"] = now
         st["last_cycle_slot"] = slot
         save_state(st)
-        res = {"slot": iso_utc(slot), "btc_filter_on": bool(filt_on), "btc_1h_close": str(btc_last),
-               "btc_sma20": str(D(btc_sma).quantize(D('0.01'))) if btc_sma is not None else None,
-               "universe_checked": checked_n, "signals": len(signals),
-               "signal_products": [s["product"] for s in signals], "entries": entries, "events": events,
+        res = {"slot": iso_utc(slot), "strategy": "morning_close",
+               "ny_time": ny_now.strftime("%Y-%m-%d %H:%M ET"),
+               "morning_entry_due": bool(entry_due),
+               "last_entry_date_et": dt.get("last_entry_date_et"),
+               "universe_checked": checked_n, "morning_ranked": ranked[:8], "entries": entries, "events": events,
                "errors": errors, "daytrader": str(money(dv)), "btc": str(money(bv)), "hold": str(money(hv)),
                "open_positions": len(dt["positions"])}
         if verbose:
@@ -679,7 +746,28 @@ def cmd_selftest():
     assert not ok
     ok, _, _, _ = evaluate_signal(base + [{"t": 16 * 900, "high": D(11), "low": D(9), "close": D("10"), "volume": D(500)}])
     assert not ok
-    print("selftest ok: stop+target same candle -> stop_loss at stop; target only -> take_profit; stop only -> stop; "
+    ny = lambda *a: int(datetime(*a, tzinfo=NEW_YORK).timestamp())
+    assert not in_morning_window(ny(2026, 12, 17, 9, 29))
+    assert in_morning_window(ny(2026, 12, 17, 9, 30))
+    assert in_morning_window(ny(2026, 12, 17, 10, 29))
+    assert not in_morning_window(ny(2026, 12, 17, 10, 30))
+    assert in_morning_window(ny(2027, 3, 15, 9, 30))      # after DST starts
+    assert not in_morning_window(ny(2027, 3, 15, 8, 30))
+    assert morning_entry_due({}, ny(2026, 12, 17, 9, 30))
+    assert not morning_entry_due({"last_entry_date_et": "2026-12-17"}, ny(2026, 12, 17, 9, 45))
+    assert morning_entry_due({"last_entry_date_et": "2026-12-17"}, ny(2026, 12, 18, 9, 30))
+    assert not morning_entry_due({}, ny(2026, 12, 17, 12, 0))
+    assert not is_market_closed(ny(2026, 12, 17, 9, 30))
+    assert not is_market_closed(ny(2026, 12, 17, 15, 59))
+    assert is_market_closed(ny(2026, 12, 17, 16, 0))
+    assert is_market_closed(ny(2026, 12, 17, 20, 0))
+    assert is_market_closed(ny(2026, 12, 18, 8, 0))
+    assert is_market_closed(ny(2027, 3, 15, 16, 0))
+    mc = [{"t": i * 900, "close": D(100 + i)} for i in range(20)]
+    assert momentum_4h(mc) == D(119) / D(103) - 1
+    assert momentum_4h(mc[:10]) is None
+    print("selftest ok: morning window 9:30-10:30 ET, once-per-day guard, 4:00 PM ET close, DST; "
+          " stop+target same candle -> stop_loss at stop; target only -> take_profit; stop only -> stop; "
           "pre-entry and post-24h candles ignored; earlier target before later stop -> take_profit; "
           "buy cost <= budget, fee rounded up; breakout+1.5x volume signal logic ok")
     return 0
