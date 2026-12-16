@@ -507,18 +507,23 @@
    "first_seen": "2026-12-16T12:07:03-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k|lp_not_locked|rugcheck_danger",
    "symbol": "Hilbert"
+  },
+  "EG7SexYz7RfQTuJo8p9wAToi1pAUrXzUZrTgYURGpump": {
+   "first_seen": "2026-12-16T12:17:03-05:00",
+   "result": "skipped:liquidity_under_10k|no_price|volume_1h_under_80k",
+   "symbol": "AGENT"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 31,
-  "scanned": 83,
-  "skipped": 80,
+  "cycles": 32,
+  "scanned": 84,
+  "skipped": 81,
   "skip_reasons": {
-   "liquidity_under_10k": 52,
-   "volume_1h_under_80k": 75,
+   "liquidity_under_10k": 53,
+   "volume_1h_under_80k": 76,
    "top10_over_30": 27,
-   "no_price": 4,
+   "no_price": 5,
    "lp_not_locked": 4,
    "rugcheck_danger": 16,
    "not_new": 40,
@@ -531,5 +536,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T12:12:01-05:00"
+ "last_cycle": "2026-12-16T12:17:03-05:00"
 }
