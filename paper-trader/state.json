@@ -497,16 +497,21 @@
    "first_seen": "2026-12-16T11:52:04-05:00",
    "result": "skipped:lp_not_locked|rugcheck_danger",
    "symbol": "DOOMSDAY"
+  },
+  "4MoNjUbTtTHkJgKygWCPD48JsnbdShy5WqppxX8Kpump": {
+   "first_seen": "2026-12-16T12:02:03-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "FEE"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 28,
-  "scanned": 81,
-  "skipped": 78,
+  "cycles": 29,
+  "scanned": 82,
+  "skipped": 79,
   "skip_reasons": {
-   "liquidity_under_10k": 50,
-   "volume_1h_under_80k": 73,
+   "liquidity_under_10k": 51,
+   "volume_1h_under_80k": 74,
    "top10_over_30": 27,
    "no_price": 4,
    "lp_not_locked": 3,
@@ -521,5 +526,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T11:57:01-05:00"
+ "last_cycle": "2026-12-16T12:02:03-05:00"
 }
