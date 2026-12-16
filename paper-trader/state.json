@@ -1,7 +1,7 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 21.8983204960219,
+ "cash": 17.8983204960219,
  "open_positions": [
   {
    "mint": "EJoG4mp1UFo5aaiuuW8Y9MVHgNYbPReqd7fUanNZpump",
@@ -13,9 +13,9 @@
    "entry_price": 0.00012464399999999998,
    "amount_usd": 4.0,
    "qty": 32091.39629665287,
-   "last_price": 0.000115,
-   "last_liq": 20687.47,
-   "last_seen_epoch": 1797450119.4818356,
+   "last_price": 0.0001677,
+   "last_liq": 25221.4,
+   "last_seen_epoch": 1797450420.104826,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 14.800721039785318,
@@ -24,6 +24,29 @@
     "market_type": "pump_fun_amm",
     "vol_h1": 311691.68,
     "liq": 21207.45
+   }
+  },
+  {
+   "mint": "jHT5o1s9yMBgjfeGEUAsVxfmLDN6YBKtTL5eMJCpump",
+   "symbol": "BEANIE",
+   "pair": "7w4o9vvZa4iBYBt55jeuibKBtb9FZUs8uojRsM7WuzAW",
+   "buy_time": "2026-12-16T14:47:03-05:00",
+   "buy_epoch": 1797450423.9788067,
+   "market_price_at_buy": 9.271e-05,
+   "entry_price": 9.45642e-05,
+   "amount_usd": 4.0,
+   "qty": 42299.305656897646,
+   "last_price": 9.271e-05,
+   "last_liq": 26263.68,
+   "last_seen_epoch": 1797450423.978808,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 20.04015317167326,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.1316049668375651,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 151076.4,
+    "liq": 26263.68
    }
   }
  ],
@@ -784,12 +807,17 @@
    "first_seen": "2026-12-16T14:42:04-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k|top10_over_30",
    "symbol": "Ripoozi"
+  },
+  "jHT5o1s9yMBgjfeGEUAsVxfmLDN6YBKtTL5eMJCpump": {
+   "first_seen": "2026-12-16T14:47:03-05:00",
+   "result": "bought",
+   "symbol": "BEANIE"
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 61,
-  "scanned": 116,
+  "cycles": 62,
+  "scanned": 117,
   "skipped": 109,
   "skip_reasons": {
    "liquidity_under_10k": 73,
@@ -804,10 +832,10 @@
    "lp_lock_unknown": 1
   },
   "passed_not_bought": 0,
-  "buys": 7,
+  "buys": 8,
   "sells": 6,
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T14:42:04-05:00"
+ "last_cycle": "2026-12-16T14:47:03-05:00"
 }
