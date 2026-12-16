@@ -13,9 +13,9 @@
    "entry_price": 2.32152e-05,
    "amount_usd": 3.0,
    "qty": 129225.67972707536,
-   "last_price": 2.006e-05,
-   "last_liq": 8957.92,
-   "last_seen_epoch": 1797453738.7852101,
+   "last_price": 2.196e-05,
+   "last_liq": 9391.66,
+   "last_seen_epoch": 1797454038.8277185,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 24.634801843353898,
@@ -36,9 +36,9 @@
    "entry_price": 2.4877799999999998e-05,
    "amount_usd": 3.0,
    "qty": 120589.44118852954,
-   "last_price": 1.796e-05,
-   "last_liq": 7451.25,
-   "last_seen_epoch": 1797453739.2430468,
+   "last_price": 1.992e-05,
+   "last_liq": 7895.15,
+   "last_seen_epoch": 1797454039.281007,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 27.197075238878178,
@@ -59,9 +59,9 @@
    "entry_price": 2.2256400000000003e-05,
    "amount_usd": 3.0,
    "qty": 134792.68884455707,
-   "last_price": 2.6e-05,
-   "last_liq": 12476.14,
-   "last_seen_epoch": 1797453739.7113237,
+   "last_price": 2.532e-05,
+   "last_liq": 12268.44,
+   "last_seen_epoch": 1797454039.7577612,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 27.899545675626502,
@@ -82,9 +82,9 @@
    "entry_price": 0.00196248,
    "amount_usd": 3.0,
    "qty": 1528.6779992662346,
-   "last_price": 0.001988,
-   "last_liq": 128198.51,
-   "last_seen_epoch": 1797453740.1758807,
+   "last_price": 0.002155,
+   "last_liq": 131892.03,
+   "last_seen_epoch": 1797454040.224687,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 44.70255256823347,
@@ -1108,13 +1108,19 @@
    "result": "skipped:liquidity_under_5k",
    "symbol": "Anna",
    "checked_epoch": 1797453743.8188004
+  },
+  "3qkgqwfe8QiySfXXx358CKKSftbJknmcseKvRqyGpump": {
+   "first_seen": "2026-12-16T15:47:23-05:00",
+   "result": "skipped:liquidity_under_5k",
+   "symbol": "OpenNeon",
+   "checked_epoch": 1797454043.8593693
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 74,
-  "scanned": 186,
-  "skipped": 169,
+  "cycles": 75,
+  "scanned": 187,
+  "skipped": 170,
   "skip_reasons": {
    "liquidity_under_10k": 82,
    "volume_1h_under_80k": 110,
@@ -1126,7 +1132,7 @@
    "no_created_time": 1,
    "no_pair_data": 5,
    "lp_lock_unknown": 1,
-   "liquidity_under_5k": 27,
+   "liquidity_under_5k": 28,
    "volume_1h_under_5k": 38,
    "top10_over_55": 2
   },
@@ -1136,5 +1142,5 @@
   "rugs": 0,
   "wins": 4
  },
- "last_cycle": "2026-12-16T15:42:23-05:00"
+ "last_cycle": "2026-12-16T15:47:23-05:00"
 }
