@@ -1,8 +1,30 @@
 {
  "start_time": "2026-12-14T23:06:04-05:00",
  "start_bankroll": 40.0,
- "cash": 27.595391457770432,
- "open_positions": [],
+ "cash": 23.595391457770432,
+ "open_positions": [
+  {
+   "mint": "2mQGg1PANyFh9njExUknKQQmaQKpWc4vQtFtEhLVpump",
+   "symbol": "Calla",
+   "pair": "4jwsRw7NjXPvkuS9912EpkTRPsaRjCZyMEV2pxXuwFUU",
+   "buy_time": "2026-12-16T03:52:40-05:00",
+   "buy_epoch": 1797411160.9403076,
+   "market_price_at_buy": 5.367e-05,
+   "entry_price": 5.47434e-05,
+   "amount_usd": 4.0,
+   "qty": 73068.16894822023,
+   "last_price": 5.367e-05,
+   "last_liq": 13850.98,
+   "last_seen_epoch": 1797411160.9403086,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 23.191690838311697,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.10107156385633681,
+    "market_type": "pump_fun_amm"
+   }
+  }
+ ],
  "closed_trades": [
   {
    "mint": "9dx8gaSoreRFRWrpsPhgVd2GzpTdMyGco898fsD8pump",
@@ -2024,12 +2046,19 @@
    "first_seen": "2026-12-16T03:17:41-05:00",
    "result": "skipped:top10_over_30|rugcheck_danger",
    "symbol": "ZERO"
+  },
+  "2mQGg1PANyFh9njExUknKQQmaQKpWc4vQtFtEhLVpump": {
+   "first_seen": "2026-12-16T03:52:40-05:00",
+   "result": "bought",
+   "symbol": "Calla"
   }
  },
- "pending_no_pair": {},
+ "pending_no_pair": {
+  "8ATYw5PXLsfJE3KmXzn7P7n3tdkxte7L1QNa8LfZzeNz": 1797411159.857594
+ },
  "counters": {
-  "cycles": 97,
-  "scanned": 294,
+  "cycles": 98,
+  "scanned": 295,
   "skipped": 269,
   "skip_reasons": {
    "liquidity_under_10k": 198,
@@ -2044,10 +2073,10 @@
    "mint_authority": 1
   },
   "passed_not_bought": 5,
-  "buys": 20,
+  "buys": 21,
   "sells": 20,
   "rugs": 0,
   "wins": 7
  },
- "last_cycle": "2026-12-16T03:47:39-05:00"
+ "last_cycle": "2026-12-16T03:52:40-05:00"
 }
