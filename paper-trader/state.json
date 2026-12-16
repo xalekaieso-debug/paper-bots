@@ -383,23 +383,28 @@
   "3JvjHipKxQ3YErP8BfJVYq3Jt6NpAfX77tKeTVskbonk": {
    "first_seen": "2026-12-16T10:57:01-05:00",
    "result": "skipped:no_pair_data"
+  },
+  "FxYMLiGye21twjrobubsHhgzffX4ma1QWygBvxHTLnPS": {
+   "first_seen": "2026-12-16T11:07:03-05:00",
+   "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "dodo"
   }
  },
  "pending_no_pair": {
   "7mcAx4zqaMSF4h9tpREHwKWFHzPaHb5WtaUsWsyRbnum": 1797434823.1216512
  },
  "counters": {
-  "cycles": 17,
-  "scanned": 70,
-  "skipped": 69,
+  "cycles": 18,
+  "scanned": 71,
+  "skipped": 70,
   "skip_reasons": {
-   "liquidity_under_10k": 45,
-   "volume_1h_under_80k": 66,
+   "liquidity_under_10k": 46,
+   "volume_1h_under_80k": 67,
    "top10_over_30": 25,
    "no_price": 4,
    "lp_not_locked": 2,
    "rugcheck_danger": 13,
-   "not_new": 37,
+   "not_new": 38,
    "no_created_time": 1,
    "no_pair_data": 2
   },
@@ -409,5 +414,5 @@
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-16T11:02:01-05:00"
+ "last_cycle": "2026-12-16T11:07:03-05:00"
 }
