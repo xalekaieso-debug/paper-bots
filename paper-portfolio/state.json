@@ -8,10 +8,10 @@
     "qty": "0.02223735"
   },
   "btc_filter": {
-    "btc_1h_close": "42641.37",
-    "checked_utc": "2026-12-16T18:48:53Z",
+    "btc_1h_close": "43321.53",
+    "checked_utc": "2026-12-16T19:03:52Z",
     "on": false,
-    "sma20": "44063.502"
+    "sma20": "43978.922"
   },
   "daytrader": {
     "cash": "1000",
@@ -48,15 +48,36 @@
     "max_drawdown": "0.06439426110755547394130933696981344209176",
     "peak": "1018.290684742500000000000000000000000000"
   },
-  "last_cycle_slot": 1797446700,
-  "last_cycle_ts": 1797446933,
-  "last_history_hour": 1797444000,
-  "last_signals": [],
+  "last_cycle_slot": 1797447600,
+  "last_cycle_ts": 1797447832,
+  "last_history_hour": 1797447600,
+  "last_signals": [
+    {
+      "info": "close 0.09604 vs prior4h high 0.09417; vol ratio 14.05",
+      "product": "ALGO-USD",
+      "vol_ratio": "14.05"
+    },
+    {
+      "info": "close 150.08 vs prior4h high 148.74; vol ratio 2.34",
+      "product": "TAO-USD",
+      "vol_ratio": "2.34"
+    },
+    {
+      "info": "close 624.86 vs prior4h high 617.49; vol ratio 1.88",
+      "product": "ZEC-USD",
+      "vol_ratio": "1.88"
+    },
+    {
+      "info": "close 1.361 vs prior4h high 1.3594; vol ratio 1.59",
+      "product": "ICP-USD",
+      "vol_ratio": "1.59"
+    }
+  ],
   "last_values": {
-    "btc": "961.0480107890",
+    "btc": "965.0451744515",
     "daytrader": "1000",
-    "hold": "966.1228583976999999999999999999999999999",
-    "utc": "2026-12-16T18:48:53Z"
+    "hold": "971.8517345225999999999999999999999999999",
+    "utc": "2026-12-16T19:03:52Z"
   },
   "rules_version": "2026-12-14 fixed",
   "start_ts": 1797307842,
