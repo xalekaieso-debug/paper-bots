@@ -1,8 +1,9 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 36.0,
- "open_positions": [
+ "cash": 36.11639870698822,
+ "open_positions": [],
+ "closed_trades": [
   {
    "mint": "BR8R9S2psoJehA5DRDQqcYsjH8j5dtcuxADqvmFpump",
    "symbol": "TITS",
@@ -13,9 +14,9 @@
    "entry_price": 3.76176e-05,
    "amount_usd": 4.0,
    "qty": 106333.20573348647,
-   "last_price": 3.6e-05,
-   "last_liq": 11293.01,
-   "last_seen_epoch": 1797433019.5899837,
+   "last_price": 1.117e-06,
+   "last_liq": 1202.44,
+   "last_seen_epoch": 1797433319.8724475,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 7.028612475331967,
@@ -24,10 +25,16 @@
     "market_type": "pump_fun_amm",
     "vol_h1": 218876.69,
     "liq": 11400.55
-   }
+   },
+   "sell_time": "2026-12-16T10:01:59-05:00",
+   "exit_price": 1.117e-06,
+   "proceeds_usd": 0.1163987069882183,
+   "pnl_usd": -3.8836012930117816,
+   "pnl_pct": -97.09003232529454,
+   "exit_reason": "stop_loss",
+   "rug": false
   }
  ],
- "closed_trades": [],
  "seen": {
   "7smqRxkFoLKjUbPqDe4Qvf5cYVJQkG9d5nJRhc6vomo": {
    "first_seen": "2026-12-16T09:42:04-05:00",
@@ -305,7 +312,7 @@
   "3JvjHipKxQ3YErP8BfJVYq3Jt6NpAfX77tKeTVskbonk": 1797432722.956086
  },
  "counters": {
-  "cycles": 4,
+  "cycles": 5,
   "scanned": 54,
   "skipped": 53,
   "skip_reasons": {
@@ -320,9 +327,9 @@
   },
   "passed_not_bought": 0,
   "buys": 1,
-  "sells": 0,
+  "sells": 1,
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-16T09:57:02-05:00"
+ "last_cycle": "2026-12-16T10:02:02-05:00"
 }
