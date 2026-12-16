@@ -360,6 +360,11 @@
    "first_seen": "2026-12-16T10:32:05-05:00",
    "result": "skipped:not_new",
    "symbol": "BROK"
+  },
+  "Cd6Df1bsx7pF2YASZvefVQeWv4Q2VWxYcAnKAuJnpump": {
+   "first_seen": "2026-12-16T10:42:02-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k|top10_over_30",
+   "symbol": "MOSAIC"
   }
  },
  "pending_no_pair": {
@@ -368,13 +373,13 @@
   "7mcAx4zqaMSF4h9tpREHwKWFHzPaHb5WtaUsWsyRbnum": 1797434823.1216512
  },
  "counters": {
-  "cycles": 12,
-  "scanned": 65,
-  "skipped": 64,
+  "cycles": 13,
+  "scanned": 66,
+  "skipped": 65,
   "skip_reasons": {
-   "liquidity_under_10k": 42,
-   "volume_1h_under_80k": 63,
-   "top10_over_30": 24,
+   "liquidity_under_10k": 43,
+   "volume_1h_under_80k": 64,
+   "top10_over_30": 25,
    "no_price": 4,
    "lp_not_locked": 2,
    "rugcheck_danger": 13,
@@ -387,5 +392,5 @@
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-16T10:37:02-05:00"
+ "last_cycle": "2026-12-16T10:42:02-05:00"
 }
