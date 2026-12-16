@@ -1,30 +1,8 @@
 {
  "start_time": "2026-12-14T23:06:04-05:00",
  "start_bankroll": 40.0,
- "cash": 23.595391457770432,
- "open_positions": [
-  {
-   "mint": "2mQGg1PANyFh9njExUknKQQmaQKpWc4vQtFtEhLVpump",
-   "symbol": "Calla",
-   "pair": "4jwsRw7NjXPvkuS9912EpkTRPsaRjCZyMEV2pxXuwFUU",
-   "buy_time": "2026-12-16T03:52:40-05:00",
-   "buy_epoch": 1797411160.9403076,
-   "market_price_at_buy": 5.367e-05,
-   "entry_price": 5.47434e-05,
-   "amount_usd": 4.0,
-   "qty": 73068.16894822023,
-   "last_price": 5.367e-05,
-   "last_liq": 13850.98,
-   "last_seen_epoch": 1797411160.9403086,
-   "miss_count": 0,
-   "details": {
-    "top10_ex_pools": 23.191690838311697,
-    "lp_locked_pct": 100.0,
-    "age_h": 0.10107156385633681,
-    "market_type": "pump_fun_amm"
-   }
-  }
- ],
+ "cash": 26.19042209160026,
+ "open_positions": [],
  "closed_trades": [
   {
    "mint": "9dx8gaSoreRFRWrpsPhgVd2GzpTdMyGco898fsD8pump",
@@ -584,6 +562,34 @@
    "pnl_usd": 4.590750200049337,
    "pnl_pct": 114.76875500123343,
    "exit_reason": "take_profit",
+   "rug": false
+  },
+  {
+   "mint": "2mQGg1PANyFh9njExUknKQQmaQKpWc4vQtFtEhLVpump",
+   "symbol": "Calla",
+   "pair": "4jwsRw7NjXPvkuS9912EpkTRPsaRjCZyMEV2pxXuwFUU",
+   "buy_time": "2026-12-16T03:52:40-05:00",
+   "buy_epoch": 1797411160.9403076,
+   "market_price_at_buy": 5.367e-05,
+   "entry_price": 5.47434e-05,
+   "amount_usd": 4.0,
+   "qty": 73068.16894822023,
+   "last_price": 3.624e-05,
+   "last_liq": 11578.01,
+   "last_seen_epoch": 1797411457.9204392,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 23.191690838311697,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.10107156385633681,
+    "market_type": "pump_fun_amm"
+   },
+   "sell_time": "2026-12-16T03:57:37-05:00",
+   "exit_price": 3.624e-05,
+   "proceeds_usd": 2.595030633829831,
+   "pnl_usd": -1.4049693661701692,
+   "pnl_pct": -35.12423415425423,
+   "exit_reason": "stop_loss",
    "rug": false
   }
  ],
@@ -2051,17 +2057,22 @@
    "first_seen": "2026-12-16T03:52:40-05:00",
    "result": "bought",
    "symbol": "Calla"
+  },
+  "13rkgSU3DYpPiabS7nMi9tWvkL2n744KXDdEtmfHpump": {
+   "first_seen": "2026-12-16T03:57:41-05:00",
+   "result": "skipped:liquidity_under_10k",
+   "symbol": "Calla"
   }
  },
  "pending_no_pair": {
   "8ATYw5PXLsfJE3KmXzn7P7n3tdkxte7L1QNa8LfZzeNz": 1797411159.857594
  },
  "counters": {
-  "cycles": 98,
-  "scanned": 295,
-  "skipped": 269,
+  "cycles": 99,
+  "scanned": 296,
+  "skipped": 270,
   "skip_reasons": {
-   "liquidity_under_10k": 198,
+   "liquidity_under_10k": 199,
    "top10_over_30": 62,
    "rugcheck_danger": 65,
    "lp_not_locked": 15,
@@ -2074,9 +2085,9 @@
   },
   "passed_not_bought": 5,
   "buys": 21,
-  "sells": 20,
+  "sells": 21,
   "rugs": 0,
   "wins": 7
  },
- "last_cycle": "2026-12-16T03:52:40-05:00"
+ "last_cycle": "2026-12-16T03:57:41-05:00"
 }
