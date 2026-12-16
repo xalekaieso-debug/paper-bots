@@ -2062,17 +2062,22 @@
    "first_seen": "2026-12-16T03:57:41-05:00",
    "result": "skipped:liquidity_under_10k",
    "symbol": "Calla"
+  },
+  "2GJjz8ywm19g9ZGza1bMwGtcUgnS3CHvrFfBT4enrSwL": {
+   "first_seen": "2026-12-16T04:02:41-05:00",
+   "result": "skipped:no_created_time|liquidity_under_10k",
+   "symbol": "BAG"
   }
  },
  "pending_no_pair": {
   "8ATYw5PXLsfJE3KmXzn7P7n3tdkxte7L1QNa8LfZzeNz": 1797411159.857594
  },
  "counters": {
-  "cycles": 99,
-  "scanned": 296,
-  "skipped": 270,
+  "cycles": 100,
+  "scanned": 297,
+  "skipped": 271,
   "skip_reasons": {
-   "liquidity_under_10k": 199,
+   "liquidity_under_10k": 200,
    "top10_over_30": 62,
    "rugcheck_danger": 65,
    "lp_not_locked": 15,
@@ -2080,7 +2085,7 @@
    "lp_lock_unknown": 2,
    "no_price": 11,
    "no_pair_data": 11,
-   "no_created_time": 1,
+   "no_created_time": 2,
    "mint_authority": 1
   },
   "passed_not_bought": 5,
@@ -2089,5 +2094,5 @@
   "rugs": 0,
   "wins": 7
  },
- "last_cycle": "2026-12-16T03:57:41-05:00"
+ "last_cycle": "2026-12-16T04:02:41-05:00"
 }
