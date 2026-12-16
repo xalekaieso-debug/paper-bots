@@ -1,8 +1,32 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 36.11639870698822,
- "open_positions": [],
+ "cash": 32.11639870698822,
+ "open_positions": [
+  {
+   "mint": "oBt1ZWZDm4cP5uV35PtdcpqaiRHcaHyfLPGhbCYpump",
+   "symbol": "ONPAPER",
+   "pair": "GGHz3QZwbaEqvP7PfCSMVunMoFKCc3i6gBzznjopMsXT",
+   "buy_time": "2026-12-16T11:12:05-05:00",
+   "buy_epoch": 1797437525.1988952,
+   "market_price_at_buy": 7.692e-05,
+   "entry_price": 7.84584e-05,
+   "amount_usd": 4.0,
+   "qty": 50982.43145412091,
+   "last_price": 7.692e-05,
+   "last_liq": 16459.66,
+   "last_seen_epoch": 1797437525.1988957,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 3.02298632362265,
+    "lp_locked_pct": 100.0,
+    "age_h": 2.174468862236871,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 81202.95,
+    "liq": 16459.66
+   }
+  }
+ ],
  "closed_trades": [
   {
    "mint": "BR8R9S2psoJehA5DRDQqcYsjH8j5dtcuxADqvmFpump",
@@ -388,31 +412,46 @@
    "first_seen": "2026-12-16T11:07:03-05:00",
    "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k",
    "symbol": "dodo"
+  },
+  "9Tqg4a2sGwHnc6t6CyfpLZGbSAkP8Hu2TRZ4Y1iEpump": {
+   "first_seen": "2026-12-16T11:12:03-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "LAPIS"
+  },
+  "BGUh8UGVX15No6JvfgqoboygtsDkUkmfu5522osqpump": {
+   "first_seen": "2026-12-16T11:12:04-05:00",
+   "result": "skipped:not_new|liquidity_under_10k|volume_1h_under_80k|top10_over_30",
+   "symbol": "TTS"
+  },
+  "oBt1ZWZDm4cP5uV35PtdcpqaiRHcaHyfLPGhbCYpump": {
+   "first_seen": "2026-12-16T11:12:05-05:00",
+   "result": "bought",
+   "symbol": "ONPAPER"
   }
  },
  "pending_no_pair": {
   "7mcAx4zqaMSF4h9tpREHwKWFHzPaHb5WtaUsWsyRbnum": 1797434823.1216512
  },
  "counters": {
-  "cycles": 18,
-  "scanned": 71,
-  "skipped": 70,
+  "cycles": 19,
+  "scanned": 74,
+  "skipped": 72,
   "skip_reasons": {
-   "liquidity_under_10k": 46,
-   "volume_1h_under_80k": 67,
-   "top10_over_30": 25,
+   "liquidity_under_10k": 48,
+   "volume_1h_under_80k": 69,
+   "top10_over_30": 26,
    "no_price": 4,
    "lp_not_locked": 2,
    "rugcheck_danger": 13,
-   "not_new": 38,
+   "not_new": 39,
    "no_created_time": 1,
    "no_pair_data": 2
   },
   "passed_not_bought": 0,
-  "buys": 1,
+  "buys": 2,
   "sells": 1,
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-16T11:07:03-05:00"
+ "last_cycle": "2026-12-16T11:12:05-05:00"
 }
