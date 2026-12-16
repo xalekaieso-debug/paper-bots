@@ -1,32 +1,8 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 31.02762516183988,
- "open_positions": [
-  {
-   "mint": "6KUQAFrQ1h27cRnefot2o9xMH5fyrH2LNxwGrnDHpump",
-   "symbol": "MIMI",
-   "pair": "EGjFZ69qkwrQJwqcJTmY2xXFVvEjt4WXB8e2aFArRwFu",
-   "buy_time": "2026-12-16T12:27:03-05:00",
-   "buy_epoch": 1797442023.035041,
-   "market_price_at_buy": 0.0001576,
-   "entry_price": 0.000160752,
-   "amount_usd": 4.0,
-   "qty": 24883.049666567134,
-   "last_price": 0.0001576,
-   "last_liq": 24159.23,
-   "last_seen_epoch": 1797442023.0350418,
-   "miss_count": 0,
-   "details": {
-    "top10_ex_pools": 14.654001022782431,
-    "lp_locked_pct": 100.0,
-    "age_h": 0.20665333875868055,
-    "market_type": "pump_fun_amm",
-    "vol_h1": 326901.07,
-    "liq": 24159.23
-   }
-  }
- ],
+ "cash": 31.07820045794817,
+ "open_positions": [],
  "closed_trades": [
   {
    "mint": "BR8R9S2psoJehA5DRDQqcYsjH8j5dtcuxADqvmFpump",
@@ -115,6 +91,36 @@
    "proceeds_usd": 0.03634753812636166,
    "pnl_usd": -3.963652461873638,
    "pnl_pct": -99.09131154684096,
+   "exit_reason": "stop_loss",
+   "rug": false
+  },
+  {
+   "mint": "6KUQAFrQ1h27cRnefot2o9xMH5fyrH2LNxwGrnDHpump",
+   "symbol": "MIMI",
+   "pair": "EGjFZ69qkwrQJwqcJTmY2xXFVvEjt4WXB8e2aFArRwFu",
+   "buy_time": "2026-12-16T12:27:03-05:00",
+   "buy_epoch": 1797442023.035041,
+   "market_price_at_buy": 0.0001576,
+   "entry_price": 0.000160752,
+   "amount_usd": 4.0,
+   "qty": 24883.049666567134,
+   "last_price": 2.074e-06,
+   "last_liq": 1964.53,
+   "last_seen_epoch": 1797442319.6659243,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 14.654001022782431,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.20665333875868055,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 326901.07,
+    "liq": 24159.23
+   },
+   "sell_time": "2026-12-16T12:31:59-05:00",
+   "exit_price": 2.074e-06,
+   "proceeds_usd": 0.05057529610829103,
+   "pnl_usd": -3.949424703891709,
+   "pnl_pct": -98.73561759729273,
    "exit_reason": "stop_loss",
    "rug": false
   }
@@ -550,7 +556,7 @@
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 34,
+  "cycles": 35,
   "scanned": 86,
   "skipped": 82,
   "skip_reasons": {
@@ -566,9 +572,9 @@
   },
   "passed_not_bought": 0,
   "buys": 4,
-  "sells": 3,
+  "sells": 4,
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T12:27:03-05:00"
+ "last_cycle": "2026-12-16T12:32:01-05:00"
 }
