@@ -345,6 +345,21 @@
    "first_seen": "2026-12-16T10:27:03-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
    "symbol": "Favela"
+  },
+  "BCP7KBtun1QbJXRsqxqfAZHChtyFM85WCZdijoZ1pump": {
+   "first_seen": "2026-12-16T10:32:03-05:00",
+   "result": "skipped:not_new|volume_1h_under_80k",
+   "symbol": "QUOTA"
+  },
+  "2bqMXfHL7c5CQoJuZMZ8J3m64mqiHF7C8wb2SuDnpump": {
+   "first_seen": "2026-12-16T10:32:04-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "OBELISK"
+  },
+  "AhEQuwVHmBufqe9kNpsPah7qUEdAx4kETLD4R4R9pump": {
+   "first_seen": "2026-12-16T10:32:05-05:00",
+   "result": "skipped:not_new",
+   "symbol": "BROK"
   }
  },
  "pending_no_pair": {
@@ -353,17 +368,17 @@
   "7mcAx4zqaMSF4h9tpREHwKWFHzPaHb5WtaUsWsyRbnum": 1797434823.1216512
  },
  "counters": {
-  "cycles": 10,
-  "scanned": 62,
-  "skipped": 61,
+  "cycles": 11,
+  "scanned": 65,
+  "skipped": 64,
   "skip_reasons": {
-   "liquidity_under_10k": 41,
-   "volume_1h_under_80k": 61,
+   "liquidity_under_10k": 42,
+   "volume_1h_under_80k": 63,
    "top10_over_30": 24,
    "no_price": 4,
    "lp_not_locked": 2,
    "rugcheck_danger": 13,
-   "not_new": 35,
+   "not_new": 37,
    "no_created_time": 1
   },
   "passed_not_bought": 0,
@@ -372,5 +387,5 @@
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-16T10:27:03-05:00"
+ "last_cycle": "2026-12-16T10:32:05-05:00"
 }
