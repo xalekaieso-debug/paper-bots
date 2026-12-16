@@ -1,32 +1,8 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 25.800209375692244,
- "open_positions": [
-  {
-   "mint": "NLDbMmaHhhbWQuztauZYZXYHnyzxUcrDQ2du4kopump",
-   "symbol": "VAPE",
-   "pair": "4eASv5bpUL2by32DZx266CcXnWiNzuS8LjD8xQABpLeu",
-   "buy_time": "2026-12-16T13:32:04-05:00",
-   "buy_epoch": 1797445924.5347056,
-   "market_price_at_buy": 4.254e-05,
-   "entry_price": 4.3390800000000005e-05,
-   "amount_usd": 4.0,
-   "qty": 92185.44023156981,
-   "last_price": 3.945e-05,
-   "last_liq": 11801.52,
-   "last_seen_epoch": 1797447419.577837,
-   "miss_count": 0,
-   "details": {
-    "top10_ex_pools": 7.1878610803936835,
-    "lp_locked_pct": 100.0,
-    "age_h": 0.23124584859212238,
-    "market_type": "pump_fun_amm",
-    "vol_h1": 84191.45,
-    "liq": 12569.64
-   }
-  }
- ],
+ "cash": 25.8983204960219,
+ "open_positions": [],
  "closed_trades": [
   {
    "mint": "BR8R9S2psoJehA5DRDQqcYsjH8j5dtcuxADqvmFpump",
@@ -175,6 +151,36 @@
    "proceeds_usd": 2.722008917744072,
    "pnl_usd": -1.277991082255928,
    "pnl_pct": -31.949777056398197,
+   "exit_reason": "stop_loss",
+   "rug": false
+  },
+  {
+   "mint": "NLDbMmaHhhbWQuztauZYZXYHnyzxUcrDQ2du4kopump",
+   "symbol": "VAPE",
+   "pair": "4eASv5bpUL2by32DZx266CcXnWiNzuS8LjD8xQABpLeu",
+   "buy_time": "2026-12-16T13:32:04-05:00",
+   "buy_epoch": 1797445924.5347056,
+   "market_price_at_buy": 4.254e-05,
+   "entry_price": 4.3390800000000005e-05,
+   "amount_usd": 4.0,
+   "qty": 92185.44023156981,
+   "last_price": 1.086e-06,
+   "last_liq": 1157.73,
+   "last_seen_epoch": 1797447719.8593946,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 7.1878610803936835,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.23124584859212238,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 84191.45,
+    "liq": 12569.64
+   },
+   "sell_time": "2026-12-16T14:01:59-05:00",
+   "exit_price": 1.086e-06,
+   "proceeds_usd": 0.09811112032965512,
+   "pnl_usd": -3.901888879670345,
+   "pnl_pct": -97.54722199175862,
    "exit_reason": "stop_loss",
    "rug": false
   }
@@ -691,6 +697,16 @@
    "first_seen": "2026-12-16T13:52:03-05:00",
    "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
    "symbol": "deg"
+  },
+  "DsS9kavAZrHmsNNEJWSZ65kBBJSbrRXWZMjBVBAzpump": {
+   "first_seen": "2026-12-16T14:02:03-05:00",
+   "result": "skipped:liquidity_under_10k|volume_1h_under_80k",
+   "symbol": "RUNEFI"
+  },
+  "ANX6HY9pJMMpbvDVcZsAqeRLKf1mpSn66DELevyipump": {
+   "first_seen": "2026-12-16T14:02:04-05:00",
+   "result": "skipped:volume_1h_under_80k",
+   "symbol": "SANTA"
   }
  },
  "pending_no_pair": {
@@ -698,12 +714,12 @@
   "Hmr6c9ACdsWpf4iBbpjtAac6oSzKzzsLppaPC4H2agen": 1797445324.7542756
  },
  "counters": {
-  "cycles": 52,
-  "scanned": 103,
-  "skipped": 97,
+  "cycles": 53,
+  "scanned": 105,
+  "skipped": 99,
   "skip_reasons": {
-   "liquidity_under_10k": 68,
-   "volume_1h_under_80k": 92,
+   "liquidity_under_10k": 69,
+   "volume_1h_under_80k": 94,
    "top10_over_30": 33,
    "no_price": 6,
    "lp_not_locked": 4,
@@ -715,9 +731,9 @@
   },
   "passed_not_bought": 0,
   "buys": 6,
-  "sells": 5,
+  "sells": 6,
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-16T13:57:02-05:00"
+ "last_cycle": "2026-12-16T14:02:04-05:00"
 }
