@@ -14,14 +14,58 @@
     "sma20": "43954.2015"
   },
   "daytrader": {
-    "cash": "1000",
+    "cash": "249.99999999",
     "closed_trades": 0,
-    "fees_paid": "0",
+    "fees_paid": "4.47316104",
+    "last_entry_date_et": "2026-12-17",
     "last_exit_candle": {},
     "losses": 0,
-    "max_drawdown": "0",
+    "max_drawdown": "0.004473161049916",
     "peak": "1000",
-    "positions": [],
+    "positions": [
+      {
+        "checked_until": 1797517800,
+        "cost": "250.00000001",
+        "entry_price": "0.04167",
+        "entry_ts": 1797518082,
+        "entry_utc": "2026-12-17T14:34:42Z",
+        "fee": "1.49105368",
+        "momentum_4h": "0.0448",
+        "product": "STRK-USD",
+        "qty": "5963.73761271",
+        "stop": "0.04104495",
+        "strategy": "morning_close",
+        "target": "0.0429201"
+      },
+      {
+        "checked_until": 1797517800,
+        "cost": "250.00000000",
+        "entry_price": "0.2162",
+        "entry_ts": 1797518082,
+        "entry_utc": "2026-12-17T14:34:42Z",
+        "fee": "1.49105368",
+        "momentum_4h": "0.0387",
+        "product": "WLD-USD",
+        "qty": "1149.44008473",
+        "stop": "0.2129570",
+        "strategy": "morning_close",
+        "target": "0.222686"
+      },
+      {
+        "checked_until": 1797517800,
+        "cost": "250.00000000",
+        "entry_price": "0.11397",
+        "entry_ts": 1797518082,
+        "entry_utc": "2026-12-17T14:34:42Z",
+        "fee": "1.49105368",
+        "momentum_4h": "0.0347",
+        "product": "ENA-USD",
+        "qty": "2180.47684759",
+        "stop": "0.11226045",
+        "strategy": "morning_close",
+        "target": "0.1173891"
+      }
+    ],
     "realized_pnl": "0",
     "wins": 0
   },
@@ -48,15 +92,15 @@
     "max_drawdown": "0.06439426110755547394130933696981344209176",
     "peak": "1031.430213112800000000000000000000000000"
   },
-  "last_cycle_slot": 1797516900,
-  "last_cycle_ts": 1797517182,
+  "last_cycle_slot": 1797517800,
+  "last_cycle_ts": 1797518082,
   "last_history_hour": 1797516000,
   "last_signals": [],
   "last_values": {
-    "btc": "1006.3970833910",
-    "daytrader": "1000",
-    "hold": "1026.681438135600000000000000000000000000",
-    "utc": "2026-12-17T14:19:42Z"
+    "btc": "1004.7661961420",
+    "daytrader": "995.5268389500840",
+    "hold": "1024.167842022800000000000000000000000000",
+    "utc": "2026-12-17T14:34:42Z"
   },
   "rules_version": "2026-12-14 fixed",
   "start_ts": 1797307842,
