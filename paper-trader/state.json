@@ -13,9 +13,9 @@
    "entry_price": 4.81542e-05,
    "amount_usd": 3.0,
    "qty": 62299.86169430704,
-   "last_price": 5.988e-05,
-   "last_liq": 16408.29,
-   "last_seen_epoch": 1797524943.2505808,
+   "last_price": 5.362e-05,
+   "last_liq": 15490.27,
+   "last_seen_epoch": 1797525243.0432916,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 23.51990394521589,
@@ -36,9 +36,9 @@
    "entry_price": 1.2903e-05,
    "amount_usd": 3.0,
    "qty": 232504.06882120436,
-   "last_price": 1.295e-05,
-   "last_liq": 6287.26,
-   "last_seen_epoch": 1797524943.6808968,
+   "last_price": 1.245e-05,
+   "last_liq": 6143.14,
+   "last_seen_epoch": 1797525243.4710448,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 23.142404745334325,
@@ -2511,7 +2511,7 @@
    "first_seen": "2026-12-16T09:42:34-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "CBUCKS",
-   "checked_epoch": 1797524059.7295892
+   "checked_epoch": 1797525264.0335855
   },
   "DZfGSNrEgLyrreUMMF7uYvLPosPVtY7xbEimBwc8pump": {
    "first_seen": "2026-12-16T09:42:35-05:00",
@@ -3789,7 +3789,7 @@
    "first_seen": "2026-12-17T04:18:39-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|top10_over_55|rugcheck_danger",
    "symbol": "CFA",
-   "checked_epoch": 1797524062.028647
+   "checked_epoch": 1797525266.3564863
   },
   "38g8dcuzVFdoKNm61HVjnJp1KTb1mwewQ7sDrsfUETCH": {
    "first_seen": "2026-12-17T04:33:39-05:00",
@@ -3855,7 +3855,7 @@
    "first_seen": "2026-12-17T06:38:43-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "Jesus",
-   "checked_epoch": 1797524060.924985
+   "checked_epoch": 1797525265.229403
   },
   "ygUTcDWE2SfCL1SqVTtUHefWHvcRYekBDwjcdBkpump": {
    "first_seen": "2026-12-17T06:43:39-05:00",
@@ -4021,7 +4021,7 @@
    "first_seen": "2026-12-17T09:34:06-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "AIHUB",
-   "checked_epoch": 1797524057.4581318
+   "checked_epoch": 1797525262.849482
   },
   "AEmwmyXdUCwqqLzrAzg2aYmd6xCcBXaYGfX6RtD6bypg": {
    "first_seen": "2026-12-17T09:34:07-05:00",
@@ -4075,13 +4075,13 @@
    "first_seen": "2026-12-17T10:34:09-05:00",
    "result": "skipped:liquidity_under_5k|no_holder_data|lp_lock_unknown|rugcheck_danger",
    "symbol": "TOKENS",
-   "checked_epoch": 1797524054.0786335
+   "checked_epoch": 1797525260.611918
   },
   "8nptENgCiBUz8KqBKMffBMuavc9T5qFbstPmzZmkpump": {
    "first_seen": "2026-12-17T10:34:10-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "KILL",
-   "checked_epoch": 1797524055.1544213
+   "checked_epoch": 1797525261.662545
   },
   "82sxdXNCc8dN7xeUNLxbbeNMnAg2NRi57oVxPEjspump": {
    "first_seen": "2026-12-17T10:44:17-05:00",
@@ -4099,13 +4099,13 @@
    "first_seen": "2026-12-17T10:54:07-05:00",
    "result": "skipped:liquidity_under_5k",
    "symbol": "Netaninu",
-   "checked_epoch": 1797524051.4689791
+   "checked_epoch": 1797525257.8986135
   },
   "tPUr44i5RfJdAHYpkmaHoWeTYZNM5jbFdvDFmR7pump": {
    "first_seen": "2026-12-17T10:54:08-05:00",
-   "result": "skipped:liquidity_under_5k|no_holder_data|lp_lock_unknown|rugcheck_danger",
+   "result": "skipped:no_holder_data|lp_lock_unknown|rugcheck_danger",
    "symbol": "human",
-   "checked_epoch": 1797524052.5258455
+   "checked_epoch": 1797525259.0124764
   },
   "H3wbaX1bs6Djv5waLCpjVWn8Q1oPnvTBdfzZfk8npump": {
    "first_seen": "2026-12-17T11:04:06-05:00",
@@ -4129,49 +4129,62 @@
    "first_seen": "2026-12-17T11:14:07-05:00",
    "result": "skipped:no_holder_data|lp_lock_unknown|rugcheck_danger",
    "symbol": "TAMA",
-   "checked_epoch": 1797524047.2125301
+   "checked_epoch": 1797525254.7216053
   },
   "5Eeibc3j5P6bDXnccuNynbmeu4jrfhKfx2xBLJh2pump": {
    "first_seen": "2026-12-17T11:14:08-05:00",
    "result": "skipped:no_holder_data|lp_lock_unknown|rugcheck_danger",
    "symbol": "XMASPEPE",
-   "checked_epoch": 1797524048.3096108
+   "checked_epoch": 1797525255.77177
   },
   "8gfks7QN5hRmBmWEjFUkLMSFgoBomYpraToAKr2dpump": {
    "first_seen": "2026-12-17T11:14:09-05:00",
    "result": "skipped:no_holder_data|lp_lock_unknown|rugcheck_danger",
    "symbol": "George",
-   "checked_epoch": 1797524049.3989916
+   "checked_epoch": 1797525256.846626
   },
   "CKQhVo6guuxFig5yBhCrhKFGravYPPGbj7CHkg4Npump": {
    "first_seen": "2026-12-17T11:24:07-05:00",
    "result": "skipped:liquidity_under_5k|no_holder_data|lp_lock_unknown|rugcheck_danger",
    "symbol": "VANTA",
    "checked_epoch": 1797524647.90586
+  },
+  "5h61bz1Yj4qGGkmESpZQF9Bkob6mJjrpHFYpy6tHETCH": {
+   "first_seen": "2026-12-17T11:34:07-05:00",
+   "result": "skipped:liquidity_under_5k",
+   "symbol": "SATOSHI",
+   "checked_epoch": 1797525247.410017
+  },
+  "5cSS85E5udN4RpmN8vV8u4JFwDFpLotqCzcVJDX5rJuJ": {
+   "first_seen": "2026-12-17T11:34:13-05:00",
+   "result": "skipped:liquidity_under_5k",
+   "symbol": "walter",
+   "checked_epoch": 1797525253.5863373
   }
  },
  "pending_no_pair": {
-  "FSiVe6BL6SP7jrMM72S29jU19qXJjbAJ7ssWxwxpump": 1797521950.2177331
+  "FSiVe6BL6SP7jrMM72S29jU19qXJjbAJ7ssWxwxpump": 1797521950.2177331,
+  "EDrbsPFbkrwCizdh4KpdTA9LQzGmbw9GEdkGqzBsqj2Q": 1797525247.4144595
  },
  "counters": {
-  "cycles": 314,
-  "scanned": 2774,
-  "skipped": 2687,
+  "cycles": 315,
+  "scanned": 2787,
+  "skipped": 2700,
   "skip_reasons": {
    "liquidity_under_10k": 82,
    "volume_1h_under_80k": 110,
    "top10_over_30": 40,
    "no_price": 176,
    "lp_not_locked": 131,
-   "rugcheck_danger": 772,
-   "not_new": 826,
+   "rugcheck_danger": 779,
+   "not_new": 828,
    "no_created_time": 32,
    "no_pair_data": 8,
-   "lp_lock_unknown": 116,
-   "liquidity_under_5k": 1779,
-   "volume_1h_under_5k": 2077,
-   "top10_over_55": 244,
-   "no_holder_data": 47,
+   "lp_lock_unknown": 121,
+   "liquidity_under_5k": 1786,
+   "volume_1h_under_5k": 2082,
+   "top10_over_55": 245,
+   "no_holder_data": 52,
    "rugcheck_unavailable": 4
   },
   "passed_not_bought": 8,
@@ -4180,5 +4193,5 @@
   "rugs": 0,
   "wins": 23
  },
- "last_cycle": "2026-12-17T11:29:14-05:00"
+ "last_cycle": "2026-12-17T11:34:26-05:00"
 }
