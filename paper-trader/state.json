@@ -1,7 +1,7 @@
 {
  "start_time": "2026-12-16T09:39:01-05:00",
  "start_bankroll": 40.0,
- "cash": 13.352370719166505,
+ "cash": 10.352370719166505,
  "open_positions": [
   {
    "mint": "F9krCM7conm2AVAFVNhr2JCqvwW5UMD5SNmgLdbipump",
@@ -15,7 +15,7 @@
    "qty": 174757.96022508826,
    "last_price": 1.676e-05,
    "last_liq": 7230.31,
-   "last_seen_epoch": 1797480184.4287708,
+   "last_seen_epoch": 1797480484.1346471,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 28.651585331047865,
@@ -38,7 +38,7 @@
    "qty": 180995.47511312217,
    "last_price": 1.641e-05,
    "last_liq": 7021.53,
-   "last_seen_epoch": 1797480184.886924,
+   "last_seen_epoch": 1797480484.656258,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 28.444265177411033,
@@ -61,7 +61,7 @@
    "qty": 32505.534290481894,
    "last_price": 1.222e-05,
    "last_liq": 7702.05,
-   "last_seen_epoch": 1797480185.3546443,
+   "last_seen_epoch": 1797480485.193906,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 22.3658426945088,
@@ -70,6 +70,29 @@
     "market_type": "raydium_cpmm",
     "vol_h1": 35542.83,
     "liq": 7284.76
+   }
+  },
+  {
+   "mint": "95fAz1D5BdMhsbB3S7tZSCuPxZHNHNHFPb3NCtzGpump",
+   "symbol": "Achimas",
+   "pair": "CV83VUfuT97pyFgynx8ZoTons7iKUVanhKEBKNKXs3kx",
+   "buy_time": "2026-12-16T23:08:08-05:00",
+   "buy_epoch": 1797480488.8935068,
+   "market_price_at_buy": 0.000236,
+   "entry_price": 0.00024071999999999999,
+   "amount_usd": 3.0,
+   "qty": 12462.612163509471,
+   "last_price": 0.000236,
+   "last_liq": 30214.21,
+   "last_seen_epoch": 1797480488.8935072,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 31.837647386790792,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.15438872667100695,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 358425.06,
+    "liq": 30214.21
    }
   }
  ],
@@ -2422,7 +2445,7 @@
    "first_seen": "2026-12-16T18:12:30-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "WEALTH",
-   "checked_epoch": 1797479292.983931
+   "checked_epoch": 1797480494.546113
   },
   "4yeRc3DJuEwtYnuQpzSfXJLM2gwvaET4Jv8gSioypump": {
    "first_seen": "2026-12-16T18:17:25-05:00",
@@ -2524,7 +2547,7 @@
    "first_seen": "2026-12-16T19:12:27-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "??",
-   "checked_epoch": 1797479291.7169354
+   "checked_epoch": 1797480493.2894018
   },
   "3hQPAm8iLkzLWHYCjaB6DGuTPysvnciDMU3WHKhXpump": {
    "first_seen": "2026-12-16T19:17:26-05:00",
@@ -2690,7 +2713,7 @@
    "first_seen": "2026-12-16T21:28:11-05:00",
    "result": "skipped:liquidity_under_5k",
    "symbol": "PAIN",
-   "checked_epoch": 1797479289.5018468
+   "checked_epoch": 1797480492.1853638
   },
   "DGNhqFtYs6Co1g6hX9AsWbUK69HtGdxAKvLS9FBLY3kf": {
    "first_seen": "2026-12-16T21:28:13-05:00",
@@ -2739,13 +2762,31 @@
    "result": "skipped:liquidity_under_5k",
    "symbol": "Kabosu",
    "checked_epoch": 1797480189.1369855
+  },
+  "95fAz1D5BdMhsbB3S7tZSCuPxZHNHNHFPb3NCtzGpump": {
+   "first_seen": "2026-12-16T23:08:08-05:00",
+   "result": "bought",
+   "symbol": "Achimas",
+   "checked_epoch": 1797480488.893609
+  },
+  "3xbuGokU1Cf9uweAuCW4pZgybgVHAcAkyNSwUp8Vpump": {
+   "first_seen": "2026-12-16T23:08:09-05:00",
+   "result": "skipped:liquidity_under_5k",
+   "symbol": "GOTE",
+   "checked_epoch": 1797480489.996198
+  },
+  "455rYYPw2aMcNkuiqqJpk1pSfXfFbgcWJaCMjVvmpump": {
+   "first_seen": "2026-12-16T23:08:11-05:00",
+   "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
+   "symbol": "ORRIS",
+   "checked_epoch": 1797480491.091896
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 163,
-  "scanned": 1229,
-  "skipped": 1173,
+  "cycles": 164,
+  "scanned": 1235,
+  "skipped": 1178,
   "skip_reasons": {
    "liquidity_under_10k": 82,
    "volume_1h_under_80k": 110,
@@ -2753,19 +2794,19 @@
    "no_price": 69,
    "lp_not_locked": 63,
    "rugcheck_danger": 335,
-   "not_new": 348,
+   "not_new": 349,
    "no_created_time": 1,
    "no_pair_data": 6,
    "lp_lock_unknown": 10,
-   "liquidity_under_5k": 720,
-   "volume_1h_under_5k": 844,
+   "liquidity_under_5k": 724,
+   "volume_1h_under_5k": 847,
    "top10_over_55": 48
   },
   "passed_not_bought": 4,
-  "buys": 52,
+  "buys": 53,
   "sells": 49,
   "rugs": 0,
   "wins": 15
  },
- "last_cycle": "2026-12-16T23:03:16-05:00"
+ "last_cycle": "2026-12-16T23:08:14-05:00"
 }
