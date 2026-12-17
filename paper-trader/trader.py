@@ -29,6 +29,7 @@ TOP10_MAX = 55.0         # was 30%
 MISS_CHECKS = 3
 MISS_SECS = 30 * 60
 NO_PAIR_GIVEUP_S = 3600
+PRICE_HISTORY_MAX = 200  # price-path points kept per position (5-min checks; 6h hold = ~72 points)
 UA = "paper-trader/1.0 (fake-money research; read-only)"
 
 CSV_COLS = ["timestamp","event","token_symbol","mint","pair_address","price_usd","amount_usd",
@@ -120,6 +121,18 @@ def csv_row(**kw):
             if v is None: continue
             row[k] = repr(v) if isinstance(v, float) else v
         w.writerow(row)
+
+def record_price(pos, t, price, kind="c"):
+    """Price-path logging for replaying stops/take-profits later (no extra API calls).
+    Points are [unix_ts, market_price, kind]: b=buy, c=checked each cycle, r=rug/dead exit,
+    x=time exit on a stale price. Older positions without price_history get one on first check."""
+    try:
+        ph = pos.setdefault("price_history", [])
+        ph.append([int(t), float(price or 0.0), kind])
+        if len(ph) > PRICE_HISTORY_MAX:
+            del ph[1:len(ph) - PRICE_HISTORY_MAX + 1]   # keep the first (entry) point
+    except Exception:
+        pass
 
 def bump_reason(s, r):
     sr = s["counters"]["skip_reasons"]
@@ -278,6 +291,7 @@ def buy(s, mint, det):
            "amount_usd": amount, "qty": qty, "last_price": det["price"],
            "last_liq": det.get("liq"), "last_seen_epoch": time.time(), "miss_count": 0,
            "details": {k: det.get(k) for k in ("top10_ex_pools", "lp_locked_pct", "age_h", "market_type", "vol_h1", "liq")}}
+    record_price(pos, pos["buy_epoch"], det["price"], "b")
     s["open_positions"].append(pos)
     s["counters"]["buys"] += 1
     csv_row(event="buy", token_symbol=pos["symbol"], mint=mint, pair_address=pos["pair"],
@@ -338,6 +352,7 @@ def check_positions(s):
             pos["miss_count"] = pos.get("miss_count", 0) + 1
             gone = t - pos.get("last_seen_epoch", pos["buy_epoch"])
             if pos["miss_count"] >= MISS_CHECKS or gone >= MISS_SECS:
+                record_price(pos, t, 0.0, "r")
                 close(s, pos, 0.0, 0.0, f"price_data_missing({pos['miss_count']} checks,{int(gone/60)}min)", rug=True)
                 continue
         else:
@@ -347,8 +362,10 @@ def check_positions(s):
             liq = fnum((p.get("liquidity") or {}).get("usd"))
             pos["last_liq"] = liq
             if liq is None or liq < RUG_LIQ:
+                record_price(pos, t, price, "r")
                 close(s, pos, 0.0, price, f"liquidity_gone({liq!r})", rug=True)
                 continue
+            record_price(pos, t, price, "c")
             chg = price / pos["entry_price"] - 1
             reason = None
             if chg >= TP: reason = "take_profit"
@@ -361,6 +378,7 @@ def check_positions(s):
         # time exit also applies when price is missing but not yet declared dead:
         if pos in s["open_positions"] and t - pos["buy_epoch"] >= MAX_HOLD_S and pos.get("miss_count", 0) == 0:
             price = pos["last_price"]
+            record_price(pos, t, price, "x")
             close(s, pos, pos["qty"] * price * (1 - SLIP), price, "time_exit_6h")
         time.sleep(0.4)
     save_state(s)

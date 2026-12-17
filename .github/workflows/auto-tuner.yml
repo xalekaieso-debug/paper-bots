@@ -1,0 +1,54 @@
+name: auto-tuner
+# Free hourly tuner for the FAKE-money paper bots (auto_tuner.py, Python stdlib only).
+# Does not trade, never cancels runs, never touches the bot workflows or loop.sh.
+on:
+  schedule:
+    - cron: "30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-tuner
+  cancel-in-progress: false
+
+jobs:
+  tune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run auto_tuner.py and push any change between bot ticks
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          MSG="$RUNNER_TEMP/auto_tuner_msg.txt"
+          for i in 1 2 3; do
+            rm -f "$MSG"
+            python3 auto_tuner.py --sync --msg-file "$MSG"
+            if [ -z "$(git status --porcelain)" ]; then
+              echo "no changes"
+              exit 0
+            fi
+            git add -A
+            git commit -q -F "$MSG" || git commit -q -m "auto-tuner: update"
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              echo "pushed $(git rev-parse --short HEAD)"
+              exit 0
+            fi
+            # a bot tick touched the same files: drop our commit, re-read fresh state, decide again
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main
+            sleep $((i * 15))
+          done
+          echo "could not push after 3 tries; will try again next hour"
+          exit 1

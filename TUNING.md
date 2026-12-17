@@ -89,3 +89,25 @@ tuned today, so both runs were archived and both balances reset.
   daytrader.py init at live Coinbase prices (btc, hold and daytrader all start at $1,000);
   history.csv and daemon.log start clean. Rules unchanged (-2.5% stop, +15% take profit,
   9:30 AM ET buy, 4:00 PM ET close).
+
+## 2026-12-17 ~2:00 PM ET: price-path logging + free auto_tuner.py (no trading rules changed, no balance reset)
+
+Nate wanted to save Grok Bot usage, so the hourly tuning check moved into a free GitHub Actions script.
+- Both bots now save the prices they already check while holding a coin (no extra API calls):
+  paper-trader keeps a price_history list on each position (kept in closed_trades in state.json);
+  paper-portfolio keeps it on each daytrader position and writes each closed trade with its path
+  to paper-portfolio/price_history.jsonl. Backward-compatible with positions opened before this.
+- Script backups: paper-trader/archive/rules-2026-12-17-1356/trader.py, paper-portfolio/archive/rules-2026-12-17-1356/daytrader.py.
+- New auto_tuner.py (stdlib only) runs hourly at :30 via .github/workflows/auto-tuner.yml. Per bot it waits
+  for 15+ closed trades with price paths since the last change, replays one small step of ONE exit knob
+  (paper-trader: take-profit -0.15, stop-loss 5 pts tighter, max hold -1h; paper-portfolio: take-profit -2.5 pts
+  with a 10% floor, stop-loss 0.5 pts tighter with a 1% floor) and changes it only if the replay beats the
+  current rule on BOTH win rate (+5 pts) and net P&L. On a change or rollback it backs up the script, archives
+  the run, resets that bot ($40 / $1,000) for a fresh read and logs here. It rolls a change back if the next
+  15+ trades are clearly worse, and never retries a rolled-back value.
+- It never touches buy filters, position limits, the 9:30 AM-4:00 PM ET schedule, workflows or loop.sh.
+  Only one bot is changed per run, and it waits for a gap between bot ticks before pushing.
+- Wider stops, higher take-profits or longer holds can't be replayed (prices after a real exit are not saved),
+  so the tuner only tries changes that exit earlier.
+- To pause it: add a line that starts with AUTO_TUNER_PAUSE: followed by all, paper-trader or paper-portfolio.
+- tuner_state.json (repo root) remembers the last change per bot for rollback checks.

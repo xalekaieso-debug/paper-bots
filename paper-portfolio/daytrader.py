@@ -105,6 +105,8 @@ WRAPPED = {"WBTC", "CBBTC", "CBETH", "WETH", "STETH", "WSTETH", "TBTC", "SOLVBTC
 
 TRADE_COLS = ["timestamp_utc", "portfolio", "product", "side", "qty", "price", "notional",
               "fee", "reason", "pnl_after_fees"]
+PRICE_PATHS = os.path.join(DIR, "price_history.jsonl")   # one line per closed daytrader trade
+PRICE_HISTORY_MAX = 400
 HIST_COLS = ["timestamp_utc", "daytrader_value", "daytrader_cash", "open_positions",
              "btc_value", "hold_value"]
 
@@ -291,6 +293,34 @@ def record_trade(ts, portfolio, product, side, qty, price, notional, fee, reason
         "reason": reason, "pnl_after_fees": "" if pnl == "" else str(pnl)})
 
 
+def record_price(pos, t, low, high, close, kind):
+    """Price-path logging for replaying stops/take-profits later (no extra API calls).
+    Points are [unix_ts, low, high, close, kind]: b=buy, c=closed 15m candle the exit check
+    already fetched, p=ticker price checked this cycle, x=exit price (market close).
+    Older positions without price_history get one on first check."""
+    try:
+        ph = pos.setdefault("price_history", [])
+        ph.append([int(t), float(low), float(high), float(close), kind])
+        if len(ph) > PRICE_HISTORY_MAX:
+            del ph[1:len(ph) - PRICE_HISTORY_MAX + 1]   # keep the first (entry) point
+    except Exception:
+        pass
+
+
+def save_closed_path(pos, ts, exit_price, reason, pnl):
+    """Append the closed trade with its price path to price_history.jsonl (never raises)."""
+    try:
+        rec = {"product": pos["product"], "entry_ts": int(pos["entry_ts"]), "entry_price": str(pos["entry_price"]),
+               "qty": str(pos["qty"]), "cost": str(pos["cost"]), "stop": str(pos.get("stop")),
+               "target": str(pos.get("target")), "exit_ts": int(ts), "exit_price": str(exit_price),
+               "exit_reason": reason, "pnl_after_fees": str(pnl), "sl": str(SL), "tp": str(TP),
+               "price_history": pos.get("price_history", [])}
+        with open(PRICE_PATHS, "a") as f:
+            f.write(json.dumps(rec, separators=(",", ":")) + "\n")
+    except Exception as e:
+        log(f"price path save failed: {e}")
+
+
 def buy_with_budget(budget, price):
     """budget = total cash to spend incl fee. qty rounded down, notional & fee rounded up."""
     qty = down8((D(budget) / (1 + FEE)) / D(price))
@@ -472,6 +502,8 @@ def run_cycle(verbose=True):
                     dt["losses"] += 1
                 dt["realized_pnl"] = str(D(dt["realized_pnl"]) + pnl)
                 dt["last_exit_candle"][pos["product"]] = slot - 900
+                record_price(pos, now, exit_price, exit_price, exit_price, "x")
+                save_closed_path(pos, now, exit_price, "market_close", down8(pnl))
                 record_trade(now, "daytrader", pos["product"], "sell", pos["qty"], exit_price, n, f,
                              "market_close", down8(pnl))
                 events.append(f"SELL {pos['product']} market_close @ {exit_price} pnl {down8(pnl)}")
@@ -485,6 +517,9 @@ def run_cycle(verbose=True):
                 errors.append(f"exit candles {pos['product']}: {e}")
             if candles is not None:
                 candles = [c for c in candles if c["t"] >= checked]
+                for c in sorted(candles, key=lambda c: c["t"]):
+                    if entry_t <= c["t"] < entry_t + MAX_HOLD:
+                        record_price(pos, c["t"], c["low"], c["high"], c["close"], "c")
                 r = check_exit_candles(pos, candles)
                 if r:
                     exit_reason, exit_price = r
@@ -492,6 +527,7 @@ def run_cycle(verbose=True):
                     pos["checked_until"] = candles[-1]["t"] + 900
             if exit_reason is None:
                 cur = cached_price(cache, pos["product"])
+                record_price(pos, now, cur, cur, cur, "p")
                 if cur <= D(pos["stop"]):
                     exit_reason, exit_price = "stop_loss", min(D(pos["stop"]), cur)
                 elif now >= entry_t + MAX_HOLD:
@@ -510,6 +546,7 @@ def run_cycle(verbose=True):
                     dt["losses"] += 1
                 dt["realized_pnl"] = str(D(dt["realized_pnl"]) + pnl)
                 dt["last_exit_candle"][pos["product"]] = slot - 900
+                save_closed_path(pos, now, exit_price, exit_reason, down8(pnl))
                 record_trade(now, "daytrader", pos["product"], "sell", pos["qty"], exit_price, n, f,
                              exit_reason, down8(pnl))
                 events.append(f"SELL {pos['product']} {exit_reason} @ {exit_price} pnl {down8(pnl)}")
@@ -582,7 +619,8 @@ def run_cycle(verbose=True):
                         "entry_utc": iso_utc(now), "stop": str(price * (1 - SL)),
                         "target": str(price * (1 + TP)), "cost": str(cost), "fee": str(f),
                         "checked_until": slot, "strategy": "morning_close",
-                        "momentum_4h": None if mom is None else str(mom.quantize(D("0.0001")))})
+                        "momentum_4h": None if mom is None else str(mom.quantize(D("0.0001"))),
+                        "price_history": [[int(now), float(price), float(price), float(price), "b"]]})
                     held.add(pid)
                     record_trade(now, "daytrader", pid, "buy", q, price, n, f, "morning_entry")
                     entries.append(pid)
