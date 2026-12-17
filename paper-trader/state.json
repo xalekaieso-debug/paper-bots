@@ -13,9 +13,9 @@
    "entry_price": 2.2970400000000003e-05,
    "amount_usd": 2.276683883022792,
    "qty": 99113.81094899487,
-   "last_price": 3.416e-05,
-   "last_liq": 10991.72,
-   "last_seen_epoch": 1797511115.3088942,
+   "last_price": 3.12e-05,
+   "last_liq": 10461.02,
+   "last_seen_epoch": 1797511414.9156907,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 19.802844271711272,
@@ -36,9 +36,9 @@
    "entry_price": 0.000109548,
    "amount_usd": 3.0,
    "qty": 27385.255778288967,
-   "last_price": 0.0001441,
-   "last_liq": 24170.46,
-   "last_seen_epoch": 1797511115.7369342,
+   "last_price": 0.0001226,
+   "last_liq": 22223.6,
+   "last_seen_epoch": 1797511415.3387017,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 5.1989385837196185,
@@ -3704,26 +3704,38 @@
    "result": "skipped:liquidity_under_5k|no_holder_data|lp_lock_unknown|rugcheck_danger",
    "symbol": "XMAS",
    "checked_epoch": 1797511119.1884017
+  },
+  "5iG4mhAprNnG4UgjaMXpDBd8oit4ewJEaPCpV7k7xsfm": {
+   "first_seen": "2026-12-17T07:43:38-05:00",
+   "result": "skipped:liquidity_under_5k|volume_1h_under_5k|lp_not_locked|rugcheck_danger",
+   "symbol": "49ers",
+   "checked_epoch": 1797511418.7718797
+  },
+  "43Bv9LrTd3DHbuTHicbhaid72K8R5CdLb2btC2XAETCH": {
+   "first_seen": "2026-12-17T07:43:39-05:00",
+   "result": "skipped:liquidity_under_5k",
+   "symbol": "TBC",
+   "checked_epoch": 1797511419.717268
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 267,
-  "scanned": 2308,
-  "skipped": 2229,
+  "cycles": 268,
+  "scanned": 2310,
+  "skipped": 2231,
   "skip_reasons": {
    "liquidity_under_10k": 82,
    "volume_1h_under_80k": 110,
    "top10_over_30": 40,
    "no_price": 147,
-   "lp_not_locked": 108,
-   "rugcheck_danger": 635,
+   "lp_not_locked": 109,
+   "rugcheck_danger": 636,
    "not_new": 669,
    "no_created_time": 20,
    "no_pair_data": 8,
    "lp_lock_unknown": 68,
-   "liquidity_under_5k": 1473,
-   "volume_1h_under_5k": 1744,
+   "liquidity_under_5k": 1475,
+   "volume_1h_under_5k": 1745,
    "top10_over_55": 189,
    "no_holder_data": 13
   },
@@ -3733,5 +3745,5 @@
   "rugs": 0,
   "wins": 21
  },
- "last_cycle": "2026-12-17T07:38:45-05:00"
+ "last_cycle": "2026-12-17T07:43:39-05:00"
 }
