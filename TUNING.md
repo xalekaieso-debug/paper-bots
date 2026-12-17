@@ -50,3 +50,24 @@ Backup of the old script: paper-portfolio/archive/2026-12-16-pre-morning-close/d
 NOTE FOR paper tuner: paper-portfolio is intentionally set to buy at 9:30 AM ET and sell
 at 4:00 PM ET every day. Tune selection/stops within this schedule only; do not re-add a
 filter that blocks morning entries and do not remove the 4:00 PM ET close.
+
+## 2026-12-17 ~1:45 PM ET: paper-portfolio daytrader wider take-profit, slightly wider stop, 4-coin buy fix
+
+Backup of the previous script: paper-portfolio/archive/2026-12-17-pre-wide-stops/daytrader.py
+
+Nate wants it to cut losses fairly quickly, and let winners ride until 4:00 PM ET unless
+there is a huge jump.
+- Stop-loss SL: -1.5% -> -2.5% (D("0.025")). Cut losses fairly quickly.
+- Take-profit TP: +3% -> +15% (D("0.15")). Let winners ride to the 4:00 PM ET close unless a huge jump.
+- Unchanged: morning buy 9:30-10:30 AM ET once per day, 4:00 PM ET market_close sell.
+
+Why the 2026-12-17 9:34 AM ET morning buy bought only 3 coins (STRK, WLD, ENA):
+- Ranking was STRK, WLD, ENA, ALGO. The first three buys cost 250.00000001 + 250 + 250,
+  leaving cash 249.99999999.
+- The 4th buy (ALGO) was sized from that remaining cash, but rounding made its cost
+  250.00000000, one hundred-millionth above the cash left, so it was silently skipped
+  and $250 sat idle. No price fetch failed (errors were empty in the run log).
+Fix:
+- buy_with_budget now keeps shrinking the quantity until the cost fits the budget.
+- If a morning pick fails (price fetch error or can't be sized), the next-ranked coin is
+  bought instead, until 4 slots are filled. Skips are now logged in errors.

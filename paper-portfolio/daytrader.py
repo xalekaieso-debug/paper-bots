@@ -24,7 +24,7 @@ Three fake portfolios, $1,000 each, started at init.
    on the same signal candle it was last exited on.
    Sizing: position cost incl. fee = min(20% of current daytrader equity, cash).
    Max 4 open positions.
-   Exits: take profit +3% of entry price, stop loss -1.5% of entry price, or
+   Exits: take profit +15% of entry price, stop loss -2.5% of entry price, or
    time exit 24h after entry. Each cycle checks the closed 15m candles since the
    last check (only candles that began at/after entry): low <= stop -> exit at
    stop; high >= target -> exit at target; both in one candle -> STOP first.
@@ -70,8 +70,8 @@ UA = "paper-portfolio-daytrader/1.0 (public market data, paper trading)"
 D = Decimal
 START_CASH = D("1000")
 FEE = D("0.006")
-TP = D("0.03")
-SL = D("0.015")
+TP = D("0.15")           # +15% (was +3%): let winners ride to the 4:00 PM ET close unless a huge jump
+SL = D("0.025")          # -2.5% (was -1.5%): cut losses fairly quickly (Nate 2026-12-17)
 VOL_MULT = D("1.5")
 LOOKBACK = 16
 BTC_SMA_N = 20
@@ -297,8 +297,12 @@ def buy_with_budget(budget, price):
     notional = up8(qty * D(price))
     fee = up8(notional * FEE)
     cost = notional + fee
-    if cost > D(budget) and qty > 0:
-        qty = down8(qty - Q8)
+    for _ in range(50):
+        if cost <= D(budget) or qty <= 0:
+            break
+        # drop enough units to cover the overshoot (at least one 1e-8 step)
+        steps = max(D(1), ((cost - D(budget)) / D(price) / Q8).to_integral_value(rounding=ROUND_UP))
+        qty = down8(max(D(0), qty - steps * Q8))
         notional = up8(qty * D(price))
         fee = up8(notional * FEE)
         cost = notional + fee
@@ -541,21 +545,34 @@ def run_cycle(verbose=True):
             scored.sort(key=lambda x: (-x[0], x[1]))
             ranked = [pid for _, pid in scored] + unscored
             mom_by = {pid: mom for mom, pid in scored}
-            picks = [pid for pid in ranked if pid not in held][:max(0, MAX_POS - len(dt["positions"]))]
+            # Walk down the ranking until MAX_POS slots are filled, so a coin whose price
+            # fetch fails (or that can't be sized) is replaced by the next-ranked coin.
+            # 2026-12-17: the 4th pick was dropped and $250 sat idle because rounding made
+            # its cost 0.00000001 above the cash left.
+            candidates = [pid for pid in ranked if pid not in held]
+            slots = max(0, MAX_POS - len(dt["positions"]))
             cash0 = D(dt["cash"])
-            if picks and cash0 >= D("1") * len(picks):
-                budget = cash0 / len(picks)
-                for i, pid in enumerate(picks):
+            if slots > 0 and candidates and cash0 >= D("1") * slots:
+                budget = cash0 / slots
+                ci = 0
+                while len(entries) < slots and ci < len(candidates):
+                    pid = candidates[ci]
+                    ci += 1
                     try:
                         price = cached_price(cache, pid)
                     except Exception as e:
                         errors.append(f"price {pid}: {e}")
                         continue
-                    b = D(dt["cash"]) if i == len(picks) - 1 else min(budget, D(dt["cash"]))
-                    if b < D("1"):
+                    if price <= 0:
+                        errors.append(f"price {pid}: bad price {price}")
                         continue
+                    last_slot = len(entries) == slots - 1 or ci == len(candidates)
+                    b = D(dt["cash"]) if last_slot else min(budget, D(dt["cash"]))
+                    if b < D("1"):
+                        break
                     q, n, f, cost = buy_with_budget(b, price)
                     if q <= 0 or cost > D(dt["cash"]):
+                        errors.append(f"size {pid}: qty {q} cost {cost} cash {dt['cash']}")
                         continue
                     dt["cash"] = str(D(dt["cash"]) - cost)
                     dt["fees_paid"] = str(D(dt["fees_paid"]) + f)
@@ -766,6 +783,11 @@ def cmd_selftest():
     mc = [{"t": i * 900, "close": D(100 + i)} for i in range(20)]
     assert momentum_4h(mc) == D(119) / D(103) - 1
     assert momentum_4h(mc[:10]) is None
+    for budget_s, price_s in [("250", "0.04167"), ("249.99999999", "0.1035"), ("249.99999999", "0.10"),
+                              ("333.33333333", "0.04167"), ("100", "0.2162")]:
+        q, n, f, cost = buy_with_budget(D(budget_s), D(price_s))
+        assert cost <= D(budget_s) and q > 0, (budget_s, price_s, cost)
+    assert SL == D("0.025") and TP == D("0.15")
     print("selftest ok: morning window 9:30-10:30 ET, once-per-day guard, 4:00 PM ET close, DST; "
           " stop+target same candle -> stop_loss at stop; target only -> take_profit; stop only -> stop; "
           "pre-entry and post-24h candles ignored; earlier target before later stop -> take_profit; "
