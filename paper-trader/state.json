@@ -13,9 +13,9 @@
    "entry_price": 1.4953200000000001e-05,
    "amount_usd": 3.0,
    "qty": 200625.9529732766,
-   "last_price": 2.526e-05,
-   "last_liq": 12449.44,
-   "last_seen_epoch": 1797533713.3238223,
+   "last_price": 2.071e-05,
+   "last_liq": 11331.37,
+   "last_seen_epoch": 1797534013.5330284,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 0.0,
@@ -24,7 +24,14 @@
     "market_type": "raydium_launchlab",
     "vol_h1": 54526.61,
     "liq": 9567.17
-   }
+   },
+   "price_history": [
+    [
+     1797534013,
+     2.071e-05,
+     "c"
+    ]
+   ]
   },
   {
    "mint": "UZckfiUcey6YzHDKJ4J9XGDXkPF8i9WuxNZADaWpump",
@@ -36,9 +43,9 @@
    "entry_price": 0.000110874,
    "amount_usd": 3.0,
    "qty": 27057.741219762975,
-   "last_price": 0.0001088,
-   "last_liq": 20437.07,
-   "last_seen_epoch": 1797533713.8006065,
+   "last_price": 0.0001095,
+   "last_liq": 20496.9,
+   "last_seen_epoch": 1797534013.9965875,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 7.90837653486933,
@@ -47,7 +54,14 @@
     "market_type": "pump_fun_amm",
     "vol_h1": 45415.84,
     "liq": 20433.13
-   }
+   },
+   "price_history": [
+    [
+     1797534013,
+     0.0001095,
+     "c"
+    ]
+   ]
   },
   {
    "mint": "9qdi9vppABRspDoRTVaqXtjJDq86sWNyk7bFXvyhpump",
@@ -59,9 +73,9 @@
    "entry_price": 1.66056e-05,
    "amount_usd": 3.0,
    "qty": 180661.94536782772,
-   "last_price": 1.752e-05,
-   "last_liq": 7440.2,
-   "last_seen_epoch": 1797533714.2741623,
+   "last_price": 1.533e-05,
+   "last_liq": 6894.24,
+   "last_seen_epoch": 1797534014.4633784,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 22.4130331831297,
@@ -70,7 +84,14 @@
     "market_type": "pump_fun",
     "vol_h1": 7266.74,
     "liq": 7138.51
-   }
+   },
+   "price_history": [
+    [
+     1797534014,
+     1.533e-05,
+     "c"
+    ]
+   ]
   },
   {
    "mint": "5h61bz1Yj4qGGkmESpZQF9Bkob6mJjrpHFYpy6tHETCH",
@@ -82,9 +103,9 @@
    "entry_price": 1.64118e-05,
    "amount_usd": 3.0,
    "qty": 182795.3058165466,
-   "last_price": 1.605e-05,
-   "last_liq": 9319.56,
-   "last_seen_epoch": 1797533714.7368407,
+   "last_price": 2.079e-05,
+   "last_liq": 10875.38,
+   "last_seen_epoch": 1797534014.924625,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 24.79264153956585,
@@ -93,7 +114,14 @@
     "market_type": "pump_fun",
     "vol_h1": 16107.16,
     "liq": 9333.82
-   }
+   },
+   "price_history": [
+    [
+     1797534014,
+     2.079e-05,
+     "c"
+    ]
+   ]
   }
  ],
  "closed_trades": [],
@@ -397,6 +425,18 @@
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "PIPLUP",
    "checked_epoch": 1797533701.0571468
+  },
+  "78XtwxfPoyJv3wEHbqJ2YXiVhCLSTVct98kwc7ELpump": {
+   "first_seen": "2026-12-17T14:00:19-05:00",
+   "result": "skipped:liquidity_under_5k|no_holder_data|lp_lock_unknown|rugcheck_danger",
+   "symbol": "PERPETCHY",
+   "checked_epoch": 1797534019.053933
+  },
+  "33JBtLagJc1TuKuQo6kn9PsGuDrxEJwjNmC2X16apump": {
+   "first_seen": "2026-12-17T14:00:20-05:00",
+   "result": "skipped:liquidity_under_5k|no_holder_data|lp_lock_unknown|rugcheck_danger",
+   "symbol": "POPDOG",
+   "checked_epoch": 1797534020.057046
   }
  },
  "pending_no_pair": {
@@ -404,14 +444,14 @@
   "FSiVe6BL6SP7jrMM72S29jU19qXJjbAJ7ssWxwxpump": 1797533695.5146987
  },
  "counters": {
-  "cycles": 2,
-  "scanned": 50,
-  "skipped": 46,
+  "cycles": 3,
+  "scanned": 52,
+  "skipped": 48,
   "skip_reasons": {
-   "no_holder_data": 14,
-   "lp_lock_unknown": 14,
-   "rugcheck_danger": 22,
-   "liquidity_under_5k": 22,
+   "no_holder_data": 16,
+   "lp_lock_unknown": 16,
+   "rugcheck_danger": 24,
+   "liquidity_under_5k": 24,
    "no_price": 5,
    "volume_1h_under_5k": 35,
    "not_new": 14,
@@ -424,5 +464,5 @@
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-17T13:55:17-05:00"
+ "last_cycle": "2026-12-17T14:00:20-05:00"
 }
