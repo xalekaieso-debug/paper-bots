@@ -1,5 +1,10 @@
 # TUNING.md
 
+STANDING RULE FROM NATE (2026-12-17): Every time either bot is tuned or rolled back,
+archive its current run (state.json, trades.csv, logs, and history.csv for paper-portfolio)
+under <bot>/archive/ and reset that bot to a fresh starting balance ($40 for paper-trader,
+$1,000 for paper-portfolio) for a clean read.
+
 Log of rule changes made by paper tuner to the two FAKE-money paper trading bots:
 paper-trader (Solana memecoins) and paper-portfolio (normal crypto day trading).
 
@@ -9,7 +14,7 @@ Rules:
 - Before changing, replay the closed trades under the old rule and the proposed rule. Only change if the replay is clearly better on BOTH win rate AND net P&L.
 - Before editing, copy the current script to <bot>/archive/rules-<YYYY-MM-DD-HHMM>/ (America/Detroit time).
 - If a change makes the next 15+ trades worse than before it, roll it back and log it here.
-- Never edit state.json, trades.csv, balances or start_time; never touch workflows, loop.sh, or real money.
+- Never edit state.json, trades.csv, balances or start_time except for the archive + fresh-balance reset required by the standing rule above; never touch workflows, loop.sh, or real money.
 
 ## Log
 
@@ -71,3 +76,16 @@ Fix:
 - buy_with_budget now keeps shrinking the quantity until the cost fits the budget.
 - If a morning pick fails (price fetch error or can't be sized), the next-ranked coin is
   bought instead, until 4 slots are filled. Skips are now logged in errors.
+
+## 2026-12-17 ~1:50 PM ET: reset both bots to fresh balances (Nate's reset-on-tune rule)
+
+Nate: "We need to reset them every time we tune them for a fresh read". Both bots were
+tuned today, so both runs were archived and both balances reset.
+- paper-trader: old run archived to paper-trader/archive/2026-12-17-pre-reset/
+  (state.json, trades.csv, trader.log). state.json reset to fresh $40.00, trades.csv
+  back to header only, trader.log emptied. Rules unchanged.
+- paper-portfolio: old run archived to paper-portfolio/archive/2026-12-17-pre-reset/
+  (state.json, trades.csv, history.csv, daemon.log). Fresh $1,000.00 made with
+  daytrader.py init at live Coinbase prices (btc, hold and daytrader all start at $1,000);
+  history.csv and daemon.log start clean. Rules unchanged (-2.5% stop, +15% take profit,
+  9:30 AM ET buy, 4:00 PM ET close).

@@ -1,193 +1,175 @@
 {
   "btc": {
-    "cash": "2.0E-7",
-    "entry_price": "44701.18",
-    "fees_paid": "5.96421472",
-    "max_drawdown": "0.07159072628041261977689709862257948836079",
-    "peak": "1029.2919918305",
-    "qty": "0.02223735"
-  },
-  "btc_filter": {
-    "btc_1h_close": "43724.99",
-    "checked_utc": "2026-12-16T20:33:53Z",
-    "on": false,
-    "sma20": "43954.2015"
+    "cash": "0.00018302",
+    "entry_price": "46146.45",
+    "fees_paid": "5.96421363",
+    "max_drawdown": "0.0060801036277",
+    "peak": "1000",
+    "qty": "0.02154089"
   },
   "daytrader": {
-    "cash": "1001.48806460",
-    "closed_trades": 3,
-    "fees_paid": "9.00930631",
-    "last_entry_date_et": "2026-12-17",
-    "last_exit_candle": {
-      "ENA-USD": 1797518700,
-      "STRK-USD": 1797517800,
-      "WLD-USD": 1797518700
-    },
-    "losses": 1,
-    "max_drawdown": "0.0054083092172027",
-    "peak": "1001.48806460",
+    "cash": "1000",
+    "closed_trades": 0,
+    "fees_paid": "0",
+    "last_exit_candle": {},
+    "losses": 0,
+    "max_drawdown": "0",
+    "peak": "1000",
     "positions": [],
-    "realized_pnl": "1.48806460",
-    "wins": 2
+    "realized_pnl": "0",
+    "wins": 0
   },
   "hold": {
-    "cash": "0.0000044599999999999999999999999999999",
-    "fees_paid": "5.96421470",
+    "cash": "0.0003855199999999999999999999999999999",
+    "fees_paid": "5.96421243",
     "holdings": [
       {
-        "entry_price": "44701.18",
+        "entry_price": "46146.45",
         "product": "BTC-USD",
-        "qty": "0.00741245"
+        "qty": "0.00718029"
       },
       {
-        "entry_price": "1372.19",
+        "entry_price": "1488.17",
         "product": "ETH-USD",
-        "qty": "0.24147185"
+        "qty": "0.22265282"
       },
       {
-        "entry_price": "54.91",
+        "entry_price": "57.96",
         "product": "SOL-USD",
-        "qty": "6.03433366"
+        "qty": "5.71679195"
       }
     ],
-    "max_drawdown": "0.06439426110755547394130933696981344209176",
-    "peak": "1055.337650627700000000000000000000000000"
+    "max_drawdown": "0.0059805771263000000000000000000000000001",
+    "peak": "1000"
   },
-  "last_cycle_slot": 1797533100,
-  "last_cycle_ts": 1797533394,
-  "last_history_hour": 1797530400,
-  "last_signals": [],
-  "last_values": {
-    "btc": "1025.8249665920",
-    "daytrader": "1001.48806460",
-    "hold": "1051.011385905700000000000000000000000000",
-    "utc": "2026-12-17T18:49:54Z"
-  },
+  "last_cycle_slot": null,
+  "last_cycle_ts": null,
+  "last_history_hour": null,
   "rules_version": "2026-12-14 fixed",
-  "start_ts": 1797307842,
-  "start_utc": "2026-12-15T04:10:42Z",
+  "start_ts": 1797533403,
+  "start_utc": "2026-12-17T18:50:03Z",
   "start_value": "1000",
   "universe": [
     {
       "product": "BTC-USD",
-      "usd_volume_24h": "902399846.00"
+      "usd_volume_24h": "759179559.33"
     },
     {
       "product": "ETH-USD",
-      "usd_volume_24h": "307492313.96"
-    },
-    {
-      "product": "SOL-USD",
-      "usd_volume_24h": "72140000.70"
+      "usd_volume_24h": "247118577.50"
     },
     {
       "product": "ZEC-USD",
-      "usd_volume_24h": "71615426.95"
+      "usd_volume_24h": "82057612.72"
+    },
+    {
+      "product": "SOL-USD",
+      "usd_volume_24h": "66910542.47"
     },
     {
       "product": "XRP-USD",
-      "usd_volume_24h": "54121053.24"
+      "usd_volume_24h": "57806981.77"
     },
     {
       "product": "HYPE-USD",
-      "usd_volume_24h": "39809565.32"
+      "usd_volume_24h": "39927372.43"
+    },
+    {
+      "product": "GNO-USD",
+      "usd_volume_24h": "20142515.50"
     },
     {
       "product": "NEAR-USD",
-      "usd_volume_24h": "22328845.64"
-    },
-    {
-      "product": "VVV-USD",
-      "usd_volume_24h": "8687467.48"
+      "usd_volume_24h": "16229326.46"
     },
     {
       "product": "ADA-USD",
-      "usd_volume_24h": "8560895.28"
-    },
-    {
-      "product": "LTC-USD",
-      "usd_volume_24h": "7838049.90"
-    },
-    {
-      "product": "TAO-USD",
-      "usd_volume_24h": "6721457.58"
+      "usd_volume_24h": "11832251.73"
     },
     {
       "product": "LINK-USD",
-      "usd_volume_24h": "5588016.16"
+      "usd_volume_24h": "7675802.76"
     },
     {
-      "product": "AAVE-USD",
-      "usd_volume_24h": "5203346.59"
+      "product": "LTC-USD",
+      "usd_volume_24h": "7596507.14"
     },
     {
-      "product": "SUI-USD",
-      "usd_volume_24h": "4931966.85"
+      "product": "VVV-USD",
+      "usd_volume_24h": "6767099.08"
     },
     {
-      "product": "UNI-USD",
-      "usd_volume_24h": "4019153.88"
+      "product": "TAO-USD",
+      "usd_volume_24h": "6724103.63"
     },
     {
       "product": "XLM-USD",
-      "usd_volume_24h": "3929477.27"
+      "usd_volume_24h": "6130524.10"
     },
     {
-      "product": "HBAR-USD",
-      "usd_volume_24h": "3549970.45"
+      "product": "AAVE-USD",
+      "usd_volume_24h": "5838789.45"
     },
     {
-      "product": "STRK-USD",
-      "usd_volume_24h": "3497745.81"
-    },
-    {
-      "product": "ONDO-USD",
-      "usd_volume_24h": "3416354.93"
-    },
-    {
-      "product": "ALGO-USD",
-      "usd_volume_24h": "3022424.68"
-    },
-    {
-      "product": "ICP-USD",
-      "usd_volume_24h": "2990600.00"
-    },
-    {
-      "product": "QNT-USD",
-      "usd_volume_24h": "2812079.82"
-    },
-    {
-      "product": "ENA-USD",
-      "usd_volume_24h": "2697038.89"
-    },
-    {
-      "product": "MON-USD",
-      "usd_volume_24h": "2691085.98"
-    },
-    {
-      "product": "AERO-USD",
-      "usd_volume_24h": "2527889.49"
-    },
-    {
-      "product": "AVAX-USD",
-      "usd_volume_24h": "2425144.24"
-    },
-    {
-      "product": "LIGHTER-USD",
-      "usd_volume_24h": "2217947.28"
+      "product": "SUI-USD",
+      "usd_volume_24h": "5736521.01"
     },
     {
       "product": "WLD-USD",
-      "usd_volume_24h": "2201558.37"
+      "usd_volume_24h": "4715507.97"
+    },
+    {
+      "product": "STRK-USD",
+      "usd_volume_24h": "4553438.58"
+    },
+    {
+      "product": "ENA-USD",
+      "usd_volume_24h": "4495322.29"
+    },
+    {
+      "product": "UNI-USD",
+      "usd_volume_24h": "4462607.77"
+    },
+    {
+      "product": "HBAR-USD",
+      "usd_volume_24h": "4342092.33"
+    },
+    {
+      "product": "MON-USD",
+      "usd_volume_24h": "3610501.99"
+    },
+    {
+      "product": "META-USD",
+      "usd_volume_24h": "3172775.86"
+    },
+    {
+      "product": "ALGO-USD",
+      "usd_volume_24h": "2964416.98"
+    },
+    {
+      "product": "LIGHTER-USD",
+      "usd_volume_24h": "2948505.82"
+    },
+    {
+      "product": "ICP-USD",
+      "usd_volume_24h": "2829643.90"
+    },
+    {
+      "product": "QNT-USD",
+      "usd_volume_24h": "2727925.23"
+    },
+    {
+      "product": "ONDO-USD",
+      "usd_volume_24h": "2682429.26"
+    },
+    {
+      "product": "AVAX-USD",
+      "usd_volume_24h": "2412315.55"
     },
     {
       "product": "PEARL-USD",
-      "usd_volume_24h": "2026281.73"
-    },
-    {
-      "product": "BCH-USD",
-      "usd_volume_24h": "1895049.85"
+      "usd_volume_24h": "2168233.57"
     }
   ],
-  "universe_refreshed_ts": 1797481144
+  "universe_refreshed_ts": 1797533403
 }
