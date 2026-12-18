@@ -13,9 +13,9 @@
    "entry_price": 2.2195199999999997e-05,
    "amount_usd": 3.0,
    "qty": 135164.3598615917,
-   "last_price": 2.19e-05,
-   "last_liq": 8323.24,
-   "last_seen_epoch": 1797561656.645826,
+   "last_price": 1.782e-05,
+   "last_liq": 7410.61,
+   "last_seen_epoch": 1797561956.4546704,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 24.024594393598075,
@@ -35,6 +35,11 @@
      1797561656,
      2.19e-05,
      "c"
+    ],
+    [
+     1797561956,
+     1.782e-05,
+     "c"
     ]
    ]
   },
@@ -48,9 +53,9 @@
    "entry_price": 6.90336e-05,
    "amount_usd": 3.0,
    "qty": 43457.099151717426,
-   "last_price": 8.594e-05,
-   "last_liq": 20540.91,
-   "last_seen_epoch": 1797561657.1144955,
+   "last_price": 8.128e-05,
+   "last_liq": 19947.74,
+   "last_seen_epoch": 1797561956.8766558,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 22.862780695476204,
@@ -70,6 +75,11 @@
      1797561657,
      8.594e-05,
      "c"
+    ],
+    [
+     1797561956,
+     8.128e-05,
+     "c"
     ]
    ]
   },
@@ -83,9 +93,9 @@
    "entry_price": 5.8191e-05,
    "amount_usd": 3.0,
    "qty": 51554.36407691911,
-   "last_price": 5.546e-05,
-   "last_liq": 14765.16,
-   "last_seen_epoch": 1797561657.534893,
+   "last_price": 5.334e-05,
+   "last_liq": 14446.86,
+   "last_seen_epoch": 1797561957.3304756,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 25.87271721628387,
@@ -104,6 +114,11 @@
     [
      1797561657,
      5.546e-05,
+     "c"
+    ],
+    [
+     1797561957,
+     5.334e-05,
      "c"
     ]
    ]
@@ -555,23 +570,35 @@
    "result": "skipped:liquidity_under_5k|no_holder_data|lp_lock_unknown|rugcheck_danger",
    "symbol": "COLOSSE",
    "checked_epoch": 1797561660.8990998
+  },
+  "62144y6K6ua6vEWA62zjp1jogC1qkgJ1u7rmJwpypump": {
+   "first_seen": "2026-12-17T21:46:00-05:00",
+   "result": "skipped:liquidity_under_5k|no_holder_data|lp_lock_unknown|rugcheck_danger",
+   "symbol": "ZAZU",
+   "checked_epoch": 1797561960.7792165
+  },
+  "H2q4wVqhg66uMXA9JnVWnds2mRcQTfffrWeLoVeAniME": {
+   "first_seen": "2026-12-17T21:46:01-05:00",
+   "result": "skipped:liquidity_under_5k|no_price|volume_1h_under_5k|lp_not_locked|rugcheck_danger",
+   "symbol": "SAKURA",
+   "checked_epoch": 1797561961.6520994
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 2,
-  "scanned": 67,
-  "skipped": 59,
+  "cycles": 3,
+  "scanned": 69,
+  "skipped": 61,
   "skip_reasons": {
-   "no_holder_data": 17,
-   "lp_lock_unknown": 17,
-   "rugcheck_danger": 25,
-   "liquidity_under_5k": 27,
-   "volume_1h_under_5k": 42,
+   "no_holder_data": 18,
+   "lp_lock_unknown": 18,
+   "rugcheck_danger": 27,
+   "liquidity_under_5k": 29,
+   "volume_1h_under_5k": 43,
    "top10_over_55": 3,
-   "no_price": 2,
+   "no_price": 3,
    "not_new": 14,
-   "lp_not_locked": 1
+   "lp_not_locked": 2
   },
   "passed_not_bought": 4,
   "buys": 4,
@@ -579,5 +606,5 @@
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-17T21:41:00-05:00"
+ "last_cycle": "2026-12-17T21:46:01-05:00"
 }
