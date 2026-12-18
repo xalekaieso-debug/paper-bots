@@ -121,3 +121,13 @@ Nate wanted to save Grok Bot usage, so the hourly tuning check moved into a free
 - paper-trader was reset to a fresh $40 start for a clean read. Small samples are a rough read.
 - auto_tuner checks the next 15+ trades and rolls this back if they are clearly worse.
 
+
+## 2026-12-18 11:27 AM ET: auto_tuner tuned paper-trader TP (take-profit) 0.6 -> 0.45
+
+- Why: replaying the last 44 closed trades (recorded price paths), the new take-profit beat the current rule on both win rate and net P&L.
+- Replay, old rule: 13/44 wins (30%), net -$6.66.
+- Replay, new rule: 17/44 wins (39%), net -$1.04.
+- Backup of the previous script: paper-trader/archive/rules-2026-12-18-1127/trader.py; previous run archived in paper-trader/archive/run-2026-12-18-1127/.
+- paper-trader was reset to a fresh $40 start for a clean read. Small samples are a rough read.
+- auto_tuner checks the next 15+ trades and rolls this back if they are clearly worse.
+
