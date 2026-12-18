@@ -131,3 +131,13 @@ Nate wanted to save Grok Bot usage, so the hourly tuning check moved into a free
 - paper-trader was reset to a fresh $40 start for a clean read. Small samples are a rough read.
 - auto_tuner checks the next 15+ trades and rolls this back if they are clearly worse.
 
+
+## 2026-12-18 3:42 PM ET: auto_tuner ROLLED BACK paper-trader TP (take-profit) 0.45 -> 0.6
+
+- Why: average P&L per trade fell over the 22 trades since the change.
+- Before the change: 13/44 wins (30%), avg -5.05% per trade.
+- After the change: 8/22 wins (36%), net -$5.43, avg -8.22% per trade.
+- Backup of the script being rolled back: paper-trader/archive/rules-2026-12-18-1542/trader.py; run archived in paper-trader/archive/run-2026-12-18-1542/.
+- paper-trader was reset to a fresh $40 start for a clean read. Small samples are a rough read.
+- TP 0.45 is now blocked so the tuner will not retry it.
+
