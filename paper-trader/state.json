@@ -1,7 +1,7 @@
 {
  "start_time": "2026-12-18T02:32:37+00:00",
  "start_bankroll": 40.0,
- "cash": 28.91551000926356,
+ "cash": 25.91551000926356,
  "open_positions": [
   {
    "mint": "2FW6N66hr2LkN6ZFcb1Vw3DivZwwt6ooDGuD7KkJpump",
@@ -13,9 +13,9 @@
    "entry_price": 0.000208794,
    "amount_usd": 3.0,
    "qty": 14368.2289720969,
-   "last_price": 0.000257,
-   "last_liq": 46570.02,
-   "last_seen_epoch": 1797602229.8536792,
+   "last_price": 0.000238,
+   "last_liq": 44796.57,
+   "last_seen_epoch": 1797602529.705089,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 30.284089623808615,
@@ -370,6 +370,11 @@
      1797602229,
      0.000257,
      "c"
+    ],
+    [
+     1797602529,
+     0.000238,
+     "c"
     ]
    ]
   },
@@ -383,9 +388,9 @@
    "entry_price": 4.30032e-05,
    "amount_usd": 3.0,
    "qty": 69762.2502511441,
-   "last_price": 4.155e-05,
-   "last_liq": 12377.34,
-   "last_seen_epoch": 1797602230.3580773,
+   "last_price": 4.089e-05,
+   "last_liq": 12278.78,
+   "last_seen_epoch": 1797602530.1971617,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 27.651918209611704,
@@ -460,6 +465,11 @@
      1797602230,
      4.155e-05,
      "c"
+    ],
+    [
+     1797602530,
+     4.089e-05,
+     "c"
     ]
    ]
   },
@@ -473,9 +483,9 @@
    "entry_price": 1.55652e-05,
    "amount_usd": 3.0,
    "qty": 192737.64551692235,
-   "last_price": 1.544e-05,
-   "last_liq": 6769.32,
-   "last_seen_epoch": 1797602230.9163828,
+   "last_price": 1.525e-05,
+   "last_liq": 6719.91,
+   "last_seen_epoch": 1797602530.6930673,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 29.082235076480963,
@@ -495,6 +505,41 @@
      1797602230,
      1.544e-05,
      "c"
+    ],
+    [
+     1797602530,
+     1.525e-05,
+     "c"
+    ]
+   ]
+  },
+  {
+   "mint": "69zXAQ7YWRkU4mqDDpAMx3mmJ979q5TsoajrosUbAf2f",
+   "symbol": "KUMAMON",
+   "pair": "CdoWwmJWqBJPMCFceJPwPRHpGGjC1Ai9RDM8BCNLHnBg",
+   "buy_time": "2026-12-18T09:02:14-05:00",
+   "buy_epoch": 1797602534.2371905,
+   "market_price_at_buy": 1.505e-05,
+   "entry_price": 1.5351e-05,
+   "amount_usd": 3.0,
+   "qty": 195427.00801250734,
+   "last_price": 1.505e-05,
+   "last_liq": 6751.11,
+   "last_seen_epoch": 1797602534.237191,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 24.760649083424944,
+    "lp_locked_pct": 100.0,
+    "age_h": 0.5981471304660373,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 115509.68,
+    "liq": 6751.11
+   },
+   "price_history": [
+    [
+     1797602534,
+     1.505e-05,
+     "b"
     ]
    ]
   }
@@ -5696,7 +5741,7 @@
    "first_seen": "2026-12-17T22:51:04-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|top10_over_55|lp_lock_unknown|rugcheck_danger",
    "symbol": "MIMI",
-   "checked_epoch": 1797601340.2741675
+   "checked_epoch": 1797602540.815171
   },
   "738WwDBG3ijoUaEDksy3h2yMtWRS3zs7KA2uv6H9pump": {
    "first_seen": "2026-12-17T23:01:04-05:00",
@@ -5736,7 +5781,7 @@
    "first_seen": "2026-12-17T23:51:05-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "HAPPYRAT",
-   "checked_epoch": 1797601338.2286735
+   "checked_epoch": 1797602538.7648807
   },
   "41HXaK31TuWnUod3YsygkQrfKymDKpBzsGYVpGFNpump": {
    "first_seen": "2026-12-18T00:01:02-05:00",
@@ -5976,7 +6021,7 @@
    "first_seen": "2026-12-18T04:46:43-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "CLAWDS",
-   "checked_epoch": 1797601337.338167
+   "checked_epoch": 1797602537.8738186
   },
   "AbLfCSnpRsDk2aBfg8uftLr5PtuwrW8zr2anhKADpump": {
    "first_seen": "2026-12-18T04:51:44-05:00",
@@ -6072,13 +6117,13 @@
    "first_seen": "2026-12-18T07:22:13-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "GRINCH",
-   "checked_epoch": 1797601334.358643
+   "checked_epoch": 1797602536.0071945
   },
   "D5DoRyEp3kBWJFwyKHnycCQxDg4TGwTCcs1XjBcMcd37": {
    "first_seen": "2026-12-18T07:22:14-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "Loom",
-   "checked_epoch": 1797601335.3275664
+   "checked_epoch": 1797602536.9892526
   },
   "HWDiTDLXDZHSG5qns2zsVPZGb9jrGSomUAsh9cbzpump": {
    "first_seen": "2026-12-18T07:32:14-05:00",
@@ -6108,13 +6153,13 @@
    "first_seen": "2026-12-18T08:02:14-05:00",
    "result": "skipped:not_new",
    "symbol": "SLUSH",
-   "checked_epoch": 1797601333.4666698
+   "checked_epoch": 1797602535.1242232
   },
   "AT79ReYU9XtHUTF5vM6Q4oa9K8w7918Fp5SU7G1MDMQY": {
    "first_seen": "2026-12-18T08:02:20-05:00",
    "result": "skipped:not_new|volume_1h_under_5k|top10_over_55|lp_not_locked|rugcheck_danger",
    "symbol": "SPDR",
-   "checked_epoch": 1797601339.3791485
+   "checked_epoch": 1797602539.910292
   },
   "3GpMLv5hQv71QB4MvKq3tG67tvLKAGY49mNZDvtspump": {
    "first_seen": "2026-12-18T08:12:23-05:00",
@@ -6145,34 +6190,40 @@
    "result": "skipped:liquidity_under_5k|no_price|volume_1h_under_5k",
    "symbol": "Files",
    "checked_epoch": 1797602235.2855291
+  },
+  "69zXAQ7YWRkU4mqDDpAMx3mmJ979q5TsoajrosUbAf2f": {
+   "first_seen": "2026-12-18T09:02:14-05:00",
+   "result": "bought",
+   "symbol": "KUMAMON",
+   "checked_epoch": 1797602534.237398
   }
  },
  "pending_no_pair": {
   "8j7SSSw8r7NY2qdbz2qvyb43n8a36QTQrD9wyJM8domu": 1797602235.291413
  },
  "counters": {
-  "cycles": 139,
-  "scanned": 1757,
-  "skipped": 1716,
+  "cycles": 140,
+  "scanned": 1765,
+  "skipped": 1723,
   "skip_reasons": {
    "no_holder_data": 253,
-   "lp_lock_unknown": 284,
-   "rugcheck_danger": 648,
-   "liquidity_under_5k": 933,
-   "volume_1h_under_5k": 1370,
-   "top10_over_55": 162,
+   "lp_lock_unknown": 285,
+   "rugcheck_danger": 651,
+   "liquidity_under_5k": 938,
+   "volume_1h_under_5k": 1376,
+   "top10_over_55": 164,
    "no_price": 57,
-   "not_new": 547,
-   "lp_not_locked": 132,
+   "not_new": 549,
+   "lp_not_locked": 133,
    "no_created_time": 9,
    "no_pair_data": 1,
    "rugcheck_unavailable": 11
   },
   "passed_not_bought": 4,
-  "buys": 37,
+  "buys": 38,
   "sells": 34,
   "rugs": 0,
   "wins": 10
  },
- "last_cycle": "2026-12-18T08:57:18-05:00"
+ "last_cycle": "2026-12-18T09:02:20-05:00"
 }
