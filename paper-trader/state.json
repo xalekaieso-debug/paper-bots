@@ -1,7 +1,7 @@
 {
  "start_time": "2026-12-18T16:27:30+00:00",
  "start_bankroll": 40.0,
- "cash": 28.0,
+ "cash": 30.87737461680453,
  "open_positions": [
   {
    "mint": "7NUo73wkNEGUsVBgwWHw7imz1SALjvFLS81Cvy8tpump",
@@ -13,9 +13,9 @@
    "entry_price": 6.23118e-05,
    "amount_usd": 3.0,
    "qty": 48144.97414614889,
-   "last_price": 6.109e-05,
-   "last_liq": 15614.78,
-   "last_seen_epoch": 1797611540.2727795,
+   "last_price": 8.083e-05,
+   "last_liq": 17610.46,
+   "last_seen_epoch": 1797611829.898885,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 22.32830250303173,
@@ -30,6 +30,11 @@
      1797611540,
      6.109e-05,
      "b"
+    ],
+    [
+     1797611829,
+     8.083e-05,
+     "c"
     ]
    ]
   },
@@ -43,9 +48,9 @@
    "entry_price": 6.82686e-05,
    "amount_usd": 3.0,
    "qty": 43944.06799026199,
-   "last_price": 6.693e-05,
-   "last_liq": 16301.73,
-   "last_seen_epoch": 1797611541.2495673,
+   "last_price": 5.642e-05,
+   "last_liq": 14743.95,
+   "last_seen_epoch": 1797611830.3377001,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 24.483918066116093,
@@ -60,9 +65,16 @@
      1797611541,
      6.693e-05,
      "b"
+    ],
+    [
+     1797611830,
+     5.642e-05,
+     "c"
     ]
    ]
-  },
+  }
+ ],
+ "closed_trades": [
   {
    "mint": "J516DKnbdZPFVWeaV29Sn1FN258kvZfZbv2zZPoMpump",
    "symbol": "CLADE",
@@ -73,9 +85,9 @@
    "entry_price": 1.0404e-05,
    "amount_usd": 3.0,
    "qty": 288350.6343713956,
-   "last_price": 1.02e-05,
-   "last_liq": 5446.41,
-   "last_seen_epoch": 1797611548.405609,
+   "last_price": 2.939e-06,
+   "last_liq": 2431.03,
+   "last_seen_epoch": 1797611830.798876,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 26.296348768101105,
@@ -90,8 +102,20 @@
      1797611548,
      1.02e-05,
      "b"
+    ],
+    [
+     1797611830,
+     2.939e-06,
+     "c"
     ]
-   ]
+   ],
+   "sell_time": "2026-12-18T11:37:10-05:00",
+   "exit_price": 2.939e-06,
+   "proceeds_usd": 0.830513264129181,
+   "pnl_usd": -2.169486735870819,
+   "pnl_pct": -72.3162245290273,
+   "exit_reason": "stop_loss",
+   "rug": false
   },
   {
    "mint": "QsRnKwEEsF4xEcBc5HmooynCkjHHi2hkBdCWmRxpump",
@@ -103,9 +127,9 @@
    "entry_price": 1.57998e-05,
    "amount_usd": 3.0,
    "qty": 189875.82121292673,
-   "last_price": 1.549e-05,
-   "last_liq": 7479.03,
-   "last_seen_epoch": 1797611555.7067902,
+   "last_price": 1.1e-05,
+   "last_liq": 6065.54,
+   "last_seen_epoch": 1797611830.8277001,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 23.493792211040002,
@@ -120,11 +144,22 @@
      1797611555,
      1.549e-05,
      "b"
+    ],
+    [
+     1797611830,
+     1.1e-05,
+     "c"
     ]
-   ]
+   ],
+   "sell_time": "2026-12-18T11:37:10-05:00",
+   "exit_price": 1.1e-05,
+   "proceeds_usd": 2.04686135267535,
+   "pnl_usd": -0.9531386473246499,
+   "pnl_pct": -31.771288244155,
+   "exit_reason": "stop_loss",
+   "rug": false
   }
  ],
- "closed_trades": [],
  "seen": {
   "38mmcwTekBvqTQFydoYprfsVeq7aAaNd2LXHjQDNETCH": {
    "first_seen": "2026-12-18T11:32:13-05:00",
@@ -473,6 +508,12 @@
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|top10_over_55|lp_lock_unknown|rugcheck_danger",
    "symbol": "MIMI",
    "checked_epoch": 1797611586.0040398
+  },
+  "7p5MK13EaMV9y9n6GXEgykZzUzU38pCK6GpobtEnpump": {
+   "first_seen": "2026-12-18T11:37:13-05:00",
+   "result": "skipped:liquidity_under_5k",
+   "symbol": "BingBing",
+   "checked_epoch": 1797611833.9036634
   }
  },
  "pending_no_pair": {
@@ -481,11 +522,11 @@
   "9DaHeiqPn7MbP5kt3kUCCjRxGdVWCKafEDatuNQDpump": 1797611586.0055153
  },
  "counters": {
-  "cycles": 1,
-  "scanned": 58,
-  "skipped": 51,
+  "cycles": 2,
+  "scanned": 59,
+  "skipped": 52,
   "skip_reasons": {
-   "liquidity_under_5k": 29,
+   "liquidity_under_5k": 30,
    "no_price": 1,
    "volume_1h_under_5k": 34,
    "rugcheck_danger": 12,
@@ -496,9 +537,9 @@
   },
   "passed_not_bought": 3,
   "buys": 4,
-  "sells": 0,
+  "sells": 2,
   "rugs": 0,
   "wins": 0
  },
- "last_cycle": "2026-12-18T11:33:06-05:00"
+ "last_cycle": "2026-12-18T11:37:13-05:00"
 }
