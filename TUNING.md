@@ -111,3 +111,13 @@ Nate wanted to save Grok Bot usage, so the hourly tuning check moved into a free
   so the tuner only tries changes that exit earlier.
 - To pause it: add a line that starts with AUTO_TUNER_PAUSE: followed by all, paper-trader or paper-portfolio.
 - tuner_state.json (repo root) remembers the last change per bot for rollback checks.
+
+## 2026-12-17 9:32 PM ET: auto_tuner tuned paper-trader TP (take-profit) 0.75 -> 0.6
+
+- Why: replaying the last 19 closed trades (recorded price paths), the new take-profit beat the current rule on both win rate and net P&L.
+- Replay, old rule: 4/19 wins (21%), net -$9.10.
+- Replay, new rule: 5/19 wins (26%), net -$7.87.
+- Backup of the previous script: paper-trader/archive/rules-2026-12-17-2132/trader.py; previous run archived in paper-trader/archive/run-2026-12-17-2132/.
+- paper-trader was reset to a fresh $40 start for a clean read. Small samples are a rough read.
+- auto_tuner checks the next 15+ trades and rolls this back if they are clearly worse.
+

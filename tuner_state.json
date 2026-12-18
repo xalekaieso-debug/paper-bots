@@ -10,9 +10,26 @@
  "paper-trader": {
   "blocked": {},
   "last_change": {
-   "by": "init",
-   "note": "price-path logging added; only trades closed after this count",
-   "ts": 1797533776
+   "baseline": {
+    "avg_pct": -15.965816056226853,
+    "n": 19,
+    "net": -9.100515152049306,
+    "win_rate": 0.21052631578947367,
+    "wins": 4
+   },
+   "by": "auto_tuner",
+   "et": "2026-12-17 9:32 PM ET",
+   "knob": "TP",
+   "new": 0.6,
+   "old": 0.75,
+   "replay_new": {
+    "avg_pct": -13.811511790922365,
+    "n": 19,
+    "net": -7.872561720825747,
+    "win_rate": 0.2631578947368421,
+    "wins": 5
+   },
+   "ts": 1797561157
   }
  }
 }
