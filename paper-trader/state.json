@@ -13,9 +13,9 @@
    "entry_price": 3.75462e-05,
    "amount_usd": 3.0,
    "qty": 79901.56127650733,
-   "last_price": 4.359e-05,
-   "last_liq": 17272.29,
-   "last_seen_epoch": 1797615451.427415,
+   "last_price": 4.098e-05,
+   "last_liq": 16735.61,
+   "last_seen_epoch": 1797615752.2577858,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 23.478382361828785,
@@ -80,6 +80,11 @@
      1797615451,
      4.359e-05,
      "c"
+    ],
+    [
+     1797615752,
+     4.098e-05,
+     "c"
     ]
    ]
   },
@@ -93,9 +98,9 @@
    "entry_price": 2.2134e-05,
    "amount_usd": 3.0,
    "qty": 135538.08620222282,
-   "last_price": 1.986e-05,
-   "last_liq": 8462.83,
-   "last_seen_epoch": 1797615451.8712158,
+   "last_price": 2.039e-05,
+   "last_liq": 8609.8,
+   "last_seen_epoch": 1797615752.707641,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 21.534494284467307,
@@ -159,6 +164,11 @@
     [
      1797615451,
      1.986e-05,
+     "c"
+    ],
+    [
+     1797615752,
+     2.039e-05,
      "c"
     ]
    ]
@@ -999,13 +1009,13 @@
    "first_seen": "2026-12-18T12:27:14-05:00",
    "result": "skipped:liquidity_under_5k",
    "symbol": "PPV",
-   "checked_epoch": 1797614834.3405235
+   "checked_epoch": 1797615756.1272538
   },
   "addphXrNrgKwSBhHQvkRsJefPjVdfkXc9zTVvxapump": {
    "first_seen": "2026-12-18T12:27:15-05:00",
    "result": "skipped:liquidity_under_5k",
    "symbol": "Carl",
-   "checked_epoch": 1797614835.2420866
+   "checked_epoch": 1797615757.0095587
   },
   "Eg2zgcCQzJDLP45oq3af55WyCcGcrFubAHSvQv8LSaGg": {
    "first_seen": "2026-12-18T12:32:15-05:00",
@@ -1036,11 +1046,11 @@
   "6qjp6gjfrYBi2prQCtsSHWEG8cvm8Zuu5CotRYdBpump": 1797612764.3349288
  },
  "counters": {
-  "cycles": 15,
-  "scanned": 226,
-  "skipped": 212,
+  "cycles": 16,
+  "scanned": 228,
+  "skipped": 214,
   "skip_reasons": {
-   "liquidity_under_5k": 113,
+   "liquidity_under_5k": 115,
    "no_price": 4,
    "volume_1h_under_5k": 150,
    "rugcheck_danger": 52,
@@ -1056,5 +1066,5 @@
   "rugs": 0,
   "wins": 3
  },
- "last_cycle": "2026-12-18T12:37:36-05:00"
+ "last_cycle": "2026-12-18T12:42:37-05:00"
 }
