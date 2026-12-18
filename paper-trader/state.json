@@ -13,9 +13,9 @@
    "entry_price": 6.82686e-05,
    "amount_usd": 3.0,
    "qty": 43944.06799026199,
-   "last_price": 6.951e-05,
-   "last_liq": 16555.17,
-   "last_seen_epoch": 1797612129.5868905,
+   "last_price": 6.171e-05,
+   "last_liq": 15621.99,
+   "last_seen_epoch": 1797612429.9418442,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 24.483918066116093,
@@ -39,6 +39,11 @@
     [
      1797612129,
      6.951e-05,
+     "c"
+    ],
+    [
+     1797612429,
+     6.171e-05,
      "c"
     ]
    ]
@@ -537,6 +542,12 @@
    "result": "skipped:liquidity_under_5k",
    "symbol": "PERP",
    "checked_epoch": 1797612133.0985715
+  },
+  "9R5bu8VxZPkNLxheKpWMdkGifeBMV4gZPFkb9Rmepump": {
+   "first_seen": "2026-12-18T11:47:13-05:00",
+   "result": "skipped:liquidity_under_5k",
+   "symbol": "DogFi",
+   "checked_epoch": 1797612433.478123
   }
  },
  "pending_no_pair": {
@@ -545,11 +556,11 @@
   "9DaHeiqPn7MbP5kt3kUCCjRxGdVWCKafEDatuNQDpump": 1797611586.0055153
  },
  "counters": {
-  "cycles": 3,
-  "scanned": 60,
-  "skipped": 53,
+  "cycles": 4,
+  "scanned": 61,
+  "skipped": 54,
   "skip_reasons": {
-   "liquidity_under_5k": 31,
+   "liquidity_under_5k": 32,
    "no_price": 1,
    "volume_1h_under_5k": 34,
    "rugcheck_danger": 12,
@@ -564,5 +575,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-18T11:42:13-05:00"
+ "last_cycle": "2026-12-18T11:47:13-05:00"
 }
