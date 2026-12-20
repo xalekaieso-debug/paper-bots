@@ -13,9 +13,9 @@
    "entry_price": 4.54818e-05,
    "amount_usd": 3.0,
    "qty": 65960.45011411158,
-   "last_price": 4.419e-05,
-   "last_liq": 13201.93,
-   "last_seen_epoch": 1797772905.1172545,
+   "last_price": 4.592e-05,
+   "last_liq": 13503.28,
+   "last_seen_epoch": 1797773204.5759246,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 27.55294603672226,
@@ -55,6 +55,11 @@
      1797772905,
      4.419e-05,
      "c"
+    ],
+    [
+     1797773204,
+     4.592e-05,
+     "c"
     ]
    ]
   },
@@ -68,9 +73,9 @@
    "entry_price": 5.91906e-05,
    "amount_usd": 3.0,
    "qty": 50683.72342905799,
-   "last_price": 5.803e-05,
-   "last_liq": 14938.19,
-   "last_seen_epoch": 1797772909.9817872,
+   "last_price": 4.927e-05,
+   "last_liq": 13767.79,
+   "last_seen_epoch": 1797773205.0659783,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 27.28995458577889,
@@ -85,6 +90,11 @@
      1797772909,
      5.803e-05,
      "b"
+    ],
+    [
+     1797773205,
+     4.927e-05,
+     "c"
     ]
    ]
   }
@@ -12941,7 +12951,7 @@
    "first_seen": "2026-12-18T15:48:07-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "CBUCKS",
-   "checked_epoch": 1797772011.977705
+   "checked_epoch": 1797773211.1402864
   },
   "DV1H5E3b4sR3QHVAMr42UBmnxqErtJoytEyEYaYSpump": {
    "first_seen": "2026-12-18T15:48:08-05:00",
@@ -12959,7 +12969,7 @@
    "first_seen": "2026-12-18T15:48:10-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "XARA",
-   "checked_epoch": 1797772013.1000798
+   "checked_epoch": 1797773212.2547996
   },
   "61ZExsqwkQdbSBDjkPYya4UFHGvCtDCTAzz34iYuf4A4": {
    "first_seen": "2026-12-18T15:48:11-05:00",
@@ -13929,7 +13939,7 @@
    "first_seen": "2026-12-19T05:38:53-05:00",
    "result": "skipped:liquidity_under_5k|no_price|volume_1h_under_5k",
    "symbol": "ANTG",
-   "checked_epoch": 1797772014.2108462
+   "checked_epoch": 1797773213.3869596
   },
   "HZbakqQVRdLCRjQp33uG7AULNkW74QF84BiEZFUTpump": {
    "first_seen": "2026-12-19T05:38:54-05:00",
@@ -14991,7 +15001,7 @@
    "first_seen": "2026-12-20T03:11:03-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "STEVE",
-   "checked_epoch": 1797772016.6345787
+   "checked_epoch": 1797773215.8155255
   },
   "J8uRuSN8gYnTuBx68LwzWnRxmUhJcTZoQV4z3fzmRzfZ": {
    "first_seen": "2026-12-20T03:11:04-05:00",
@@ -15109,7 +15119,7 @@
    "first_seen": "2026-12-20T05:06:47-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "COPYCAT",
-   "checked_epoch": 1797772009.588174
+   "checked_epoch": 1797773209.8732083
   },
   "Hq8ZWTqWkN674zYQQqYK7nvVeZFisiKtbm8kcYrVpump": {
    "first_seen": "2026-12-20T05:31:46-05:00",
@@ -15139,13 +15149,13 @@
    "first_seen": "2026-12-20T06:06:47-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "GENERATE",
-   "checked_epoch": 1797772008.4767911
+   "checked_epoch": 1797773208.768757
   },
   "23Y1bUqVcJsvWH9WpVJfj1xDozq2GdKbEhRSdGhDpump": {
    "first_seen": "2026-12-20T06:06:56-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "SOL777",
-   "checked_epoch": 1797772015.3588214
+   "checked_epoch": 1797773214.5479774
   },
   "CHR5wp6RzGjwVmJ47rgwrFcGt6Nu7cufmizpVPojpump": {
    "first_seen": "2026-12-20T06:11:47-05:00",
@@ -15292,17 +15302,17 @@
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 494,
-  "scanned": 5362,
-  "skipped": 5227,
+  "cycles": 495,
+  "scanned": 5369,
+  "skipped": 5234,
   "skip_reasons": {
    "lp_not_locked": 392,
-   "rugcheck_danger": 1457,
-   "liquidity_under_5k": 2942,
-   "volume_1h_under_5k": 3929,
-   "not_new": 2240,
+   "rugcheck_danger": 1459,
+   "liquidity_under_5k": 2945,
+   "volume_1h_under_5k": 3936,
+   "not_new": 2244,
    "top10_over_55": 588,
-   "no_price": 172,
+   "no_price": 173,
    "no_created_time": 20,
    "no_pair_data": 15,
    "lp_lock_unknown": 96
@@ -15313,5 +15323,5 @@
   "rugs": 0,
   "wins": 41
  },
- "last_cycle": "2026-12-20T08:21:59-05:00"
+ "last_cycle": "2026-12-20T08:26:55-05:00"
 }
