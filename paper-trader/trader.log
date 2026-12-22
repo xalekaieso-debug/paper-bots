@@ -1448,3 +1448,6 @@
 2026-12-22T05:31:47-05:00 SELL Light C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump reason=stop_loss exit=9.898e-05 proceeds=0.04626226844507339 pnl=-0.02145396698184547
 2026-12-22T05:31:50-05:00 BUY 솔라나 3L7qLV2tHBQ67JRdUCGg9gyzjbqV4S8DnBYtNuQApump amount=0.04626226844507339 entry=1.8166200000000002e-05 market=1.781e-05
 2026-12-22T05:32:00-05:00 cycle 1043 done: {'discovered': 53, 'new': 12, 'scanned': 12, 'skipped': 10, 'buys': 1, 'reasons': {'liquidity_under_5k': 7, 'volume_1h_under_5k': 10, 'rugcheck_danger': 3, 'not_new': 3}} cash=0.0 open=2
+2026-12-22T05:36:50-05:00 rugcheck unavailable for 6YGPWt7PjRyU8gJeWXNBbx1a5FqYZDvCZCM9e4S9pump: <HTTPError 400: 'Bad Request'>
+2026-12-22T05:36:51-05:00 rugcheck unavailable for 6gejXTYLxEWt3BMTeAhnJifGC8ioyDZyqMaAMyVnpump: <HTTPError 400: 'Bad Request'>
+2026-12-22T05:37:01-05:00 cycle 1044 done: {'discovered': 53, 'new': 13, 'scanned': 13, 'skipped': 13, 'buys': 0, 'reasons': {'liquidity_under_5k': 7, 'volume_1h_under_5k': 12, 'rugcheck_unavailable': 2, 'not_new': 6, 'no_holder_data': 10, 'lp_not_locked': 4, 'rugcheck_danger': 5, 'lp_lock_unknown': 4, 'no_price': 1}} cash=0.0 open=2
