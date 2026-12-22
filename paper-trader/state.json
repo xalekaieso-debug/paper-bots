@@ -13,9 +13,9 @@
    "entry_price": 0.0011087400000000002,
    "amount_usd": 3.0,
    "qty": 2705.774121976297,
-   "last_price": 0.0009225,
-   "last_liq": 67784.52,
-   "last_seen_epoch": 1797959539.9302619,
+   "last_price": 0.0009608,
+   "last_liq": 69217.54,
+   "last_seen_epoch": 1797959839.5955288,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 4.420501041338464,
@@ -130,6 +130,11 @@
      1797959539,
      0.0009225,
      "c"
+    ],
+    [
+     1797959839,
+     0.0009608,
+     "c"
     ]
    ]
   },
@@ -143,9 +148,9 @@
    "entry_price": 0.000534378,
    "amount_usd": 3.0,
    "qty": 5614.003570506271,
-   "last_price": 0.0004706,
-   "last_liq": 44458.13,
-   "last_seen_epoch": 1797959540.3585238,
+   "last_price": 0.0004472,
+   "last_liq": 43374.84,
+   "last_seen_epoch": 1797959840.0609455,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 2.316635722588352,
@@ -185,6 +190,11 @@
      1797959540,
      0.0004706,
      "c"
+    ],
+    [
+     1797959840,
+     0.0004472,
+     "c"
     ]
    ]
   },
@@ -198,9 +208,9 @@
    "entry_price": 0.000132702,
    "amount_usd": 3.0,
    "qty": 22607.044355021022,
-   "last_price": 0.000145,
-   "last_liq": 24187.32,
-   "last_seen_epoch": 1797959540.7762225,
+   "last_price": 0.0001584,
+   "last_liq": 25351.29,
+   "last_seen_epoch": 1797959840.486332,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 5.577982578551161,
@@ -229,6 +239,11 @@
     [
      1797959540,
      0.000145,
+     "c"
+    ],
+    [
+     1797959840,
+     0.0001584,
      "c"
     ]
    ]
@@ -1364,7 +1379,7 @@
    "first_seen": "2026-12-22T10:17:25-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|top10_over_55|lp_lock_unknown|rugcheck_danger",
    "symbol": "CAUCUS",
-   "checked_epoch": 1797958645.8637707
+   "checked_epoch": 1797959843.8906054
   },
   "GBrU4f9iydPyQ4R6MhoTH9pwaSqSUyG2VeD1p9e3pump": {
    "first_seen": "2026-12-22T10:17:26-05:00",
@@ -1400,7 +1415,7 @@
    "first_seen": "2026-12-22T10:37:27-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "SEPCOIN",
-   "checked_epoch": 1797958646.7367222
+   "checked_epoch": 1797959844.7767978
   },
   "6kVrop5wSFYxjvjY1c4HXS8D3onPi3PDEQ9x51JzXBqj": {
    "first_seen": "2026-12-22T10:42:24-05:00",
@@ -1471,18 +1486,18 @@
   "Hb8TGu7KMqYQJ7TgkHy94LMYKVkdyyPkrcKomsXHz7rL": 1797957145.6582758
  },
  "counters": {
-  "cycles": 25,
-  "scanned": 361,
-  "skipped": 342,
+  "cycles": 26,
+  "scanned": 363,
+  "skipped": 344,
   "skip_reasons": {
    "not_new": 106,
-   "volume_1h_under_5k": 268,
+   "volume_1h_under_5k": 270,
    "too_young_under_1h": 34,
-   "liquidity_under_5k": 214,
-   "rugcheck_danger": 131,
-   "lp_lock_unknown": 10,
+   "liquidity_under_5k": 216,
+   "rugcheck_danger": 133,
+   "lp_lock_unknown": 11,
    "no_created_time": 15,
-   "top10_over_55": 40,
+   "top10_over_55": 41,
    "lp_not_locked": 26,
    "no_pair_data": 1
   },
@@ -1492,5 +1507,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-22T12:13:04-05:00"
+ "last_cycle": "2026-12-22T12:17:24-05:00"
 }
