@@ -141,3 +141,25 @@ Nate wanted to save Grok Bot usage, so the hourly tuning check moved into a free
 - paper-trader was reset to a fresh $40 start for a clean read. Small samples are a rough read.
 - TP 0.45 is now blocked so the tuner will not retry it.
 
+
+
+## 2026-12-22 10:10 AM ET: paper tuner (Nate approved) paper-trader NEW_MIN_AGE_H (minimum coin age) none -> 1.0
+
+- Knob: NEW_MIN_AGE_H none (no minimum) -> 1.0 hour. Coins whose pair is under 1 hour old are skipped (reason too_young_under_1h);
+  skipped coins are re-checked every 15 minutes like other skips, so they can be bought once they are 1h+ old.
+- Why: Nate approved overriding the standing high-frequency-buying rule after the Dec 22 replay. Over 205 closed trades since
+  the 2026-12-18 rollback, coins at least 1 hour old were 23/65 wins (35%), +$1.32, vs 61/205 (30%), -$39.91 overall.
+- Trades before this change: 205 closed (61 wins).
+- Backup of the previous script: paper-trader/archive/rules-2026-12-22-1009/trader.py; previous run archived in paper-trader/archive/run-2026-12-22-1009/ (state.json, trades.csv, trader.log).
+- paper-trader was reset to a fresh $40.00 start for a clean read. Small samples are a rough read.
+
+## 2026-12-22 10:10 AM ET: paper tuner (Nate approved) paper-portfolio TP (take-profit) 0.15 -> 0.02
+
+- Knob: TP +15% -> +2%. Stop-loss -2.5%, the 9:30 AM ET morning buy and the 4:00 PM ET close are unchanged.
+- Why: Nate approved overriding the standing "let winners ride to 4 PM" rule after the Dec 22 replay. Over the 16 closed
+  daytrader trades, a +2% take-profit was 9/16 wins (56%), -$28.35, vs 5/16 (31%), -$52.82 with +15%.
+- Trades before this change: 16 closed (5 wins).
+- Backup of the previous script: paper-portfolio/archive/rules-2026-12-22-1009/daytrader.py; previous run archived in paper-portfolio/archive/run-2026-12-22-1009/ (state.json, trades.csv, history.csv, daemon.log, price_history.jsonl).
+- The built-in self-test's expected TP was updated from 0.15 to 0.02 to match.
+- paper-portfolio was reset to a fresh $1,000.00 start (daytrader, btc and hold) with daytrader.py init at live Coinbase prices, for a clean read. Small samples are a rough read.
+- auto_tuner.py only lowers take-profit and its paper-portfolio floor is 10%, so it will not move TP 0.02 on its own.

@@ -70,7 +70,7 @@ UA = "paper-portfolio-daytrader/1.0 (public market data, paper trading)"
 D = Decimal
 START_CASH = D("1000")
 FEE = D("0.006")
-TP = D("0.15")           # +15% (was +3%): let winners ride to the 4:00 PM ET close unless a huge jump
+TP = D("0.02")           # +2% (was +15%): Nate approved 2026-12-22 after replay (fees ate the gains)
 SL = D("0.025")          # -2.5% (was -1.5%): cut losses fairly quickly (Nate 2026-12-17)
 VOL_MULT = D("1.5")
 LOOKBACK = 16
@@ -825,7 +825,7 @@ def cmd_selftest():
                               ("333.33333333", "0.04167"), ("100", "0.2162")]:
         q, n, f, cost = buy_with_budget(D(budget_s), D(price_s))
         assert cost <= D(budget_s) and q > 0, (budget_s, price_s, cost)
-    assert SL == D("0.025") and TP == D("0.15")
+    assert SL == D("0.025") and TP == D("0.02")
     print("selftest ok: morning window 9:30-10:30 ET, once-per-day guard, 4:00 PM ET close, DST; "
           " stop+target same candle -> stop_loss at stop; target only -> take_profit; stop only -> stop; "
           "pre-entry and post-24h candles ignored; earlier target before later stop -> take_profit; "

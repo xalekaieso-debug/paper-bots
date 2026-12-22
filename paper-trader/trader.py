@@ -21,6 +21,7 @@ SL = -0.30               # -30% vs effective entry
 MAX_HOLD_S = 6 * 3600
 CYCLE_S = 300
 NEW_MAX_AGE_H = 72.0     # pair created within last 72h (was 6h; Nate 2026-12-16: buy like all the time)
+NEW_MIN_AGE_H = 1.0      # skip coins under 1h old (Nate approved 2026-12-22 after replay)
 MIN_LIQ = 5000.0         # was $10k
 MIN_VOL_H1 = 5000.0      # was $80k: skip only coins with under $5k traded in the last hour
 RUG_LIQ = 100.0
@@ -235,6 +236,8 @@ def evaluate(mint, pair):
         det["age_h"] = age_h
         if age_h > NEW_MAX_AGE_H:
             reasons.append("not_new")
+        if age_h < NEW_MIN_AGE_H:
+            reasons.append("too_young_under_1h")
     else:
         reasons.append("no_created_time")
     if liq is None or liq < MIN_LIQ:

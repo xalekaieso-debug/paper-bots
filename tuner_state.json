@@ -2,9 +2,13 @@
  "paper-portfolio": {
   "blocked": {},
   "last_change": {
-   "by": "init",
-   "note": "price-path logging added; only trades closed after this count",
-   "ts": 1797533776
+   "by": "paper_tuner",
+   "et": "2026-12-22 10:10 AM ET",
+   "knob": "TP",
+   "new": 0.02,
+   "note": "Nate approved 2026-12-22: take-profit +15% -> +2%; reset to fresh $1,000",
+   "old": 0.15,
+   "ts": 1797952203
   }
  },
  "paper-trader": {
@@ -14,12 +18,13 @@
    ]
   },
   "last_change": {
-   "by": "auto_tuner_rollback",
-   "et": "2026-12-18 3:42 PM ET",
-   "knob": "TP",
-   "new": 0.6,
-   "old": 0.45,
-   "ts": 1797626566
+   "by": "paper_tuner",
+   "et": "2026-12-22 10:10 AM ET",
+   "knob": "NEW_MIN_AGE_H",
+   "new": 1.0,
+   "note": "Nate approved 2026-12-22: skip memecoins under 1h old; reset to fresh $40",
+   "old": 0.0,
+   "ts": 1797952203
   }
  }
 }
