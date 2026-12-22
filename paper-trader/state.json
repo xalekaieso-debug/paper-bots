@@ -13,9 +13,9 @@
    "entry_price": 0.0011087400000000002,
    "amount_usd": 3.0,
    "qty": 2705.774121976297,
-   "last_price": 0.001058,
-   "last_liq": 72822.81,
-   "last_seen_epoch": 1797964663.8277872,
+   "last_price": 0.001072,
+   "last_liq": 73312.7,
+   "last_seen_epoch": 1797964964.3554492,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 4.420501041338464,
@@ -220,6 +220,11 @@
      1797964663,
      0.001058,
      "c"
+    ],
+    [
+     1797964964,
+     0.001072,
+     "c"
     ]
    ]
   },
@@ -233,9 +238,9 @@
    "entry_price": 0.000534378,
    "amount_usd": 3.0,
    "qty": 5614.003570506271,
-   "last_price": 0.0005547,
-   "last_liq": 48900.1,
-   "last_seen_epoch": 1797964664.3326921,
+   "last_price": 0.0005608,
+   "last_liq": 49190.02,
+   "last_seen_epoch": 1797964964.8552089,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 2.316635722588352,
@@ -365,6 +370,11 @@
      1797964664,
      0.0005547,
      "c"
+    ],
+    [
+     1797964964,
+     0.0005608,
+     "c"
     ]
    ]
   },
@@ -378,9 +388,9 @@
    "entry_price": 9.76548e-06,
    "amount_usd": 3.0,
    "qty": 307204.5613733273,
-   "last_price": 8.612e-06,
-   "last_liq": 5169.36,
-   "last_seen_epoch": 1797964664.8866882,
+   "last_price": 7.644e-06,
+   "last_liq": 4813.76,
+   "last_seen_epoch": 1797964965.4080472,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 22.14356886973907,
@@ -445,6 +455,11 @@
      1797964664,
      8.612e-06,
      "c"
+    ],
+    [
+     1797964965,
+     7.644e-06,
+     "c"
     ]
    ]
   },
@@ -458,9 +473,9 @@
    "entry_price": 2.75196e-05,
    "amount_usd": 3.0,
    "qty": 109013.21240134304,
-   "last_price": 2.173e-05,
-   "last_liq": 8414.69,
-   "last_seen_epoch": 1797964665.4444911,
+   "last_price": 2.003e-05,
+   "last_liq": 8043.34,
+   "last_seen_epoch": 1797964965.9693315,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 27.821238112869572,
@@ -499,6 +514,11 @@
     [
      1797964665,
      2.173e-05,
+     "c"
+    ],
+    [
+     1797964965,
+     2.003e-05,
      "c"
     ]
    ]
@@ -1942,13 +1962,13 @@
    "first_seen": "2026-12-22T13:07:24-05:00",
    "result": "skipped:not_new|liquidity_under_5k|volume_1h_under_5k",
    "symbol": "STEVEN",
-   "checked_epoch": 1797963770.805795
+   "checked_epoch": 1797964971.808374
   },
   "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": {
    "first_seen": "2026-12-22T13:07:27-05:00",
    "result": "skipped:volume_1h_under_5k",
    "symbol": "FROGBOY",
-   "checked_epoch": 1797963773.925607
+   "checked_epoch": 1797964972.9233994
   },
   "64PENK27Zj1R8HzZKCbyRSd7UG7teB4THaUvmdzpump": {
    "first_seen": "2026-12-22T13:12:49-05:00",
@@ -1984,7 +2004,7 @@
    "first_seen": "2026-12-22T13:22:49-05:00",
    "result": "skipped:too_young_under_1h",
    "symbol": "MUNARA",
-   "checked_epoch": 1797963769.7979317
+   "checked_epoch": 1797964970.814242
   },
   "rushTurRLznnhH2JrdopmDJUgB9i9QabE5sPRu4d8Tr": {
    "first_seen": "2026-12-22T13:27:49-05:00",
@@ -2019,22 +2039,30 @@
    "result": "skipped:too_young_under_1h",
    "symbol": "Slopcoin",
    "checked_epoch": 1797964669.2082133
+  },
+  "DvLU8gxn5rcJYMPikG5VwzTBqd5WdW4UKtkffGqcpump": {
+   "first_seen": "2026-12-22T13:42:49-05:00",
+   "result": "skipped:too_young_under_1h|top10_over_55|rugcheck_danger",
+   "symbol": "PUMPC",
+   "checked_epoch": 1797964969.816612
   }
  },
- "pending_no_pair": {},
+ "pending_no_pair": {
+  "D1c7Wsma9PAuTbzyGRYEp1craXWnVrRgqVzLnkqAZv2s": 1797964969.8188345
+ },
  "counters": {
-  "cycles": 43,
-  "scanned": 580,
-  "skipped": 558,
+  "cycles": 44,
+  "scanned": 584,
+  "skipped": 562,
   "skip_reasons": {
-   "not_new": 168,
-   "volume_1h_under_5k": 418,
-   "too_young_under_1h": 67,
-   "liquidity_under_5k": 343,
-   "rugcheck_danger": 205,
+   "not_new": 169,
+   "volume_1h_under_5k": 420,
+   "too_young_under_1h": 69,
+   "liquidity_under_5k": 344,
+   "rugcheck_danger": 206,
    "lp_lock_unknown": 14,
    "no_created_time": 24,
-   "top10_over_55": 68,
+   "top10_over_55": 69,
    "lp_not_locked": 51,
    "no_pair_data": 3,
    "no_price": 6
@@ -2045,5 +2073,5 @@
   "rugs": 0,
   "wins": 1
  },
- "last_cycle": "2026-12-22T13:38:02-05:00"
+ "last_cycle": "2026-12-22T13:42:52-05:00"
 }
