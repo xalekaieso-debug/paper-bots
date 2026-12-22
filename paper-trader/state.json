@@ -13,9 +13,9 @@
    "entry_price": 9.76548e-06,
    "amount_usd": 3.0,
    "qty": 307204.5613733273,
-   "last_price": 7.845e-06,
-   "last_liq": 4971.28,
-   "last_seen_epoch": 1797972464.0260766,
+   "last_price": 7.429e-06,
+   "last_liq": 4798.47,
+   "last_seen_epoch": 1797972764.3695407,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 22.14356886973907,
@@ -210,6 +210,11 @@
      1797972464,
      7.845e-06,
      "c"
+    ],
+    [
+     1797972764,
+     7.429e-06,
+     "c"
     ]
    ]
   },
@@ -225,7 +230,7 @@
    "qty": 116022.74045712959,
    "last_price": 1.962e-05,
    "last_liq": 9339.23,
-   "last_seen_epoch": 1797972464.5734599,
+   "last_seen_epoch": 1797972764.9187129,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 13.829585184328636,
@@ -340,6 +345,11 @@
      1797972464,
      1.962e-05,
      "c"
+    ],
+    [
+     1797972764,
+     1.962e-05,
+     "c"
     ]
    ]
   },
@@ -353,9 +363,9 @@
    "entry_price": 3.8158200000000003e-05,
    "amount_usd": 3.0,
    "qty": 78620.06069468685,
-   "last_price": 4.249e-05,
-   "last_liq": 15140.71,
-   "last_seen_epoch": 1797972465.08025,
+   "last_price": 4.38e-05,
+   "last_liq": 15357.09,
+   "last_seen_epoch": 1797972765.4736035,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 22.1050246482151,
@@ -455,6 +465,11 @@
      1797972465,
      4.249e-05,
      "c"
+    ],
+    [
+     1797972765,
+     4.38e-05,
+     "c"
     ]
    ]
   },
@@ -468,9 +483,9 @@
    "entry_price": 9.218760000000001e-06,
    "amount_usd": 3.0,
    "qty": 325423.37581193127,
-   "last_price": 8.901e-06,
-   "last_liq": 5065.75,
-   "last_seen_epoch": 1797972465.5940256,
+   "last_price": 9.772e-06,
+   "last_liq": 5348.81,
+   "last_seen_epoch": 1797972765.953326,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 27.785547756586176,
@@ -504,6 +519,11 @@
     [
      1797972465,
      8.901e-06,
+     "c"
+    ],
+    [
+     1797972765,
+     9.772e-06,
      "c"
     ]
    ]
@@ -2613,7 +2633,7 @@
    "first_seen": "2026-12-22T10:37:27-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "SEPCOIN",
-   "checked_epoch": 1797971579.3865304
+   "checked_epoch": 1797972780.9287837
   },
   "6kVrop5wSFYxjvjY1c4HXS8D3onPi3PDEQ9x51JzXBqj": {
    "first_seen": "2026-12-22T10:42:24-05:00",
@@ -2869,15 +2889,15 @@
   },
   "H5HtJxikFexiRqyHnaJVKyKxAYXLPsh2BidAT8Wnpump": {
    "first_seen": "2026-12-22T14:32:50-05:00",
-   "result": "skipped:liquidity_under_5k|rugcheck_danger",
+   "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "BTCC",
-   "checked_epoch": 1797971576.4251451
+   "checked_epoch": 1797972777.8290792
   },
   "M6DJe2kX7zHsNfD3idUe3PXABsbRZY4Wm1iAWJYMzrN": {
    "first_seen": "2026-12-22T14:32:51-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "MODFROG",
-   "checked_epoch": 1797971577.4201803
+   "checked_epoch": 1797972778.827523
   },
   "8iQFm3VwVUy2Go5HF15m7tzQ7C8ANxap1J24NtcyETCH": {
    "first_seen": "2026-12-22T14:37:49-05:00",
@@ -2903,21 +2923,21 @@
   },
   "AsLRivTXabYgPnr7BJ4Qf91ds3cmYP5NfeM21Urmpump": {
    "first_seen": "2026-12-22T14:52:49-05:00",
-   "result": "skipped:too_young_under_1h|liquidity_under_5k|rugcheck_danger",
+   "result": "skipped:liquidity_under_5k|rugcheck_danger",
    "symbol": "EATCOIN",
-   "checked_epoch": 1797971574.4094148
+   "checked_epoch": 1797972775.8036456
   },
   "AFuE9uBUYgfXMbgAvvxydTW485CPDTfjAkZjct9jpump": {
    "first_seen": "2026-12-22T14:52:50-05:00",
-   "result": "skipped:too_young_under_1h|liquidity_under_5k",
+   "result": "skipped:liquidity_under_5k",
    "symbol": "MSPAINT",
-   "checked_epoch": 1797971575.3861604
+   "checked_epoch": 1797972776.8258958
   },
   "J9VqxuY877Tem53xKYWpBB3k5UyFe9eFPXLiuTFxpump": {
    "first_seen": "2026-12-22T14:52:57-05:00",
    "result": "skipped:liquidity_under_5k|rugcheck_danger",
    "symbol": "botbook",
-   "checked_epoch": 1797971578.4342983
+   "checked_epoch": 1797972779.9091947
   },
   "FtinYFjPwHUPEPw5XrKXUiYc773FDhYHyKEa6dGspump": {
    "first_seen": "2026-12-22T14:57:49-05:00",
@@ -2957,27 +2977,27 @@
   },
   "2yne4GCea3EeLb1cGaCog75hJFsSA2xkobt3ZUuRpump": {
    "first_seen": "2026-12-22T15:12:48-05:00",
-   "result": "skipped:too_young_under_1h|liquidity_under_5k|rugcheck_danger",
+   "result": "skipped:liquidity_under_5k|rugcheck_danger",
    "symbol": "Grumpy",
-   "checked_epoch": 1797971569.9954064
+   "checked_epoch": 1797972771.8044033
   },
   "ANupKgxVs8GcWGucm2S8Azj6Kx5iBVtUsbFg6Z1pump": {
    "first_seen": "2026-12-22T15:12:49-05:00",
    "result": "skipped:too_young_under_1h",
    "symbol": "INFERA",
-   "checked_epoch": 1797971571.2825992
+   "checked_epoch": 1797972772.8125226
   },
   "27nLfGABFMut3wPXQqJoBcqRRvaP2jqzorWfuZxzpump": {
    "first_seen": "2026-12-22T15:12:50-05:00",
-   "result": "skipped:too_young_under_1h|rugcheck_danger",
+   "result": "skipped:too_young_under_1h|liquidity_under_5k|rugcheck_danger",
    "symbol": "Assthropic",
-   "checked_epoch": 1797971572.390126
+   "checked_epoch": 1797972773.8139107
   },
   "3xAsNqB8rqa5DLL2RM56nyk7zXoxgzWunPc8JgGgpump": {
    "first_seen": "2026-12-22T15:12:52-05:00",
    "result": "skipped:too_young_under_1h",
    "symbol": "BTCC",
-   "checked_epoch": 1797971573.378572
+   "checked_epoch": 1797972774.799164
   },
   "e1mM9uB2TRLzbtaBgPwA5TFjDLnNABsKg3infXnpump": {
    "first_seen": "2026-12-22T15:17:49-05:00",
@@ -3026,6 +3046,18 @@
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "\u8c46\u8c46",
    "checked_epoch": 1797972173.5079513
+  },
+  "A5Maz7in6b23icxV5BRz2wiF3yZtgNyUQG2kVhVVpump": {
+   "first_seen": "2026-12-22T15:52:49-05:00",
+   "result": "skipped:too_young_under_1h|liquidity_under_5k|rugcheck_danger",
+   "symbol": "Zetch",
+   "checked_epoch": 1797972769.8799424
+  },
+  "CPdJQAfpkkwsfubnWjvGHAXhrqfBYMqSyzQimA9ppump": {
+   "first_seen": "2026-12-22T15:52:50-05:00",
+   "result": "skipped:too_young_under_1h",
+   "symbol": "TRENCHMAS",
+   "checked_epoch": 1797972770.8403637
   }
  },
  "pending_no_pair": {
@@ -3033,15 +3065,15 @@
   "9LyFrnsTJCF9byFNbmsd8sDDdfXMkbehBs3KimxpRUNE": 1797970678.1585312
  },
  "counters": {
-  "cycles": 69,
-  "scanned": 924,
-  "skipped": 895,
+  "cycles": 70,
+  "scanned": 936,
+  "skipped": 907,
   "skip_reasons": {
-   "not_new": 262,
-   "volume_1h_under_5k": 640,
-   "too_young_under_1h": 143,
-   "liquidity_under_5k": 545,
-   "rugcheck_danger": 316,
+   "not_new": 263,
+   "volume_1h_under_5k": 643,
+   "too_young_under_1h": 148,
+   "liquidity_under_5k": 553,
+   "rugcheck_danger": 323,
    "lp_lock_unknown": 23,
    "no_created_time": 35,
    "top10_over_55": 98,
@@ -3055,5 +3087,5 @@
   "rugs": 0,
   "wins": 3
  },
- "last_cycle": "2026-12-22T15:48:05-05:00"
+ "last_cycle": "2026-12-22T15:53:00-05:00"
 }
