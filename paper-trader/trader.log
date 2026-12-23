@@ -463,3 +463,12 @@
 2026-12-23T12:10:02-05:00 SELL ZOLC HB2dpKwaJteUxvCSnHRqRqtny1z5n4pDbkX8SW1wpump reason=stop_loss exit=0.0001373 proceeds=1.793957655591702 pnl=-1.206042344408298
 2026-12-23T12:10:10-05:00 BUY SANTARALLY CziP3ZbhdEpqDzD3WrzrQiMG3bsT8B11kHboxz3jpump amount=3.0 entry=8.17224e-05 market=8.012e-05
 2026-12-23T12:10:19-05:00 cycle 317 done: {'discovered': 63, 'new': 16, 'scanned': 15, 'skipped': 14, 'buys': 1, 'reasons': {'too_young_under_1h': 4, 'liquidity_under_5k': 12, 'rugcheck_danger': 8, 'not_new': 4, 'volume_1h_under_5k': 8, 'lp_not_locked': 1}} cash=18.53813411736661 open=6
+2026-12-23T12:15:06-05:00 rugcheck unavailable for 9DEMrjfw8BQRCg8PRP5wBuXf1qJPkWXfc8sxvGknpump: <HTTPError 400: 'Bad Request'>
+2026-12-23T12:15:08-05:00 rugcheck unavailable for YNUvrGpEdXACmWeqLDJ211zHg99JLZMxLxmmGuxpump: <HTTPError 400: 'Bad Request'>
+2026-12-23T12:15:11-05:00 rugcheck unavailable for 2dSSA3yXmQ2s6nWCMGVa9X2PPrbsWonLkB7MiqxFrLBv: <HTTPError 400: 'Bad Request'>
+2026-12-23T12:15:12-05:00 rugcheck unavailable for y1c7sgyTzCPcUzug47gkyKEQegHwBsnL5JRV4u8pump: <HTTPError 400: 'Bad Request'>
+2026-12-23T12:15:16-05:00 rugcheck unavailable for 7n6ZLMw5reZoFkhsjxVd5pjEw3d23EYpsZ7DTxCApump: <HTTPError 400: 'Bad Request'>
+2026-12-23T12:15:18-05:00 rugcheck unavailable for EFdLfMdPF5kLhzTtn8kdcK5CHpwQidk6NXcK3fnWETCH: <HTTPError 400: 'Bad Request'>
+2026-12-23T12:15:19-05:00 rugcheck unavailable for 61ZExsqwkQdbSBDjkPYya4UFHGvCtDCTAzz34iYuf4A4: <HTTPError 400: 'Bad Request'>
+2026-12-23T12:15:22-05:00 rugcheck unavailable for 296dmNfnqjR5fgMKfFBdhn4WTZAhTV6vU9rHasWNpump: <HTTPError 400: 'Bad Request'>
+2026-12-23T12:15:22-05:00 cycle 318 done: {'discovered': 64, 'new': 10, 'scanned': 9, 'skipped': 9, 'buys': 0, 'reasons': {'too_young_under_1h': 3, 'rugcheck_unavailable': 8, 'liquidity_under_5k': 5, 'volume_1h_under_5k': 5, 'top10_over_55': 1, 'lp_lock_unknown': 1, 'rugcheck_danger': 1, 'no_created_time': 1, 'not_new': 1}} cash=18.53813411736661 open=6
