@@ -13,9 +13,9 @@
    "entry_price": 0.00013576200000000002,
    "amount_usd": 3.0,
    "qty": 22097.494144164048,
-   "last_price": 0.0001081,
-   "last_liq": 22834.31,
-   "last_seen_epoch": 1798193669.4639528,
+   "last_price": 0.0001087,
+   "last_liq": 22971.53,
+   "last_seen_epoch": 1798193970.418804,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 30.524885638615732,
@@ -64,6 +64,11 @@
     [
      1798193669,
      0.0001081,
+     "c"
+    ],
+    [
+     1798193970,
+     0.0001087,
      "c"
     ]
    ]
@@ -18243,7 +18248,7 @@
    "first_seen": "2026-12-22T10:12:45-05:00",
    "result": "skipped:no_created_time|volume_1h_under_5k",
    "symbol": "BTCC",
-   "checked_epoch": 1798192774.8166232
+   "checked_epoch": 1798193974.256263
   },
   "7MxvAbWGHEsqrP1uUCLydTkGaAjeRyVAZxNdyRS5pump": {
    "first_seen": "2026-12-22T10:12:46-05:00",
@@ -22522,17 +22527,17 @@
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 816,
-  "scanned": 9595,
-  "skipped": 9407,
+  "cycles": 817,
+  "scanned": 9596,
+  "skipped": 9408,
   "skip_reasons": {
    "not_new": 2961,
-   "volume_1h_under_5k": 6689,
+   "volume_1h_under_5k": 6690,
    "too_young_under_1h": 1524,
    "liquidity_under_5k": 5810,
    "rugcheck_danger": 3424,
    "lp_lock_unknown": 140,
-   "no_created_time": 164,
+   "no_created_time": 165,
    "top10_over_55": 737,
    "lp_not_locked": 447,
    "no_pair_data": 32,
@@ -22545,5 +22550,5 @@
   "rugs": 0,
   "wins": 56
  },
- "last_cycle": "2026-12-25T05:14:50-05:00"
+ "last_cycle": "2026-12-25T05:19:34-05:00"
 }
