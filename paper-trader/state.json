@@ -13,9 +13,9 @@
    "entry_price": 0.00013576200000000002,
    "amount_usd": 3.0,
    "qty": 22097.494144164048,
-   "last_price": 0.0001238,
-   "last_liq": 24424.32,
-   "last_seen_epoch": 1798192470.2753837,
+   "last_price": 0.0001293,
+   "last_liq": 25083.2,
+   "last_seen_epoch": 1798192769.8433342,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 30.524885638615732,
@@ -44,6 +44,11 @@
     [
      1798192470,
      0.0001238,
+     "c"
+    ],
+    [
+     1798192769,
+     0.0001293,
      "c"
     ]
    ]
@@ -18223,7 +18228,7 @@
    "first_seen": "2026-12-22T10:12:45-05:00",
    "result": "skipped:no_created_time|volume_1h_under_5k",
    "symbol": "BTCC",
-   "checked_epoch": 1798191575.4183528
+   "checked_epoch": 1798192774.8166232
   },
   "7MxvAbWGHEsqrP1uUCLydTkGaAjeRyVAZxNdyRS5pump": {
    "first_seen": "2026-12-22T10:12:46-05:00",
@@ -22311,7 +22316,7 @@
    "first_seen": "2026-12-24T23:44:00-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "ANTUMP",
-   "checked_epoch": 1798191574.2770705
+   "checked_epoch": 1798192773.674203
   },
   "6jWn6hCQSzDHG7FvQ7sLYiWN5xExsKMW3qLj529bpump": {
    "first_seen": "2026-12-24T23:48:59-05:00",
@@ -22478,17 +22483,17 @@
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 812,
-  "scanned": 9548,
-  "skipped": 9360,
+  "cycles": 813,
+  "scanned": 9550,
+  "skipped": 9362,
   "skip_reasons": {
    "not_new": 2945,
-   "volume_1h_under_5k": 6658,
+   "volume_1h_under_5k": 6660,
    "too_young_under_1h": 1518,
-   "liquidity_under_5k": 5783,
+   "liquidity_under_5k": 5784,
    "rugcheck_danger": 3408,
    "lp_lock_unknown": 139,
-   "no_created_time": 163,
+   "no_created_time": 164,
    "top10_over_55": 733,
    "lp_not_locked": 442,
    "no_pair_data": 32,
@@ -22501,5 +22506,5 @@
   "rugs": 0,
   "wins": 56
  },
- "last_cycle": "2026-12-25T04:54:48-05:00"
+ "last_cycle": "2026-12-25T04:59:34-05:00"
 }
