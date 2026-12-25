@@ -1,7 +1,7 @@
 {
  "start_time": "2026-12-22T10:09:51-05:00",
  "start_bankroll": 40.0,
- "cash": 4.490103180836573,
+ "cash": 6.247985853615698,
  "open_positions": [
   {
    "mint": "49wR7hXJhdJQ5Ji6S6gvQFBkNE7wS6EZL87pz2YSpump",
@@ -13,9 +13,9 @@
    "entry_price": 0.000315996,
    "amount_usd": 1.315915562063621,
    "qty": 4164.3424665616685,
-   "last_price": 0.0002793,
-   "last_liq": 34879.61,
-   "last_seen_epoch": 1798227610.660682,
+   "last_price": 0.0003364,
+   "last_liq": 38397.57,
+   "last_seen_epoch": 1798227911.2582266,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 14.481918831334887,
@@ -50,45 +50,10 @@
      1798227610,
      0.0002793,
      "c"
-    ]
-   ]
-  },
-  {
-   "mint": "tWptfEUbftiQCSF54P1XErzXadDVYFvwZ43iQDgpump",
-   "symbol": "GOAT",
-   "pair": "4vYMspirbk2BwbLPMQnJi5GaHQwX4gqBbWCLDfC9pZPP",
-   "buy_time": "2026-12-25T14:30:18-05:00",
-   "buy_epoch": 1798227018.8339162,
-   "market_price_at_buy": 0.0002207,
-   "entry_price": 0.000225114,
-   "amount_usd": 3.0,
-   "qty": 13326.581198859245,
-   "last_price": 0.0001582,
-   "last_liq": 27448.15,
-   "last_seen_epoch": 1798227611.114184,
-   "miss_count": 0,
-   "details": {
-    "top10_ex_pools": 20.383553339725403,
-    "lp_locked_pct": 100.0,
-    "age_h": 1.10745377339681,
-    "market_type": "pump_fun_amm",
-    "vol_h1": 568689.31,
-    "liq": 32349.82
-   },
-   "price_history": [
-    [
-     1798227018,
-     0.0002207,
-     "b"
     ],
     [
-     1798227311,
-     0.00016,
-     "c"
-    ],
-    [
-     1798227611,
-     0.0001582,
+     1798227911,
+     0.0003364,
      "c"
     ]
    ]
@@ -19748,6 +19713,58 @@
    "pnl_pct": -40.8285574040171,
    "exit_reason": "stop_loss",
    "rug": false
+  },
+  {
+   "mint": "tWptfEUbftiQCSF54P1XErzXadDVYFvwZ43iQDgpump",
+   "symbol": "GOAT",
+   "pair": "4vYMspirbk2BwbLPMQnJi5GaHQwX4gqBbWCLDfC9pZPP",
+   "buy_time": "2026-12-25T14:30:18-05:00",
+   "buy_epoch": 1798227018.8339162,
+   "market_price_at_buy": 0.0002207,
+   "entry_price": 0.000225114,
+   "amount_usd": 3.0,
+   "qty": 13326.581198859245,
+   "last_price": 0.0001346,
+   "last_liq": 25312.58,
+   "last_seen_epoch": 1798227911.7144296,
+   "miss_count": 0,
+   "details": {
+    "top10_ex_pools": 20.383553339725403,
+    "lp_locked_pct": 100.0,
+    "age_h": 1.10745377339681,
+    "market_type": "pump_fun_amm",
+    "vol_h1": 568689.31,
+    "liq": 32349.82
+   },
+   "price_history": [
+    [
+     1798227018,
+     0.0002207,
+     "b"
+    ],
+    [
+     1798227311,
+     0.00016,
+     "c"
+    ],
+    [
+     1798227611,
+     0.0001582,
+     "c"
+    ],
+    [
+     1798227911,
+     0.0001346,
+     "c"
+    ]
+   ],
+   "sell_time": "2026-12-25T14:45:11-05:00",
+   "exit_price": 0.0001346,
+   "proceeds_usd": 1.757882672779125,
+   "pnl_usd": -1.242117327220875,
+   "pnl_pct": -41.4039109073625,
+   "exit_reason": "stop_loss",
+   "rug": false
   }
  ],
  "seen": {
@@ -19977,7 +19994,7 @@
    "first_seen": "2026-12-22T10:12:56-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "ZOGE",
-   "checked_epoch": 1798226719.2742794
+   "checked_epoch": 1798227917.6680212
   },
   "8QopQTKF7BQtWDofFKPk9VFy5XKPz4zFu6DRoBaWuoxS": {
    "first_seen": "2026-12-22T10:12:56-05:00",
@@ -21223,7 +21240,7 @@
    "first_seen": "2026-12-23T01:04:12-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "BLINDAPE",
-   "checked_epoch": 1798226720.2356737
+   "checked_epoch": 1798227918.585283
   },
   "rbVBUQbAQvTdYAy5PpUAFQ9SKCxCkFCA6c1kjRRpump": {
    "first_seen": "2026-12-23T01:14:03-05:00",
@@ -24035,13 +24052,13 @@
    "first_seen": "2026-12-25T01:13:59-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "crypto",
-   "checked_epoch": 1798226723.098885
+   "checked_epoch": 1798227922.4946144
   },
   "4R3DPW4BY97kJRfv8J5wgTtbDpoXpRv92W957tXMpump": {
    "first_seen": "2026-12-25T01:14:06-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "1DEV",
-   "checked_epoch": 1798226722.1403096
+   "checked_epoch": 1798227921.577003
   },
   "Dc6owS2yfXkHgghsxw4fmr3W3kij1iAZvwzABLUZweLL": {
    "first_seen": "2026-12-25T01:18:59-05:00",
@@ -24143,7 +24160,7 @@
    "first_seen": "2026-12-25T04:29:45-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "pixel",
-   "checked_epoch": 1798226721.2169185
+   "checked_epoch": 1798227920.591093
   },
   "8RXajqePTQccu34s3pmD4BMnHh152xuEzZgoqrhKPDGt": {
    "first_seen": "2026-12-25T04:39:33-05:00",
@@ -24393,7 +24410,7 @@
    "first_seen": "2026-12-25T12:25:14-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "PAYPHONE",
-   "checked_epoch": 1798226717.3547795
+   "checked_epoch": 1798227919.5930834
   },
   "3Y5tT9D8FyRyTfDprkE5EgwjFYitpPunuAgpWZ3Zpump": {
    "first_seen": "2026-12-25T12:30:14-05:00",
@@ -24433,7 +24450,7 @@
    "first_seen": "2026-12-25T13:05:15-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "GIFT",
-   "checked_epoch": 1798226716.4600816
+   "checked_epoch": 1798227916.6652212
   },
   "F3FdBHbnjxa6f4qBxHPaRW2RPVAUiNLKpRPr5mGGpump": {
    "first_seen": "2026-12-25T13:10:15-05:00",
@@ -24529,9 +24546,9 @@
   },
   "2dtnL9nBc3N2GK8JngUVtgdVi7B4Jufb38kxsF87pump": {
    "first_seen": "2026-12-25T14:25:15-05:00",
-   "result": "skipped:too_young_under_1h",
+   "result": "skipped:too_young_under_1h|liquidity_under_5k|rugcheck_danger",
    "symbol": "JELLYC",
-   "checked_epoch": 1798226715.5383422
+   "checked_epoch": 1798227915.7449124
   },
   "5bbQUvLLueHJ7sJu2hXz9rbWecaLCw138MckPcbkpump": {
    "first_seen": "2026-12-25T14:30:15-05:00",
@@ -24544,24 +24561,30 @@
    "result": "skipped:too_young_under_1h|liquidity_under_5k",
    "symbol": "JELLYROLL",
    "checked_epoch": 1798227614.691906
+  },
+  "C9VuAHASjyagP4bdSdLV8z2XsuHYLo1qiamYwAnEpump": {
+   "first_seen": "2026-12-25T14:45:14-05:00",
+   "result": "skipped:too_young_under_1h|top10_over_55|rugcheck_danger",
+   "symbol": "JELLYINU",
+   "checked_epoch": 1798227914.8450375
   }
  },
  "pending_no_pair": {
   "B6xLxgGQmmR11D9ofnrfJQh2EjS6uXUQMbjbuyNUyY6G": 1798226414.1428518
  },
  "counters": {
-  "cycles": 930,
-  "scanned": 10734,
-  "skipped": 10526,
+  "cycles": 931,
+  "scanned": 10743,
+  "skipped": 10535,
   "skip_reasons": {
-   "not_new": 3388,
-   "volume_1h_under_5k": 7496,
-   "too_young_under_1h": 1676,
-   "liquidity_under_5k": 6356,
-   "rugcheck_danger": 3838,
+   "not_new": 3391,
+   "volume_1h_under_5k": 7503,
+   "too_young_under_1h": 1678,
+   "liquidity_under_5k": 6361,
+   "rugcheck_danger": 3842,
    "lp_lock_unknown": 164,
    "no_created_time": 178,
-   "top10_over_55": 797,
+   "top10_over_55": 798,
    "lp_not_locked": 549,
    "no_pair_data": 36,
    "no_price": 568,
@@ -24569,9 +24592,9 @@
   },
   "passed_not_bought": 14,
   "buys": 194,
-  "sells": 192,
+  "sells": 193,
   "rugs": 0,
   "wins": 59
  },
- "last_cycle": "2026-12-25T14:40:26-05:00"
+ "last_cycle": "2026-12-25T14:45:22-05:00"
 }
