@@ -15,7 +15,7 @@
    "qty": 28094.37115819864,
    "last_price": 6.963e-05,
    "last_liq": 16844.13,
-   "last_seen_epoch": 1798175936.2323496,
+   "last_seen_epoch": 1798176235.3597777,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 12.316840597660951,
@@ -313,6 +313,11 @@
     ],
     [
      1798175936,
+     6.963e-05,
+     "c"
+    ],
+    [
+     1798176235,
      6.963e-05,
      "c"
     ]
@@ -17952,7 +17957,7 @@
    "first_seen": "2026-12-22T10:12:45-05:00",
    "result": "skipped:no_created_time|volume_1h_under_5k",
    "symbol": "BTCC",
-   "checked_epoch": 1798175042.8195238
+   "checked_epoch": 1798176242.4780211
   },
   "7MxvAbWGHEsqrP1uUCLydTkGaAjeRyVAZxNdyRS5pump": {
    "first_seen": "2026-12-22T10:12:46-05:00",
@@ -21534,7 +21539,7 @@
    "first_seen": "2026-12-24T14:32:30-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|lp_not_locked|rugcheck_danger",
    "symbol": "GRINCH",
-   "checked_epoch": 1798175041.8514054
+   "checked_epoch": 1798176241.515211
   },
   "HLbVUpG79NuPDPmpmbLoq4hNXn7NDQAmBuaXAjvsZMK7": {
    "first_seen": "2026-12-24T14:47:30-05:00",
@@ -21914,9 +21919,9 @@
   },
   "8865ANu2VuLRhA7ECGLVjg4UAwTCEbuqQ9mUQ1Jpump": {
    "first_seen": "2026-12-24T20:28:19-05:00",
-   "result": "skipped:lp_not_locked",
+   "result": "skipped:liquidity_under_5k|rugcheck_danger",
    "symbol": "SANTAKEK",
-   "checked_epoch": 1798175040.8786538
+   "checked_epoch": 1798176240.553504
   },
   "3ir6aainv6G48RRZ7a1CCQwsPB2QKknLbsJbNux9pump": {
    "first_seen": "2026-12-24T20:28:20-05:00",
@@ -21940,7 +21945,7 @@
    "first_seen": "2026-12-24T20:48:20-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "XMAS",
-   "checked_epoch": 1798175039.9904296
+   "checked_epoch": 1798176239.6705816
   },
   "3UzZUFmLnkcp2cZF3PzXQPCPj3TfDpDHGB36dYekpump": {
    "first_seen": "2026-12-24T20:53:20-05:00",
@@ -22040,7 +22045,7 @@
    "first_seen": "2026-12-24T23:44:00-05:00",
    "result": "skipped:too_young_under_1h|liquidity_under_5k",
    "symbol": "ANTUMP",
-   "checked_epoch": 1798175039.1106105
+   "checked_epoch": 1798176238.793614
   },
   "6jWn6hCQSzDHG7FvQ7sLYiWN5xExsKMW3qLj529bpump": {
    "first_seen": "2026-12-24T23:48:59-05:00",
@@ -22057,19 +22062,19 @@
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 756,
-  "scanned": 8963,
-  "skipped": 8778,
+  "cycles": 757,
+  "scanned": 8968,
+  "skipped": 8783,
   "skip_reasons": {
    "not_new": 2744,
-   "volume_1h_under_5k": 6208,
-   "too_young_under_1h": 1468,
-   "liquidity_under_5k": 5407,
-   "rugcheck_danger": 3204,
+   "volume_1h_under_5k": 6211,
+   "too_young_under_1h": 1469,
+   "liquidity_under_5k": 5411,
+   "rugcheck_danger": 3206,
    "lp_lock_unknown": 123,
-   "no_created_time": 149,
+   "no_created_time": 150,
    "top10_over_55": 663,
-   "lp_not_locked": 399,
+   "lp_not_locked": 400,
    "no_pair_data": 32,
    "no_price": 487,
    "rugcheck_unavailable": 29
@@ -22080,5 +22085,5 @@
   "rugs": 0,
   "wins": 53
  },
- "last_cycle": "2026-12-25T00:19:10-05:00"
+ "last_cycle": "2026-12-25T00:24:02-05:00"
 }
