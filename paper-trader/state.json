@@ -13,9 +13,9 @@
    "entry_price": 0.000179214,
    "amount_usd": 0.0005587522112645125,
    "qty": 3.1177933156143633,
-   "last_price": 0.0001716,
-   "last_liq": 28153.38,
-   "last_seen_epoch": 1798361687.271845,
+   "last_price": 0.0001883,
+   "last_liq": 29560.35,
+   "last_seen_epoch": 1798361986.4099085,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 23.707746257621938,
@@ -194,6 +194,11 @@
     [
      1798361687,
      0.0001716,
+     "c"
+    ],
+    [
+     1798361986,
+     0.0001883,
      "c"
     ]
    ]
@@ -23459,7 +23464,7 @@
    "first_seen": "2026-12-22T10:12:44-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "CBUCKS",
-   "checked_epoch": 1798360798.082541
+   "checked_epoch": 1798361997.7913501
   },
   "EFdLfMdPF5kLhzTtn8kdcK5CHpwQidk6NXcK3fnWETCH": {
    "first_seen": "2026-12-22T10:12:45-05:00",
@@ -29301,7 +29306,7 @@
    "first_seen": "2026-12-26T16:18:04-05:00",
    "result": "skipped:too_young_under_1h",
    "symbol": "BURNONE",
-   "checked_epoch": 1798360799.159662
+   "checked_epoch": 1798361998.847846
   },
   "Dq6yzGfuSub6K3adMhRB375AzFgyRZo31U95b3uiPtJ3": {
    "first_seen": "2026-12-26T16:18:05-05:00",
@@ -29731,19 +29736,19 @@
    "first_seen": "2026-12-26T23:04:09-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "PEPE++",
-   "checked_epoch": 1798360794.7095916
+   "checked_epoch": 1798361994.4546137
   },
   "Ain8W577D5hBv4Cx56vCf1UCrx8RS19kTrTzFxyfpump": {
    "first_seen": "2026-12-26T23:04:10-05:00",
-   "result": "skipped:liquidity_under_5k|rugcheck_danger",
+   "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "Rogalik",
-   "checked_epoch": 1798360795.786987
+   "checked_epoch": 1798361995.532837
   },
   "6KzJvZRtdPCPz13TwmMnE5P4V4cBB3EvDBkXpMEmpump": {
    "first_seen": "2026-12-26T23:04:10-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "PLUG",
-   "checked_epoch": 1798360796.8839092
+   "checked_epoch": 1798361996.5782537
   },
   "DciB1HmRqp6fnJRzwu2LXCQzZwyHeqd7B8mprBvjfkBU": {
    "first_seen": "2026-12-26T23:09:08-05:00",
@@ -29755,7 +29760,7 @@
    "first_seen": "2026-12-26T23:24:09-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "BUNKER",
-   "checked_epoch": 1798360793.6331284
+   "checked_epoch": 1798361993.3829894
   },
   "4FZcoZCzPaUNvuE1EQi1c6rWfaQ8HtcVAnkHH5btpump": {
    "first_seen": "2026-12-26T23:34:09-05:00",
@@ -29767,7 +29772,7 @@
    "first_seen": "2026-12-26T23:44:09-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "QGLOW",
-   "checked_epoch": 1798360792.5421622
+   "checked_epoch": 1798361992.30963
   },
   "7hA2np5J82TY5FoJ4dKMoaPceQDd1QutYU1iwQKememe": {
    "first_seen": "2026-12-26T23:59:15-05:00",
@@ -29819,7 +29824,7 @@
    "first_seen": "2026-12-27T01:19:49-05:00",
    "result": "skipped:passed_no_cash",
    "symbol": "TESTNET",
-   "checked_epoch": 1798360791.4496489
+   "checked_epoch": 1798361991.2599475
   },
   "FntxLNFEhCooJuowE2NDWWJreHBtpkAN56aKEaahpump": {
    "first_seen": "2026-12-27T01:24:49-05:00",
@@ -29847,9 +29852,9 @@
   },
   "93SspvC78Lqzud1gmbpbetiGbCxKGMUarKBXsKktKqUF": {
    "first_seen": "2026-12-27T02:39:50-05:00",
-   "result": "skipped:too_young_under_1h",
+   "result": "skipped:passed_no_cash",
    "symbol": "EcoGPT",
-   "checked_epoch": 1798360790.3932292
+   "checked_epoch": 1798361990.185469
   },
   "AzLzrGurG9QYsXAuYqZUYDzHyksaPnbekWEVuKTvfVHQ": {
    "first_seen": "2026-12-27T02:44:50-05:00",
@@ -29872,15 +29877,15 @@
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 1383,
-  "scanned": 15915,
-  "skipped": 15481,
+  "cycles": 1384,
+  "scanned": 15924,
+  "skipped": 15488,
   "skip_reasons": {
-   "not_new": 5100,
-   "volume_1h_under_5k": 11144,
-   "too_young_under_1h": 2323,
-   "liquidity_under_5k": 9098,
-   "rugcheck_danger": 5793,
+   "not_new": 5101,
+   "volume_1h_under_5k": 11150,
+   "too_young_under_1h": 2324,
+   "liquidity_under_5k": 9103,
+   "rugcheck_danger": 5797,
    "lp_lock_unknown": 228,
    "no_created_time": 210,
    "top10_over_55": 1320,
@@ -29890,11 +29895,11 @@
    "rugcheck_unavailable": 29,
    "mint_authority": 8
   },
-  "passed_not_bought": 204,
+  "passed_not_bought": 206,
   "buys": 230,
   "sells": 229,
   "rugs": 0,
   "wins": 68
  },
- "last_cycle": "2026-12-27T03:55:05-05:00"
+ "last_cycle": "2026-12-27T03:59:58-05:00"
 }
