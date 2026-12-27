@@ -13,9 +13,9 @@
    "entry_price": 6.89214e-05,
    "amount_usd": 0.0003700590891138708,
    "qty": 5.3692915279415505,
-   "last_price": 7.118e-05,
-   "last_liq": 17378.07,
-   "last_seen_epoch": 1798373424.0697849,
+   "last_price": 7.005e-05,
+   "last_liq": 17240.0,
+   "last_seen_epoch": 1798373723.8152463,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 21.57178938781745,
@@ -44,6 +44,11 @@
     [
      1798373424,
      7.118e-05,
+     "c"
+    ],
+    [
+     1798373723,
+     7.005e-05,
      "c"
     ]
    ]
@@ -23765,7 +23770,7 @@
    "first_seen": "2026-12-22T10:12:44-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "CBUCKS",
-   "checked_epoch": 1798372530.5331767
+   "checked_epoch": 1798373732.1172016
   },
   "EFdLfMdPF5kLhzTtn8kdcK5CHpwQidk6NXcK3fnWETCH": {
    "first_seen": "2026-12-22T10:12:45-05:00",
@@ -27265,7 +27270,7 @@
    "first_seen": "2026-12-24T13:27:36-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "PIE",
-   "checked_epoch": 1798372528.6356869
+   "checked_epoch": 1798373730.215524
   },
   "F4mYn2Jroa8HaAefnsLN7MWaJ1uygbcicudmmkoWpump": {
    "first_seen": "2026-12-24T13:32:31-05:00",
@@ -29607,7 +29612,7 @@
    "first_seen": "2026-12-26T16:18:04-05:00",
    "result": "skipped:volume_1h_under_5k",
    "symbol": "BURNONE",
-   "checked_epoch": 1798372533.3704317
+   "checked_epoch": 1798373734.0230632
   },
   "Dq6yzGfuSub6K3adMhRB375AzFgyRZo31U95b3uiPtJ3": {
    "first_seen": "2026-12-26T16:18:05-05:00",
@@ -29685,7 +29690,7 @@
    "first_seen": "2026-12-26T17:08:04-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "BUDDY",
-   "checked_epoch": 1798372529.5445278
+   "checked_epoch": 1798373731.1173506
   },
   "HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump": {
    "first_seen": "2026-12-26T17:18:04-05:00",
@@ -30197,7 +30202,7 @@
    "first_seen": "2026-12-27T04:19:55-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "9LIVES",
-   "checked_epoch": 1798372532.3681777
+   "checked_epoch": 1798373733.023904
   },
   "CP2kMmXoJ5xVsZZpAXX7gj5ZBWbFWwqGXjqnGNnQpump": {
    "first_seen": "2026-12-27T04:34:50-05:00",
@@ -30253,9 +30258,9 @@
   },
   "5ykyahv26wFp8y4f7xWvXUaK1wX97cLVEFyJuoWJpump": {
    "first_seen": "2026-12-27T05:59:50-05:00",
-   "result": "skipped:too_young_under_1h|liquidity_under_5k|rugcheck_danger",
+   "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "BITCOIN",
-   "checked_epoch": 1798372527.5467715
+   "checked_epoch": 1798373729.1372595
   },
   "DQsMdXCL4kF54nC3pHfAaxpxh3ie6J3s6PXUtjkeXuiH": {
    "first_seen": "2026-12-27T06:04:51-05:00",
@@ -30291,26 +30296,32 @@
    "first_seen": "2026-12-27T06:55:26-05:00",
    "result": "skipped:too_young_under_1h|liquidity_under_5k",
    "symbol": "AFTERPAD",
-   "checked_epoch": 1798372526.6266172
+   "checked_epoch": 1798373728.2435732
   },
   "GgyLxhtwM3dH4JUy3mEsEg9teLWSS2Jvb6PW1Te7pump": {
    "first_seen": "2026-12-27T07:10:27-05:00",
    "result": "skipped:too_young_under_1h",
    "symbol": "SINK",
    "checked_epoch": 1798373427.5633886
+  },
+  "6hfgVpG8XgXqsjzNEmUwfNu4oc48cZPRaVdcdED9pump": {
+   "first_seen": "2026-12-27T07:15:27-05:00",
+   "result": "skipped:too_young_under_1h|liquidity_under_5k",
+   "symbol": "Loopad",
+   "checked_epoch": 1798373727.3328624
   }
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 1423,
-  "scanned": 16361,
-  "skipped": 15892,
+  "cycles": 1424,
+  "scanned": 16369,
+  "skipped": 15900,
   "skip_reasons": {
-   "not_new": 5192,
-   "volume_1h_under_5k": 11473,
-   "too_young_under_1h": 2374,
-   "liquidity_under_5k": 9350,
-   "rugcheck_danger": 5955,
+   "not_new": 5195,
+   "volume_1h_under_5k": 11479,
+   "too_young_under_1h": 2376,
+   "liquidity_under_5k": 9354,
+   "rugcheck_danger": 5956,
    "lp_lock_unknown": 228,
    "no_created_time": 211,
    "top10_over_55": 1331,
@@ -30326,5 +30337,5 @@
   "rugs": 0,
   "wins": 69
  },
- "last_cycle": "2026-12-27T07:10:40-05:00"
+ "last_cycle": "2026-12-27T07:15:34-05:00"
 }
