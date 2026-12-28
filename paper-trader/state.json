@@ -13,9 +13,9 @@
    "entry_price": 0.0001010922,
    "amount_usd": 0.0001311269949785946,
    "qty": 1.2971029909191272,
-   "last_price": 8.77e-05,
-   "last_liq": 22254.27,
-   "last_seen_epoch": 1798430810.0103896,
+   "last_price": 8.013e-05,
+   "last_liq": 21327.07,
+   "last_seen_epoch": 1798431110.0639303,
    "miss_count": 0,
    "details": {
     "top10_ex_pools": 19.6127748244892,
@@ -144,6 +144,11 @@
     [
      1798430810,
      8.77e-05,
+     "c"
+    ],
+    [
+     1798431110,
+     8.013e-05,
      "c"
     ]
    ]
@@ -25194,7 +25199,7 @@
    "first_seen": "2026-12-22T10:12:56-05:00",
    "result": "skipped:not_new",
    "symbol": "ZOGE",
-   "checked_epoch": 1798429921.4729867
+   "checked_epoch": 1798431120.7873027
   },
   "8QopQTKF7BQtWDofFKPk9VFy5XKPz4zFu6DRoBaWuoxS": {
    "first_seen": "2026-12-22T10:12:56-05:00",
@@ -31504,9 +31509,9 @@
   },
   "2XBwY3vvdxQJnAUEgrAfDscHaVDyjNYMijdvYGf5pump": {
    "first_seen": "2026-12-27T02:24:51-05:00",
-   "result": "skipped:volume_1h_under_5k|lp_not_locked|rugcheck_danger",
+   "result": "skipped:volume_1h_under_5k|top10_over_55|lp_not_locked|rugcheck_danger",
    "symbol": "HP",
-   "checked_epoch": 1798429923.4950712
+   "checked_epoch": 1798431122.8149817
   },
   "93SspvC78Lqzud1gmbpbetiGbCxKGMUarKBXsKktKqUF": {
    "first_seen": "2026-12-27T02:39:50-05:00",
@@ -31756,7 +31761,7 @@
    "first_seen": "2026-12-27T09:40:27-05:00",
    "result": "skipped:no_created_time|volume_1h_under_5k",
    "symbol": "Purrcy",
-   "checked_epoch": 1798429925.2910213
+   "checked_epoch": 1798431124.6068711
   },
   "1M3o6EqJFrsfYw8TRTdrWkZHQB2qCMxBWUnfwbLpump": {
    "first_seen": "2026-12-27T09:45:26-05:00",
@@ -32034,7 +32039,7 @@
    "first_seen": "2026-12-27T15:36:18-05:00",
    "result": "skipped:not_new|volume_1h_under_5k",
    "symbol": "SON",
-   "checked_epoch": 1798429922.5308757
+   "checked_epoch": 1798431121.848122
   },
   "6DDRce8xnHaoYBbEdWpHjF275rXpVJEVUjvNhJinfctd": {
    "first_seen": "2026-12-27T15:51:10-05:00",
@@ -32188,7 +32193,7 @@
    "first_seen": "2026-12-27T18:21:51-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k",
    "symbol": "tangent",
-   "checked_epoch": 1798429924.3786159
+   "checked_epoch": 1798431123.7013724
   },
   "77h7nxjeiYRveY32ZZESgjfSEYn9nj9j9wicJfDopump": {
    "first_seen": "2026-12-27T18:21:52-05:00",
@@ -32276,7 +32281,7 @@
    "first_seen": "2026-12-27T19:51:54-05:00",
    "result": "skipped:not_new|liquidity_under_5k|volume_1h_under_5k",
    "symbol": "RAKKO",
-   "checked_epoch": 1798429920.4916744
+   "checked_epoch": 1798431119.8277876
   },
   "Fv27FyFrHnet2YDfUfNkcMYn9MX9Ve6xPv1jSyGSpump": {
    "first_seen": "2026-12-27T19:56:52-05:00",
@@ -32304,7 +32309,7 @@
    "first_seen": "2026-12-27T20:11:52-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "Commitd",
-   "checked_epoch": 1798429918.7080338
+   "checked_epoch": 1798431118.9409688
   },
   "H96Pspqez1yvHVuHymAJsqyoayQEpuonc8N31wzQpump": {
    "first_seen": "2026-12-27T20:26:52-05:00",
@@ -32338,7 +32343,7 @@
    "first_seen": "2026-12-27T20:51:52-05:00",
    "result": "skipped:liquidity_under_5k|rugcheck_danger",
    "symbol": "ZOMX",
-   "checked_epoch": 1798429917.81987
+   "checked_epoch": 1798431118.0475335
   },
   "GPWCpWgomHgx4oXRJBDL2vYFvyEbFNRUHZ5YuTgMFAo8": {
    "first_seen": "2026-12-27T21:01:52-05:00",
@@ -32348,13 +32353,13 @@
    "first_seen": "2026-12-27T21:11:51-05:00",
    "result": "skipped:liquidity_under_5k",
    "symbol": "QUOTED",
-   "checked_epoch": 1798429916.0485384
+   "checked_epoch": 1798431116.272322
   },
   "FTQzweCNMW3pcR8trY9Z8T41ecqFnAMPePXqicFLpump": {
    "first_seen": "2026-12-27T21:11:52-05:00",
    "result": "skipped:liquidity_under_5k|volume_1h_under_5k|rugcheck_danger",
    "symbol": "SPERM",
-   "checked_epoch": 1798429916.9390574
+   "checked_epoch": 1798431117.1656878
   },
   "SNKYX2Lf3g146FMDXri48Cqi9cWi3SStbno74Ndpump": {
    "first_seen": "2026-12-27T21:21:52-05:00",
@@ -32382,9 +32387,9 @@
   },
   "kwD1EmJwCxw7McLoQ3ayQh4zjBHZzXBqULGQGtJpump": {
    "first_seen": "2026-12-27T22:11:52-05:00",
-   "result": "skipped:too_young_under_1h|volume_1h_under_5k|top10_over_55|rugcheck_danger",
+   "result": "skipped:volume_1h_under_5k|top10_over_55|rugcheck_danger",
    "symbol": "HOGWARTS",
-   "checked_epoch": 1798429915.1628199
+   "checked_epoch": 1798431115.3879511
   },
   "24aMy53nxLhqFMXo9i6muXADSehGDtvvi3Uw2s8wpump": {
    "first_seen": "2026-12-27T22:16:53-05:00",
@@ -32396,7 +32401,7 @@
    "first_seen": "2026-12-27T22:31:53-05:00",
    "result": "skipped:too_young_under_1h|liquidity_under_5k",
    "symbol": "VOUCH",
-   "checked_epoch": 1798429914.2780259
+   "checked_epoch": 1798431114.5046916
   },
   "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": {
    "first_seen": "2026-12-27T22:41:53-05:00",
@@ -32408,7 +32413,7 @@
    "first_seen": "2026-12-27T22:51:53-05:00",
    "result": "skipped:too_young_under_1h|top10_over_55|rugcheck_danger",
    "symbol": "TROLLCLAWD",
-   "checked_epoch": 1798429913.3917196
+   "checked_epoch": 1798431113.6201026
   },
   "CWwULHy2ufWBMVhYV9NJADwjVbzBFouou2KgyzgXcPCT": {
    "first_seen": "2026-12-27T22:56:53-05:00",
@@ -32425,19 +32430,19 @@
  },
  "pending_no_pair": {},
  "counters": {
-  "cycles": 1616,
-  "scanned": 18658,
-  "skipped": 18007,
+  "cycles": 1617,
+  "scanned": 18671,
+  "skipped": 18020,
   "skip_reasons": {
-   "not_new": 5802,
-   "volume_1h_under_5k": 13051,
-   "too_young_under_1h": 2680,
-   "liquidity_under_5k": 10502,
-   "rugcheck_danger": 6624,
+   "not_new": 5805,
+   "volume_1h_under_5k": 13059,
+   "too_young_under_1h": 2682,
+   "liquidity_under_5k": 10509,
+   "rugcheck_danger": 6630,
    "lp_lock_unknown": 232,
-   "no_created_time": 242,
-   "top10_over_55": 1429,
-   "lp_not_locked": 1020,
+   "no_created_time": 243,
+   "top10_over_55": 1432,
+   "lp_not_locked": 1021,
    "no_pair_data": 62,
    "no_price": 605,
    "rugcheck_unavailable": 29,
@@ -32449,5 +32454,5 @@
   "rugs": 0,
   "wins": 73
  },
- "last_cycle": "2026-12-27T23:07:03-05:00"
+ "last_cycle": "2026-12-27T23:12:04-05:00"
 }
