@@ -8,10 +8,10 @@
     "qty": "0.02187177"
   },
   "daytrader": {
-    "cash": "951.30230557",
+    "cash": "1.0E-7",
     "closed_trades": 24,
-    "fees_paid": "70.64073578",
-    "last_entry_date_et": "2026-12-27",
+    "fees_paid": "76.31450702",
+    "last_entry_date_et": "2026-12-28",
     "last_exit_candle": {
       "AERO-USD": 1798050600,
       "ALGO-USD": 1798231500,
@@ -34,9 +34,102 @@
       "ZEC-USD": 1798036200
     },
     "losses": 10,
-    "max_drawdown": "0.04869769443",
+    "max_drawdown": "0.05437146569873272",
     "peak": "1000",
-    "positions": [],
+    "positions": [
+      {
+        "checked_until": 1798468200,
+        "cost": "237.82557639",
+        "entry_price": "0.15602",
+        "entry_ts": 1798468824,
+        "entry_utc": "2026-12-28T14:40:24Z",
+        "fee": "1.41844281",
+        "momentum_4h": "0.0681",
+        "price_history": [
+          [
+            1798468824,
+            0.15602,
+            0.15602,
+            0.15602,
+            "b"
+          ]
+        ],
+        "product": "DIA-USD",
+        "qty": "1515.23608237",
+        "stop": "0.15211950",
+        "strategy": "morning_close",
+        "target": "0.1591404"
+      },
+      {
+        "checked_until": 1798468200,
+        "cost": "237.82557639",
+        "entry_price": "0.008984",
+        "entry_ts": 1798468824,
+        "entry_utc": "2026-12-28T14:40:24Z",
+        "fee": "1.41844281",
+        "momentum_4h": "0.0169",
+        "price_history": [
+          [
+            1798468824,
+            0.008984,
+            0.008984,
+            0.008984,
+            "b"
+          ]
+        ],
+        "product": "MON-USD",
+        "qty": "26314.24015732",
+        "stop": "0.008759400",
+        "strategy": "morning_close",
+        "target": "0.00916368"
+      },
+      {
+        "checked_until": 1798468200,
+        "cost": "237.82557639",
+        "entry_price": "2.1294",
+        "entry_ts": 1798468824,
+        "entry_utc": "2026-12-28T14:40:24Z",
+        "fee": "1.41844281",
+        "momentum_4h": "0.0132",
+        "price_history": [
+          [
+            1798468824,
+            2.1294,
+            2.1294,
+            2.1294,
+            "b"
+          ]
+        ],
+        "product": "NEAR-USD",
+        "qty": "111.02053798",
+        "stop": "2.0761650",
+        "strategy": "morning_close",
+        "target": "2.171988"
+      },
+      {
+        "checked_until": 1798468200,
+        "cost": "237.82557630",
+        "entry_price": "33.1415",
+        "entry_ts": 1798468824,
+        "entry_utc": "2026-12-28T14:40:24Z",
+        "fee": "1.41844281",
+        "momentum_4h": "0.0119",
+        "price_history": [
+          [
+            1798468824,
+            33.1415,
+            33.1415,
+            33.1415,
+            "b"
+          ]
+        ],
+        "product": "VVV-USD",
+        "qty": "7.13326595",
+        "stop": "32.3129625",
+        "strategy": "morning_close",
+        "target": "33.804330"
+      }
+    ],
     "realized_pnl": "-48.69769443",
     "wins": 14
   },
@@ -63,14 +156,14 @@
     "max_drawdown": "0.05866129158261799667348091186988649303298",
     "peak": "1093.345396026100000000000000000000000000"
   },
-  "last_cycle_slot": 1798467300,
-  "last_cycle_ts": 1798467924,
+  "last_cycle_slot": 1798468200,
+  "last_cycle_ts": 1798468824,
   "last_history_hour": 1798466400,
   "last_values": {
-    "btc": "1058.1130732854",
-    "daytrader": "951.30230557",
-    "hold": "1038.157866490900000000000000000000000000",
-    "utc": "2026-12-28T14:25:24Z"
+    "btc": "1058.7565407588",
+    "daytrader": "945.62853430126728",
+    "hold": "1038.353374880400000000000000000000000000",
+    "utc": "2026-12-28T14:40:24Z"
   },
   "rules_version": "2026-12-14 fixed",
   "start_ts": 1797952191,
