@@ -163,3 +163,33 @@ Nate wanted to save Grok Bot usage, so the hourly tuning check moved into a free
 - The built-in self-test's expected TP was updated from 0.15 to 0.02 to match.
 - paper-portfolio was reset to a fresh $1,000.00 start (daytrader, btc and hold) with daytrader.py init at live Coinbase prices, for a clean read. Small samples are a rough read.
 - auto_tuner.py only lowers take-profit and its paper-portfolio floor is 10%, so it will not move TP 0.02 on its own.
+
+
+## 2026-12-28 11:20 PM ET: Nate's own change (not paper tuner): paper-trader strategy -> surviving-coin dip-bounce (dip_bounce_v1)
+
+Nate approved this strategy ("Yes, test the surviving-coin dip-bounce strategy on a fresh $40 fake test") after the old
+buy-almost-every-new-coin strategy lost almost all of its fake $40 (Dec 22 run: 249 closed trades, 74 wins, cash $0.00).
+This replaces the whole paper-trader strategy. It overrides the 2026-12-16 standing preference for buying all the time
+and the 2026-12-22 NEW_MIN_AGE_H change; those notes no longer apply to paper-trader.
+
+- Coins: Solana memecoin pools 1 to 60 days old, market cap $250k-$20M, liquidity at least $50k, found on GeckoTerminal's
+  free public trending and top-volume pool lists (DexScreener new-coin lists are no longer used for discovery).
+  Scam checks kept: RugCheck danger/rugged, mint/freeze authority, LP under 90% locked/burned, top-10 holders over 55%.
+- Buy: on completed GeckoTerminal hourly candles, price fell 35%+ below its 72-hour high within the 12 candles before the last
+  completed one, then the last completed candle closed green and above the previous candle's high (and still under 90% of
+  the 72h high). Fake buy at the live DexScreener price + 2%.
+- Sell: -20% vs entry. Once up 30% vs entry, sell if price falls 30% from its peak. Sell after 7 days regardless.
+  These replace the old +60% / -30% / 6h exits. Fake sell at price - 2%. Liquidity under $100 or 3 missed price checks /
+  30 minutes without price data = total loss (rug).
+- Size: $3 fake per trade, at most 3 open; no buy when cash is under $3.
+- Backtest before approval (40-50 days of hourly charts, 33 surviving coins): +$35.27 over 314 trades, but all of it came from
+  3 huge winners, it lost money in the first half, and capped at 3 open trades it lost -$4.70. Not proven; this is a fresh test.
+- Backup of the previous script: paper-trader/archive/rules-2026-12-28-2320/trader.py.
+- Archive + reset (standing rule): the first live cycle of the new script moves the then-current state.json, trades.csv and
+  trader.log to paper-trader/archive/run-<YYYY-MM-DD-HHMM ET>/ and starts a fresh $40.00 run, exactly once (state.json gets
+  "strategy": "dip_bounce_v1"; the reset is logged as the first line of trader.log and a "reset" row in trades.csv).
+- auto_tuner.py is paused for paper-trader only (line below) so it cannot tune or reset this test. The new script has no TP knob,
+  so auto_tuner would skip paper-trader even without the pause. paper-portfolio is unchanged and still tuned.
+NOTE FOR paper tuner: do not tune, roll back or reset paper-trader during this 14-day test unless Nate asks.
+
+AUTO_TUNER_PAUSE: paper-trader

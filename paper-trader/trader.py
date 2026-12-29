@@ -1,50 +1,100 @@
 #!/usr/bin/env python3
-"""FAKE-money paper trader for brand-new Solana memecoins. Public read-only APIs only.
-No wallets, no keys, no signing, no real trades."""
-import csv, json, os, sys, time, signal, traceback, urllib.request, urllib.error
-from datetime import datetime, timezone
+"""FAKE-money paper trader for Solana memecoins. Public read-only APIs only.
+No wallets, no keys, no signing, no real trades.
+
+Strategy "dip_bounce_v1" (Nate approved 2026-12-28): surviving-coin dip-bounce.
+  Coins:  Solana memecoin pools 1-60 days old, market cap 250k-20M USD, liquidity >= 50k USD,
+          found on GeckoTerminal's free trending + top-volume pool lists. Scam checks kept
+          (RugCheck danger/rugged, mint/freeze authority, LP not locked, top-10 holders).
+  Buy:    using completed GeckoTerminal hourly candles: within the 12 candles before the
+          last completed one, price fell 35%+ below the 72-hour high, then the last
+          completed candle closed green and above the previous candle's high (and still
+          under 90% of the 72h high, i.e. not already recovered). Fake buy at the live
+          DexScreener price + 2%.
+  Sell:   -20% vs entry (before +30% is reached). Once up 30% vs entry, sell if price falls
+          30% from its peak. Sell after 7 days regardless. Fake sell at price - 2%.
+          Liquidity vanishing or price data stopping = total loss (rug).
+  Size:   3 USD fake per trade, at most 3 open; no buy when cash is under 3 USD.
+On the first cycle of this strategy the previous run is archived to archive/run-<ET stamp>/
+and the bankroll resets to a fresh 40 USD once (marker: state["strategy"]).
+"""
+import csv, json, os, shutil, sys, time, signal, traceback, urllib.request, urllib.error
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(BASE, "state.json")
 CSV = os.path.join(BASE, "trades.csv")
 LOG = os.path.join(BASE, "trader.log")
 PID = os.path.join(BASE, "trader.pid")
+ARCHIVE = os.path.join(BASE, "archive")
+ET = ZoneInfo("America/Detroit")
 
+STRATEGY = "dip_bounce_v1"
 START_BANKROLL = 40.0
-MAX_TRADE = 3.0          # was $4; smaller bets so more positions fit in the $40 (2026-12-16 frequent buying)
-MAX_OPEN = 10            # was 5
-MAX_BUYS_PER_CYCLE = 4   # buy up to this many passing coins in one 5-minute cycle
-RECHECK_SKIPPED_S = 15 * 60  # re-check coins skipped earlier (they may pass later) at most every 15 min
-SLIP = 0.02
-TP = 0.6  # auto_tuner 2026-12-18 15:42 ET: rolled back from 0.45
-SL = -0.30               # -30% vs effective entry
-MAX_HOLD_S = 6 * 3600
+MAX_TRADE = 3.0           # 3 USD fake per trade
+MAX_OPEN = 3
+MAX_BUYS_PER_CYCLE = 3
+SLIP = 0.02               # 2% cost each way
+# Exits (replace the old +60% / -30% / 6h). No fixed take-profit in this strategy.
+SL = -0.20                # -20% vs effective entry, while the trail is not armed
+TRAIL_ARM = 0.30          # trail arms once peak >= entry * 1.30
+TRAIL = 0.30              # then sell if price <= peak * 0.70
+MAX_HOLD_S = 7 * 86400    # 7 days
 CYCLE_S = 300
-NEW_MAX_AGE_H = 72.0     # pair created within last 72h (was 6h; Nate 2026-12-16: buy like all the time)
-NEW_MIN_AGE_H = 1.0      # skip coins under 1h old (Nate approved 2026-12-22 after replay)
-MIN_LIQ = 5000.0         # was $10k
-MIN_VOL_H1 = 5000.0      # was $80k: skip only coins with under $5k traded in the last hour
-RUG_LIQ = 100.0
+# Coin filters
+MIN_AGE_D = 1.0
+MAX_AGE_D = 60.0
+MIN_MCAP = 250_000.0
+MAX_MCAP = 20_000_000.0
+MIN_LIQ = 50_000.0
+TOP10_MAX = 55.0
 MIN_LP_LOCKED = 90.0
-TOP10_MAX = 55.0         # was 30%
+# Entry signal
+DIP = 0.35                # low in the window must be <= 72h high * (1 - DIP)
+DIP_LOOKBACK_H = 72
+LOW_WINDOW = 12           # candles before the signal candle searched for the dip low
+MAX_FRAC_OF_HIGH = 0.90   # signal close (and live price) must still be under 90% of the 72h high
+MIN_CANDLES = 24
+CANDLE_SETTLE_S = 90      # wait this long after the hour before trusting the last candle
+# Rug handling
+RUG_LIQ = 100.0
 MISS_CHECKS = 3
 MISS_SECS = 30 * 60
-NO_PAIR_GIVEUP_S = 3600
-PRICE_HISTORY_MAX = 200  # price-path points kept per position (5-min checks; 6h hold = ~72 points)
-UA = "paper-trader/1.0 (fake-money research; read-only)"
+# GeckoTerminal free API: ~30 calls/min. Stay well under it.
+GT = "https://api.geckoterminal.com/api/v2"
+GT_LISTS = [
+    GT + "/networks/solana/trending_pools?page=1",
+    GT + "/networks/solana/trending_pools?page=2",
+    GT + "/networks/solana/pools?page=1&sort=h24_volume_usd_desc",
+    GT + "/networks/solana/pools?page=2&sort=h24_volume_usd_desc",
+    GT + "/networks/solana/trending_pools?page=1&duration=1h",
+    GT + "/networks/solana/trending_pools?page=1&duration=6h",
+    GT + "/networks/solana/pools?page=1&sort=h24_tx_count_desc",
+]
+GT_MIN_GAP_S = 2.5
+GT_MAX_CALLS_PER_CYCLE = 22
+CYCLE_BUDGET_S = 200      # stop starting new candle fetches after this many seconds
+EXCLUDE_BASES = {
+    "So11111111111111111111111111111111111111112",   # wrapped SOL
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
+    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",  # USDT
+}
+PRICE_HISTORY_MAX = 600
+UA = "paper-trader/2.0 (fake-money research; read-only)"
 
 CSV_COLS = ["timestamp","event","token_symbol","mint","pair_address","price_usd","amount_usd",
             "qty","pnl_usd","pnl_pct","reason","cash_after","scanned_total","skipped_total"]
 
 _stop = False
+_gt = {"last": 0.0, "calls": 0, "blocked": False}
 
 def now_iso():
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 def log(msg):
-    line = f"{now_iso()} {msg}"
     with open(LOG, "a") as f:
-        f.write(line + "\n")
+        f.write(f"{now_iso()} {msg}\n")
 
 def http_json(url, timeout=25, retries=3):
     last = None
@@ -55,11 +105,11 @@ def http_json(url, timeout=25, retries=3):
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             last = e
-            if e.code in (429, 500, 502, 503, 504):
+            if e.code in (429, 500, 502, 503, 504) and i < retries - 1:
                 wait = 2 ** (i + 1)
                 ra = e.headers.get("Retry-After") if e.headers else None
                 try:
-                    if ra: wait = min(60, max(wait, float(ra)))
+                    if ra: wait = min(30, max(wait, float(ra)))
                 except ValueError:
                     pass
                 time.sleep(wait)
@@ -67,8 +117,26 @@ def http_json(url, timeout=25, retries=3):
             raise
         except Exception as e:
             last = e
-            time.sleep(2 ** (i + 1))
+            if i < retries - 1:
+                time.sleep(2 ** (i + 1))
     raise last
+
+def gt_json(url):
+    """Throttled GeckoTerminal call. Raises RuntimeError('gt_budget') when this cycle's budget is used."""
+    if _gt["blocked"] or _gt["calls"] >= GT_MAX_CALLS_PER_CYCLE:
+        raise RuntimeError("gt_budget")
+    wait = _gt["last"] + GT_MIN_GAP_S - time.time()
+    if wait > 0: time.sleep(wait)
+    _gt["calls"] += 1
+    try:
+        return http_json(url, timeout=20, retries=1)
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            _gt["blocked"] = True   # rate limited: no more GeckoTerminal calls this cycle
+            log(f"geckoterminal 429 on {url}; pausing GeckoTerminal until next cycle")
+        raise
+    finally:
+        _gt["last"] = time.time()
 
 def fnum(x):
     try:
@@ -80,15 +148,17 @@ def fnum(x):
 # ---------------- state ----------------
 def new_state():
     return {
+        "strategy": STRATEGY,
         "start_time": now_iso(),
         "start_bankroll": START_BANKROLL,
         "cash": START_BANKROLL,
         "open_positions": [],
         "closed_trades": [],
-        "seen": {},            # mint -> {first_seen, result}
-        "pending_no_pair": {}, # mint -> first_seen epoch
+        "evals": {},           # pool -> hour bucket (unix) of the last completed evaluation
+        "coins_seen": {},      # mint -> first time seen in discovery
         "counters": {"cycles": 0, "scanned": 0, "skipped": 0, "skip_reasons": {},
-                     "passed_not_bought": 0, "buys": 0, "sells": 0, "rugs": 0, "wins": 0},
+                     "passed_not_bought": 0, "buys": 0, "sells": 0, "rugs": 0, "wins": 0,
+                     "signals": 0, "gt_calls": 0},
         "last_cycle": None,
     }
 
@@ -96,13 +166,14 @@ def load_state():
     if os.path.exists(STATE):
         with open(STATE) as f:
             s = json.load(f)
-        d = new_state()
-        for k, v in d.items():
-            s.setdefault(k, v)
-        for k, v in d["counters"].items():
-            s["counters"].setdefault(k, v)
+        if s.get("strategy") == STRATEGY:
+            d = new_state()
+            for k, v in d.items():
+                s.setdefault(k, v)
+            for k, v in d["counters"].items():
+                s["counters"].setdefault(k, v)
         return s
-    return new_state()
+    return None
 
 def save_state(s):
     tmp = STATE + ".tmp"
@@ -124,204 +195,164 @@ def csv_row(**kw):
         w.writerow(row)
 
 def record_price(pos, t, price, kind="c"):
-    """Price-path logging for replaying stops/take-profits later (no extra API calls).
-    Points are [unix_ts, market_price, kind]: b=buy, c=checked each cycle, r=rug/dead exit,
-    x=time exit on a stale price. Older positions without price_history get one on first check."""
+    """Price path [unix_ts, market_price, kind]: b=buy, c=check, r=rug/dead exit, x=time exit on stale price."""
     try:
         ph = pos.setdefault("price_history", [])
         ph.append([int(t), float(price or 0.0), kind])
         if len(ph) > PRICE_HISTORY_MAX:
-            del ph[1:len(ph) - PRICE_HISTORY_MAX + 1]   # keep the first (entry) point
+            del ph[1:len(ph) - PRICE_HISTORY_MAX + 1]   # keep the entry point
     except Exception:
         pass
 
-def bump_reason(s, r):
+def bump(s, cyc, r):
     sr = s["counters"]["skip_reasons"]
     sr[r] = sr.get(r, 0) + 1
+    cyc["reasons"][r] = cyc["reasons"].get(r, 0) + 1
 
-# ---------------- discovery ----------------
-DISCOVERY = [
-    "https://api.dexscreener.com/token-profiles/latest/v1",
-    "https://api.dexscreener.com/token-boosts/latest/v1",
-    "https://api.dexscreener.com/token-profiles/recent-updates/v1",
-]
+# ---------------- one-time archive + fresh 40 USD for a new strategy ----------------
+def _unique_dir(path):
+    p, n = path, 2
+    while os.path.exists(p):
+        p = f"{path}-{n}"; n += 1
+    return p
+
+def start_strategy_run():
+    """Archive the previous run (state.json, trades.csv, trader.log) once and start a fresh 40 USD run."""
+    old = None
+    if os.path.exists(STATE):
+        try:
+            with open(STATE) as f:
+                old = json.load(f)
+        except Exception:
+            old = None
+    moved, note = [], ""
+    if any(os.path.exists(p) for p in (STATE, CSV, LOG)):
+        dest = _unique_dir(os.path.join(ARCHIVE, "run-" + datetime.now(ET).strftime("%Y-%m-%d-%H%M")))
+        os.makedirs(dest)
+        for p in (STATE, CSV, LOG):
+            if os.path.exists(p):
+                shutil.move(p, os.path.join(dest, os.path.basename(p)))
+                moved.append(os.path.basename(p))
+        rel = os.path.relpath(dest, BASE)
+        if old:
+            opens = old.get("open_positions") or []
+            held = sum((fnum(p.get("qty")) or 0) * (fnum(p.get("last_price")) or 0) for p in opens)
+            note = (f" previous run (strategy {old.get('strategy', 'old buy-new-coins')}, started {old.get('start_time')}) "
+                    f"archived to paper-trader/{rel}: cash={old.get('cash')!r} open={len(opens)} "
+                    f"open_value_at_last_price={held!r} equity={(fnum(old.get('cash')) or 0) + held!r} "
+                    f"sells={(old.get('counters') or {}).get('sells')} wins={(old.get('counters') or {}).get('wins')}; "
+                    f"open positions dropped by the reset: "
+                    + ", ".join(f"{p.get('symbol')}={(fnum(p.get('qty')) or 0) * (fnum(p.get('last_price')) or 0)!r}" for p in opens))
+        else:
+            note = f" previous files archived to paper-trader/{rel}"
+    s = new_state()
+    save_state(s)
+    log(f"NEW RUN strategy={STRATEGY} fresh bankroll {START_BANKROLL:.2f} USD (Nate approved 2026-12-28).{note} moved={moved}")
+    csv_row(event="reset", reason=f"new_run strategy={STRATEGY} start_bankroll={START_BANKROLL}", cash_after=s["cash"],
+            scanned_total=0, skipped_total=0)
+    return s
+
+# ---------------- discovery (GeckoTerminal) ----------------
+def _tid(rel, key):
+    try:
+        return str(rel[key]["data"]["id"]).split("_", 1)[1]
+    except Exception:
+        return None
+
+def parse_pools(payload):
+    out = []
+    for p in (payload or {}).get("data") or []:
+        a = p.get("attributes") or {}
+        rel = p.get("relationships") or {}
+        out.append({
+            "pool": a.get("address"), "name": a.get("name"),
+            "base": _tid(rel, "base_token"), "quote": _tid(rel, "quote_token"),
+            "created": a.get("pool_created_at"),
+            "mcap": fnum(a.get("market_cap_usd")) or fnum(a.get("fdv_usd")),
+            "liq": fnum(a.get("reserve_in_usd")),
+            "price": fnum(a.get("base_token_price_usd")),
+        })
+    return out
 
 def discover():
-    mints, ok = [], 0
-    for url in DISCOVERY:
+    """Returns (pools deduped by base token keeping the deepest pool, number of lists that loaded)."""
+    by_base, ok = {}, 0
+    for url in GT_LISTS:
         try:
-            d = http_json(url)
-            if isinstance(d, dict): d = d.get("data") or []
-            for x in d or []:
-                if x.get("chainId") == "solana" and x.get("tokenAddress"):
-                    m = x["tokenAddress"]
-                    if m not in mints: mints.append(m)
+            pools = parse_pools(gt_json(url))
             ok += 1
         except Exception as e:
             log(f"discovery error {url}: {e!r}")
-        time.sleep(0.5)
-    return mints, ok
-
-def fetch_pairs_for_tokens(mints):
-    out = {}
-    for i in range(0, len(mints), 30):
-        chunk = mints[i:i+30]
-        url = "https://api.dexscreener.com/tokens/v1/solana/" + ",".join(chunk)
-        try:
-            d = http_json(url)
-            if isinstance(d, dict): d = d.get("pairs") or []
-            for p in d or []:
-                if p.get("chainId") != "solana": continue
-                b = (p.get("baseToken") or {}).get("address")
-                if b in chunk:
-                    out.setdefault(b, []).append(p)
-        except Exception as e:
-            log(f"tokens/v1 error: {e!r}")
-            for m in chunk:
-                out.setdefault(m, None)  # unknown: fetch failed
-        time.sleep(0.5)
-    return out
-
-def best_pair(pairs):
-    def liq(p): return fnum((p.get("liquidity") or {}).get("usd")) or 0.0
-    return max(pairs, key=liq)
-
-# ---------------- rugcheck ----------------
-def rugcheck(mint):
-    d = http_json(f"https://api.rugcheck.xyz/v1/tokens/{mint}/report", timeout=30, retries=3)
-    if not isinstance(d, dict) or "mint" not in d:
-        raise RuntimeError(f"unexpected rugcheck payload: {str(d)[:120]}")
-    return d
-
-POOL_TYPES = {"AMM", "CLOB"}
-
-def top10_pct(rc):
-    """Sum pct of the top 10 holders after removing accounts RugCheck marks as AMM/CLOB
-    (pool vaults). Lockers, creator and unmarked wallets are counted."""
-    ka = rc.get("knownAccounts") or {}
-    holders = []
-    for h in rc.get("topHolders") or []:
-        t_owner = (ka.get(h.get("owner")) or {}).get("type")
-        t_addr = (ka.get(h.get("address")) or {}).get("type")
-        if t_owner in POOL_TYPES or t_addr in POOL_TYPES:
             continue
-        holders.append(fnum(h.get("pct")) or 0.0)
-    holders.sort(reverse=True)
-    return sum(holders[:10]), len(rc.get("topHolders") or [])
+        for p in pools:
+            if not p["pool"] or not p["base"]:
+                continue
+            cur = by_base.get(p["base"])
+            if cur is None or (p["liq"] or 0) > (cur["liq"] or 0):
+                by_base[p["base"]] = p
+    return sorted(by_base.values(), key=lambda p: -(p["liq"] or 0)), ok
 
-def lp_locked_for_pair(rc, pair_addr):
-    markets = rc.get("markets") or []
-    for m in markets:
-        if m.get("pubkey") == pair_addr:
-            return fnum((m.get("lp") or {}).get("lpLockedPct")), m.get("marketType")
-    # fallback: most liquid market
-    if markets:
-        def lq(m):
-            lp = m.get("lp") or {}
-            return (fnum(lp.get("baseUSD")) or 0) + (fnum(lp.get("quoteUSD")) or 0)
-        m = max(markets, key=lq)
-        return fnum((m.get("lp") or {}).get("lpLockedPct")), m.get("marketType")
-    return None, None
-
-def evaluate(mint, pair):
-    """Return (reasons list, details dict). Empty reasons = passes."""
-    reasons, det = [], {}
-    price = fnum(pair.get("priceUsd"))
-    liq = fnum((pair.get("liquidity") or {}).get("usd"))
-    created = pair.get("pairCreatedAt")
-    det.update(price=price, liq=liq, pair=pair.get("pairAddress"),
-               symbol=(pair.get("baseToken") or {}).get("symbol"))
-    if created:
-        age_h = (time.time() * 1000 - created) / 3.6e6
-        det["age_h"] = age_h
-        if age_h > NEW_MAX_AGE_H:
-            reasons.append("not_new")
-        if age_h < NEW_MIN_AGE_H:
-            reasons.append("too_young_under_1h")
-    else:
-        reasons.append("no_created_time")
-    if liq is None or liq < MIN_LIQ:
-        reasons.append("liquidity_under_5k")
-    if price is None or price <= 0:
-        reasons.append("no_price")
-    vol_h1 = fnum((pair.get("volume") or {}).get("h1"))
-    det["vol_h1"] = vol_h1
-    if vol_h1 is None or vol_h1 < MIN_VOL_H1:
-        reasons.append("volume_1h_under_5k")
-    time.sleep(0.6)
+def age_days(created_iso, now):
     try:
-        rc = rugcheck(mint)
-    except Exception as e:
-        log(f"rugcheck unavailable for {mint}: {e!r}")
-        reasons.append("rugcheck_unavailable")
-        return reasons, det
-    if rc.get("mintAuthority"):
-        reasons.append("mint_authority")
-    if rc.get("freezeAuthority"):
-        reasons.append("freeze_authority")
-    t10, nh = top10_pct(rc)
-    det["top10_ex_pools"] = t10
-    if nh == 0:
-        reasons.append("no_holder_data")
-    elif t10 > TOP10_MAX:
-        reasons.append("top10_over_55")
-    lp, mtype = lp_locked_for_pair(rc, pair.get("pairAddress"))
-    det["lp_locked_pct"] = lp; det["market_type"] = mtype
-    if lp is None:
-        reasons.append("lp_lock_unknown")
-    elif lp < MIN_LP_LOCKED:
-        reasons.append("lp_not_locked")
-    risks = rc.get("risks") or []
-    danger = [r.get("name") for r in risks if str(r.get("level", "")).lower() == "danger"]
-    if danger:
-        reasons.append("rugcheck_danger")
-        det["danger"] = danger
-    if rc.get("rugged"):
-        reasons.append("rugcheck_rugged_flag")
-    return reasons, det
+        t = datetime.fromisoformat(str(created_iso).replace("Z", "+00:00")).timestamp()
+        return (now - t) / 86400
+    except Exception:
+        return None
 
-# ---------------- trading ----------------
-def buy(s, mint, det):
-    amount = min(MAX_TRADE, s["cash"])
-    if amount <= 0:
-        return False
-    entry = det["price"] * (1 + SLIP)
-    qty = amount / entry
-    s["cash"] -= amount
-    pos = {"mint": mint, "symbol": det.get("symbol"), "pair": det["pair"],
-           "buy_time": now_iso(), "buy_epoch": time.time(),
-           "market_price_at_buy": det["price"], "entry_price": entry,
-           "amount_usd": amount, "qty": qty, "last_price": det["price"],
-           "last_liq": det.get("liq"), "last_seen_epoch": time.time(), "miss_count": 0,
-           "details": {k: det.get(k) for k in ("top10_ex_pools", "lp_locked_pct", "age_h", "market_type", "vol_h1", "liq")}}
-    record_price(pos, pos["buy_epoch"], det["price"], "b")
-    s["open_positions"].append(pos)
-    s["counters"]["buys"] += 1
-    csv_row(event="buy", token_symbol=pos["symbol"], mint=mint, pair_address=pos["pair"],
-            price_usd=entry, amount_usd=amount, qty=qty,
-            reason=f"passed_filters market_price={det['price']!r}", cash_after=s["cash"],
-            scanned_total=s["counters"]["scanned"], skipped_total=s["counters"]["skipped"])
-    log(f"BUY {pos['symbol']} {mint} amount={amount!r} entry={entry!r} market={det['price']!r}")
-    return True
+def prefilter(p, now):
+    r = []
+    if p["base"] in EXCLUDE_BASES:
+        r.append("not_memecoin")
+        return r
+    a = age_days(p["created"], now)
+    if a is None: r.append("no_created_time")
+    elif a < MIN_AGE_D: r.append("age_under_1d")
+    elif a > MAX_AGE_D: r.append("age_over_60d")
+    if p["mcap"] is None: r.append("no_market_cap")
+    elif p["mcap"] < MIN_MCAP: r.append("mcap_under_250k")
+    elif p["mcap"] > MAX_MCAP: r.append("mcap_over_20m")
+    if p["liq"] is None or p["liq"] < MIN_LIQ: r.append("liquidity_under_50k")
+    return r
 
-def close(s, pos, proceeds, exit_price, reason, rug=False):
-    pnl = proceeds - pos["amount_usd"]
-    pnl_pct = pnl / pos["amount_usd"] * 100 if pos["amount_usd"] else 0.0
-    s["cash"] += proceeds
-    s["open_positions"].remove(pos)
-    rec = dict(pos)
-    rec.update(sell_time=now_iso(), exit_price=exit_price, proceeds_usd=proceeds,
-               pnl_usd=pnl, pnl_pct=pnl_pct, exit_reason=reason, rug=rug)
-    s["closed_trades"].append(rec)
-    s["counters"]["sells"] += 1
-    if rug: s["counters"]["rugs"] += 1
-    if pnl > 0: s["counters"]["wins"] += 1
-    csv_row(event="rug" if rug else "sell", token_symbol=pos["symbol"], mint=pos["mint"],
-            pair_address=pos["pair"], price_usd=exit_price, amount_usd=proceeds, qty=pos["qty"],
-            pnl_usd=pnl, pnl_pct=pnl_pct, reason=reason, cash_after=s["cash"],
-            scanned_total=s["counters"]["scanned"], skipped_total=s["counters"]["skipped"])
-    log(f"{'RUG' if rug else 'SELL'} {pos['symbol']} {pos['mint']} reason={reason} exit={exit_price!r} proceeds={proceeds!r} pnl={pnl!r}")
+# ---------------- entry signal (completed hourly candles) ----------------
+def fetch_candles(pool):
+    d = gt_json(f"{GT}/networks/solana/pools/{pool}/ohlcv/hour?aggregate=1&limit=100&currency=usd")
+    rows = ((d or {}).get("data") or {}).get("attributes", {}).get("ohlcv_list") or []
+    out = []
+    for x in rows:
+        try:
+            out.append([int(x[0]), float(x[1]), float(x[2]), float(x[3]), float(x[4]), float(x[5] or 0)])
+        except Exception:
+            continue
+    return sorted(out, key=lambda c: c[0])
 
+def dip_bounce_signal(candles, now):
+    """candles: [ts, o, h, l, c, v] ascending. Uses only candles that finished before the current hour.
+    Returns (ok, reason, details)."""
+    hour = int(now // 3600) * 3600
+    done = [c for c in candles if c[0] + 3600 <= hour]
+    if len(done) < MIN_CANDLES:
+        return False, "under_24_hourly_candles", {}
+    last, prev = done[-1], done[-2]
+    if last[0] != hour - 3600:
+        return False, "no_candle_last_hour", {}
+    window = [c for c in done if c[0] > last[0] - DIP_LOOKBACK_H * 3600]   # 72 candles up to and incl. last
+    hh = max(c[2] for c in window)
+    before = done[-1 - LOW_WINDOW:-1]
+    low = min(c[3] for c in before)
+    det = {"high_72h": hh, "low_12h": low, "dip_pct": (1 - low / hh) * 100 if hh > 0 else None,
+           "signal_open": last[1], "signal_close": last[4], "prev_high": prev[2], "signal_candle": last[0]}
+    if hh <= 0:
+        return False, "bad_candles", det
+    if low > hh * (1 - DIP):
+        return False, "no_35pct_dip", det
+    if not (last[4] > last[1] and last[4] > prev[2]):
+        return False, "no_green_bounce", det
+    if last[4] >= hh * MAX_FRAC_OF_HIGH:
+        return False, "already_recovered", det
+    return True, "dip_bounce", det
+
+# ---------------- dexscreener + rugcheck ----------------
 def fetch_pair(pair_addr):
     """Returns ('ok', pair) / ('missing', None) / ('error', None)."""
     try:
@@ -342,14 +373,129 @@ def fetch_pair(pair_addr):
             return "ok", p
     return "ok", pairs[0]
 
+def rugcheck(mint):
+    d = http_json(f"https://api.rugcheck.xyz/v1/tokens/{mint}/report", timeout=30, retries=3)
+    if not isinstance(d, dict) or "mint" not in d:
+        raise RuntimeError(f"unexpected rugcheck payload: {str(d)[:120]}")
+    return d
+
+POOL_TYPES = {"AMM", "CLOB"}
+
+def top10_pct(rc):
+    ka = rc.get("knownAccounts") or {}
+    holders = []
+    for h in rc.get("topHolders") or []:
+        t_owner = (ka.get(h.get("owner")) or {}).get("type")
+        t_addr = (ka.get(h.get("address")) or {}).get("type")
+        if t_owner in POOL_TYPES or t_addr in POOL_TYPES:
+            continue
+        holders.append(fnum(h.get("pct")) or 0.0)
+    holders.sort(reverse=True)
+    return sum(holders[:10]), len(rc.get("topHolders") or [])
+
+def lp_locked_for_pair(rc, pair_addr):
+    markets = rc.get("markets") or []
+    for m in markets:
+        if m.get("pubkey") == pair_addr:
+            return fnum((m.get("lp") or {}).get("lpLockedPct")), m.get("marketType")
+    if markets:
+        def lq(m):
+            lp = m.get("lp") or {}
+            return (fnum(lp.get("baseUSD")) or 0) + (fnum(lp.get("quoteUSD")) or 0)
+        m = max(markets, key=lq)
+        return fnum((m.get("lp") or {}).get("lpLockedPct")), m.get("marketType")
+    return None, None
+
+def scam_check(mint, pair_addr):
+    """Returns (reasons, details). Empty reasons = passes."""
+    reasons, det = [], {}
+    try:
+        rc = rugcheck(mint)
+    except Exception as e:
+        log(f"rugcheck unavailable for {mint}: {e!r}")
+        return ["rugcheck_unavailable"], det
+    if rc.get("mintAuthority"): reasons.append("mint_authority")
+    if rc.get("freezeAuthority"): reasons.append("freeze_authority")
+    t10, nh = top10_pct(rc)
+    det["top10_ex_pools"] = t10
+    if nh == 0: reasons.append("no_holder_data")
+    elif t10 > TOP10_MAX: reasons.append("top10_over_55")
+    lp, mtype = lp_locked_for_pair(rc, pair_addr)
+    det["lp_locked_pct"] = lp; det["market_type"] = mtype
+    if lp is None: reasons.append("lp_lock_unknown")
+    elif lp < MIN_LP_LOCKED: reasons.append("lp_not_locked")
+    danger = [r.get("name") for r in (rc.get("risks") or []) if str(r.get("level", "")).lower() == "danger"]
+    if danger:
+        reasons.append("rugcheck_danger"); det["danger"] = danger
+    if rc.get("rugged"): reasons.append("rugcheck_rugged_flag")
+    return reasons, det
+
+# ---------------- trading ----------------
+def buy(s, mint, det):
+    if s["cash"] < MAX_TRADE:
+        return False
+    amount = MAX_TRADE
+    entry = det["price"] * (1 + SLIP)
+    qty = amount / entry
+    s["cash"] -= amount
+    t = time.time()
+    pos = {"mint": mint, "symbol": det.get("symbol"), "pair": det["pair"],
+           "buy_time": now_iso(), "buy_epoch": t,
+           "market_price_at_buy": det["price"], "entry_price": entry,
+           "amount_usd": amount, "qty": qty, "last_price": det["price"], "peak_price": det["price"],
+           "trail_armed": False, "last_liq": det.get("liq"), "last_seen_epoch": t, "miss_count": 0,
+           "details": {k: det.get(k) for k in ("age_d", "mcap", "liq", "high_72h", "low_12h", "dip_pct",
+                                               "signal_close", "prev_high", "signal_candle",
+                                               "top10_ex_pools", "lp_locked_pct", "market_type")}}
+    record_price(pos, t, det["price"], "b")
+    s["open_positions"].append(pos)
+    s["counters"]["buys"] += 1
+    csv_row(event="buy", token_symbol=pos["symbol"], mint=mint, pair_address=pos["pair"],
+            price_usd=entry, amount_usd=amount, qty=qty,
+            reason=f"dip_bounce market_price={det['price']!r} dip_pct={det.get('dip_pct')!r}",
+            cash_after=s["cash"], scanned_total=s["counters"]["scanned"], skipped_total=s["counters"]["skipped"])
+    log(f"BUY {pos['symbol']} {mint} amount={amount!r} entry={entry!r} market={det['price']!r} det={pos['details']}")
+    return True
+
+def close(s, pos, proceeds, exit_price, reason, rug=False):
+    pnl = proceeds - pos["amount_usd"]
+    pnl_pct = pnl / pos["amount_usd"] * 100 if pos["amount_usd"] else 0.0
+    s["cash"] += proceeds
+    s["open_positions"].remove(pos)
+    rec = dict(pos)
+    rec.update(sell_time=now_iso(), exit_price=exit_price, proceeds_usd=proceeds,
+               pnl_usd=pnl, pnl_pct=pnl_pct, exit_reason=reason, rug=rug)
+    s["closed_trades"].append(rec)
+    s["counters"]["sells"] += 1
+    if rug: s["counters"]["rugs"] += 1
+    if pnl > 0: s["counters"]["wins"] += 1
+    csv_row(event="rug" if rug else "sell", token_symbol=pos["symbol"], mint=pos["mint"],
+            pair_address=pos["pair"], price_usd=exit_price, amount_usd=proceeds, qty=pos["qty"],
+            pnl_usd=pnl, pnl_pct=pnl_pct, reason=reason, cash_after=s["cash"],
+            scanned_total=s["counters"]["scanned"], skipped_total=s["counters"]["skipped"])
+    log(f"{'RUG' if rug else 'SELL'} {pos['symbol']} {pos['mint']} reason={reason} exit={exit_price!r} proceeds={proceeds!r} pnl={pnl!r}")
+
+def exit_reason(pos, price, t):
+    """Updates the peak, then returns an exit reason or None."""
+    pos["peak_price"] = max(fnum(pos.get("peak_price")) or 0.0, price)
+    if pos["peak_price"] >= pos["entry_price"] * (1 + TRAIL_ARM) * (1 - 1e-9):
+        pos["trail_armed"] = True
+    chg = price / pos["entry_price"] - 1
+    if pos.get("trail_armed"):
+        if price <= pos["peak_price"] * (1 - TRAIL) * (1 + 1e-9):
+            return "trail_stop_30pct_from_peak"
+    elif chg <= SL + 1e-9:
+        return "stop_loss_20pct"
+    if t - pos["buy_epoch"] >= MAX_HOLD_S:
+        return "time_exit_7d"
+    return None
+
 def check_positions(s):
     for pos in list(s["open_positions"]):
         status, p = fetch_pair(pos["pair"])
         t = time.time()
         price = fnum(p.get("priceUsd")) if p else None
         if status == "error":
-            # our API/network problem, not evidence of a rug: don't count a miss, but
-            # still honor the time exit later if data never returns -> handled by miss timer? no.
             log(f"position check api error {pos['symbol']} {pos['pair']}")
         elif status == "missing" or price is None or price <= 0:
             pos["miss_count"] = pos.get("miss_count", 0) + 1
@@ -369,137 +515,138 @@ def check_positions(s):
                 close(s, pos, 0.0, price, f"liquidity_gone({liq!r})", rug=True)
                 continue
             record_price(pos, t, price, "c")
-            chg = price / pos["entry_price"] - 1
-            reason = None
-            if chg >= TP: reason = "take_profit"
-            elif chg <= SL: reason = "stop_loss"
-            elif t - pos["buy_epoch"] >= MAX_HOLD_S: reason = "time_exit_6h"
+            reason = exit_reason(pos, price, t)
             if reason:
-                proceeds = pos["qty"] * price * (1 - SLIP)
-                close(s, pos, proceeds, price, reason)
+                close(s, pos, pos["qty"] * price * (1 - SLIP), price, reason)
                 continue
-        # time exit also applies when price is missing but not yet declared dead:
+        # 7-day exit also applies when this check failed but the coin is not declared dead
         if pos in s["open_positions"] and t - pos["buy_epoch"] >= MAX_HOLD_S and pos.get("miss_count", 0) == 0:
             price = pos["last_price"]
             record_price(pos, t, price, "x")
-            close(s, pos, pos["qty"] * price * (1 - SLIP), price, "time_exit_6h")
+            close(s, pos, pos["qty"] * price * (1 - SLIP), price, "time_exit_7d")
         time.sleep(0.4)
     save_state(s)
 
-def recheckable(s, m, now):
-    """A coin skipped earlier (never bought) may be checked again after RECHECK_SKIPPED_S."""
-    info = s["seen"].get(m)
-    if info is None:
-        return True
-    res = str(info.get("result", ""))
-    if not res.startswith("skipped:") or res == "skipped:no_pair_data":
-        return False
-    if any(p["mint"] == m for p in s["open_positions"]):
-        return False
-    if any(t.get("mint") == m for t in s["closed_trades"]):
-        return False
-    return now - float(info.get("checked_epoch") or 0) >= RECHECK_SKIPPED_S
-
-def scan(s):
+# ---------------- scan ----------------
+def scan(s, t_start):
     c = s["counters"]
-    mints, ok = discover()
+    cyc = {"discovered": 0, "evaluated": 0, "scanned": 0, "skipped": 0, "signals": 0, "buys": 0,
+           "deferred": 0, "reasons": {}}
+    now = time.time()
+    hour = int(now // 3600) * 3600
+    if now - hour < CANDLE_SETTLE_S:
+        cyc["reasons"]["waiting_for_hour_candle"] = 1
+        return cyc
+    pools, ok = discover()
     if ok == 0:
         csv_row(event="scan", reason="discovery_failed_all_sources", cash_after=s["cash"],
                 scanned_total=c["scanned"], skipped_total=c["skipped"])
-        return {"discovered": 0, "new": 0, "scanned": 0, "skipped": 0, "buys": 0, "reasons": {}}
-    # retry previously pair-less mints
-    pend = list(s["pending_no_pair"].keys())
-    t_scan = time.time()
-    cand = [m for m in mints if recheckable(s, m, t_scan)]
-    for m in pend:
-        if m not in cand and m not in s["seen"]:
-            cand.append(m)
-    pairs_by = fetch_pairs_for_tokens(cand) if cand else {}
-    cyc = {"discovered": len(mints), "new": len(cand), "scanned": 0, "skipped": 0, "buys": 0, "reasons": {}}
-    for m in cand:
-        if m in s["seen"] and not str(s["seen"][m].get("result", "")).startswith("skipped:"):
+        return cyc
+    cyc["discovered"] = len(pools)
+    evals = s["evals"]
+    for k in [k for k, v in evals.items() if v < hour - 3 * 3600]:
+        evals.pop(k, None)
+    for p in pools:
+        s["coins_seen"].setdefault(p["base"], now_iso())
+        if evals.get(p["pool"]) == hour:
+            continue                      # already checked against this hour's candle
+        if any(o["mint"] == p["base"] for o in s["open_positions"]):
+            evals[p["pool"]] = hour
             continue
-        if m in s["seen"] and not recheckable(s, m, t_scan) and m not in pend:
+        reasons = prefilter(p, time.time())
+        if reasons:
+            c["scanned"] += 1; cyc["scanned"] += 1; c["skipped"] += 1; cyc["skipped"] += 1
+            for r in reasons: bump(s, cyc, r)
+            evals[p["pool"]] = hour
             continue
-        plist = pairs_by.get(m, [])
-        if plist is None:
-            continue  # dexscreener fetch failed; retry next cycle, not evaluated
-        if not plist:
-            first = s["pending_no_pair"].setdefault(m, time.time())
-            if time.time() - first < NO_PAIR_GIVEUP_S:
-                continue
-            s["pending_no_pair"].pop(m, None)
-            c["scanned"] += 1; cyc["scanned"] += 1
-            c["skipped"] += 1; cyc["skipped"] += 1
-            bump_reason(s, "no_pair_data"); cyc["reasons"]["no_pair_data"] = cyc["reasons"].get("no_pair_data", 0) + 1
-            s["seen"][m] = {"first_seen": now_iso(), "result": "skipped:no_pair_data"}
-            csv_row(event="skip", mint=m, reason="no_pair_data", cash_after=s["cash"],
-                    scanned_total=c["scanned"], skipped_total=c["skipped"])
+        if _gt["blocked"] or _gt["calls"] >= GT_MAX_CALLS_PER_CYCLE or time.time() - t_start > CYCLE_BUDGET_S:
+            cyc["deferred"] += 1          # try again next cycle (same hour candle)
             continue
-        s["pending_no_pair"].pop(m, None)
-        pair = best_pair(plist)
         try:
-            reasons, det = evaluate(m, pair)
+            candles = fetch_candles(p["pool"])
         except Exception as e:
-            log(f"evaluate error {m}: {e!r}")
-            reasons, det = ["eval_error"], {"pair": pair.get("pairAddress"),
-                                             "symbol": (pair.get("baseToken") or {}).get("symbol")}
+            log(f"candles error {p['name']} {p['pool']}: {e!r}")
+            cyc["deferred"] += 1
+            continue
+        cyc["evaluated"] += 1
+        sig, why, det = dip_bounce_signal(candles, time.time())
+        det.update(symbol=(p["name"] or "").split(" / ")[0], pair=p["pool"], age_d=age_days(p["created"], time.time()),
+                   mcap=p["mcap"], liq=p["liq"])
+        evals[p["pool"]] = hour
         c["scanned"] += 1; cyc["scanned"] += 1
+        if not sig:
+            c["skipped"] += 1; cyc["skipped"] += 1; bump(s, cyc, why)
+            continue
+        c["signals"] += 1; cyc["signals"] += 1
+        # live price + liquidity from DexScreener (also proves positions can be tracked there)
+        reasons = []
+        status, dp = fetch_pair(p["pool"])
+        price = fnum(dp.get("priceUsd")) if dp else None
+        dliq = fnum((dp.get("liquidity") or {}).get("usd")) if dp else None
+        if status != "ok" or price is None or price <= 0:
+            reasons.append("no_live_price")
+        else:
+            det["price"], det["liq"] = price, dliq
+            if dliq is None or dliq < MIN_LIQ: reasons.append("liquidity_under_50k")
+            if price >= det["high_72h"] * MAX_FRAC_OF_HIGH: reasons.append("already_recovered_live")
+        if not reasons:
+            time.sleep(0.6)
+            r2, d2 = scam_check(p["base"], p["pool"])
+            reasons += r2; det.update(d2)
         if reasons:
             c["skipped"] += 1; cyc["skipped"] += 1
-            for r in reasons:
-                bump_reason(s, r); cyc["reasons"][r] = cyc["reasons"].get(r, 0) + 1
-            prev = s["seen"].get(m) or {}
-            s["seen"][m] = {"first_seen": prev.get("first_seen") or now_iso(), "result": "skipped:" + "|".join(reasons),
-                            "symbol": det.get("symbol"), "checked_epoch": time.time()}
-            csv_row(event="skip", token_symbol=det.get("symbol"), mint=m, pair_address=det.get("pair"),
-                    price_usd=det.get("price"), reason="|".join(reasons), cash_after=s["cash"],
+            for r in reasons: bump(s, cyc, r)
+            csv_row(event="skip", token_symbol=det.get("symbol"), mint=p["base"], pair_address=p["pool"],
+                    price_usd=det.get("price"), reason="signal_but_" + "|".join(reasons), cash_after=s["cash"],
                     scanned_total=c["scanned"], skipped_total=c["skipped"])
+            log(f"SIGNAL SKIPPED {det.get('symbol')} {p['base']} reasons={reasons} det={det}")
+            continue
+        if len(s["open_positions"]) >= MAX_OPEN: res = "passed_max_open_positions"
+        elif cyc["buys"] >= MAX_BUYS_PER_CYCLE: res = "passed_cycle_buy_cap"
+        elif s["cash"] < MAX_TRADE: res = "passed_cash_under_3"
         else:
-            if any(p["mint"] == m for p in s["open_positions"]):
-                res = "passed_already_open"
-            elif cyc["buys"] >= MAX_BUYS_PER_CYCLE:
-                res = "passed_cycle_buy_cap"
-            elif len(s["open_positions"]) >= MAX_OPEN:
-                res = "passed_max_open_positions"
-            elif s["cash"] <= 0:
-                res = "passed_no_cash"
-            else:
-                buy(s, m, det); cyc["buys"] += 1; res = "bought"
-            if res != "bought":
-                c["passed_not_bought"] += 1
-                csv_row(event="pass_no_buy", token_symbol=det.get("symbol"), mint=m,
-                        pair_address=det.get("pair"), price_usd=det.get("price"), reason=res,
-                        cash_after=s["cash"], scanned_total=c["scanned"], skipped_total=c["skipped"])
-            prev = s["seen"].get(m) or {}
-            # passed but not bought because slots/cash/cycle cap were full: keep it re-checkable
-            stored = ("skipped:" + res) if res in ("passed_cycle_buy_cap", "passed_max_open_positions",
-                                                   "passed_no_cash") else res
-            s["seen"][m] = {"first_seen": prev.get("first_seen") or now_iso(), "result": stored,
-                            "symbol": det.get("symbol"), "checked_epoch": time.time()}
+            buy(s, p["base"], det); cyc["buys"] += 1; res = "bought"
+        if res != "bought":
+            c["passed_not_bought"] += 1
+            csv_row(event="pass_no_buy", token_symbol=det.get("symbol"), mint=p["base"], pair_address=p["pool"],
+                    price_usd=det.get("price"), reason=res, cash_after=s["cash"],
+                    scanned_total=c["scanned"], skipped_total=c["skipped"])
         save_state(s)
     return cyc
 
 def cycle(s):
+    t0 = time.time()
+    _gt.update(calls=0, blocked=False)
     s["counters"]["cycles"] += 1
     try:
         check_positions(s)
     except Exception:
         log("check_positions crashed: " + traceback.format_exc().replace("\n", " | "))
-    cyc = {"discovered": 0, "new": 0, "scanned": 0, "skipped": 0, "buys": 0, "reasons": {}}
+    cyc = {"discovered": 0, "evaluated": 0, "scanned": 0, "skipped": 0, "signals": 0, "buys": 0, "deferred": 0, "reasons": {}}
     try:
-        cyc = scan(s)
+        cyc = scan(s, t0)
     except Exception:
         log("scan crashed: " + traceback.format_exc().replace("\n", " | "))
+    s["counters"]["gt_calls"] += _gt["calls"]
     s["last_cycle"] = now_iso()
+    held = sum(p["qty"] * (fnum(p.get("last_price")) or 0) for p in s["open_positions"])
     csv_row(event="scan_cycle", cash_after=s["cash"],
-            reason=(f"cycle={s['counters']['cycles']} discovered={cyc['discovered']} new={cyc['new']} "
-                    f"scanned={cyc['scanned']} skipped={cyc['skipped']} buys={cyc['buys']} "
-                    f"reasons={json.dumps(cyc['reasons'], sort_keys=True)} open={len(s['open_positions'])}"),
+            reason=(f"cycle={s['counters']['cycles']} strategy={STRATEGY} discovered={cyc['discovered']} "
+                    f"evaluated={cyc['evaluated']} scanned={cyc['scanned']} skipped={cyc['skipped']} "
+                    f"signals={cyc['signals']} buys={cyc['buys']} deferred={cyc['deferred']} gt_calls={_gt['calls']} "
+                    f"reasons={json.dumps(cyc['reasons'], sort_keys=True)} open={len(s['open_positions'])} "
+                    f"open_value={held!r} secs={time.time() - t0:.0f}"),
             scanned_total=s["counters"]["scanned"], skipped_total=s["counters"]["skipped"])
     save_state(s)
-    log(f"cycle {s['counters']['cycles']} done: {cyc} cash={s['cash']!r} open={len(s['open_positions'])}")
+    log(f"cycle {s['counters']['cycles']} done in {time.time() - t0:.0f}s: {cyc} gt_calls={_gt['calls']} "
+        f"cash={s['cash']!r} open={len(s['open_positions'])}")
     return cyc
+
+def load_or_start():
+    s = load_state()
+    if s is None or s.get("strategy") != STRATEGY:
+        s = start_strategy_run()
+    return s
 
 def _sig(signum, frame):
     global _stop
@@ -507,10 +654,10 @@ def _sig(signum, frame):
 
 def main():
     once = "--once" in sys.argv
-    s = load_state()
+    s = load_or_start()
     if once:
         cyc = cycle(s)
-        print(json.dumps({"cycle": cyc, "cash": s["cash"], "open": len(s["open_positions"]),
+        print(json.dumps({"strategy": STRATEGY, "cycle": cyc, "cash": s["cash"], "open": len(s["open_positions"]),
                           "counters": s["counters"]}, indent=1))
         return
     signal.signal(signal.SIGTERM, _sig)
