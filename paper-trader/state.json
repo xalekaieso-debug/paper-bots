@@ -14,11 +14,11 @@
    "entry_price": 0.00040341000000000004,
    "amount_usd": 3.0,
    "qty": 7436.602959767977,
-   "last_price": 0.0005345,
+   "last_price": 0.0005744,
    "peak_price": 0.0005827,
    "trail_armed": true,
-   "last_liq": 73025.79,
-   "last_seen_epoch": 1798549574.623117,
+   "last_liq": 75791.5,
+   "last_seen_epoch": 1798549874.467386,
    "miss_count": 0,
    "details": {
     "age_d": 19.746825311997974,
@@ -464,6 +464,11 @@
      1798549574,
      0.0005345,
      "c"
+    ],
+    [
+     1798549874,
+     0.0005744,
+     "c"
     ]
    ]
   },
@@ -477,11 +482,11 @@
    "entry_price": 0.00083232,
    "amount_usd": 3.0,
    "qty": 3604.382929642445,
-   "last_price": 0.0009096,
+   "last_price": 0.00092,
    "peak_price": 0.0009976,
    "trail_armed": false,
-   "last_liq": 89194.67,
-   "last_seen_epoch": 1798549575.0442555,
+   "last_liq": 89774.58,
+   "last_seen_epoch": 1798549874.8870866,
    "miss_count": 0,
    "details": {
     "age_d": 8.437108575751385,
@@ -632,6 +637,11 @@
      1798549575,
      0.0009096,
      "c"
+    ],
+    [
+     1798549874,
+     0.00092,
+     "c"
     ]
    ]
   },
@@ -645,11 +655,11 @@
    "entry_price": 0.00178092,
    "amount_usd": 3.0,
    "qty": 1684.5226062933764,
-   "last_price": 0.00178,
+   "last_price": 0.001796,
    "peak_price": 0.001956,
    "trail_armed": false,
-   "last_liq": 108098.2,
-   "last_seen_epoch": 1798549575.459195,
+   "last_liq": 108664.72,
+   "last_seen_epoch": 1798549875.3066053,
    "miss_count": 0,
    "details": {
     "age_d": 1.3073323719507015,
@@ -789,6 +799,11 @@
     [
      1798549575,
      0.00178,
+     "c"
+    ],
+    [
+     1798549875,
+     0.001796,
      "c"
     ]
    ]
@@ -1162,7 +1177,7 @@
   "5ByL7MZoLABYnwMPZKPKjf4MGkZ7FeBzrAnos19Pre2z": 1798549200,
   "2AQY8FQfVxeAJAT1fQkPGbBzqEDCjp9iVcgGxvfydvdL": 1798549200,
   "AWiirvWXxrjxMdrmdZK3DbXj73ZFmSQgK5PCP5zf8UW8": 1798549200,
-  "BEt3geFDooqNvWJqpHF9pFz3V8VUoLHPHKd4gSPYd4W3": 1798545600,
+  "BEt3geFDooqNvWJqpHF9pFz3V8VUoLHPHKd4gSPYd4W3": 1798549200,
   "FnHWfV49ywCtGCDTyf34AVN8BiXxcgXUKqLctkrkP1gQ": 1798549200,
   "H8EgeAr77ddvHCjp4Te3ydUk53UxixjvtHYXMGn78bA": 1798549200,
   "GT1cci1w3HEAFriVJEQcDdaS4hckc5VZcBKZAtqkCdfp": 1798549200,
@@ -1438,9 +1453,9 @@
   "FpHD15fcBLNUvZAzuGvY9TzqPLCXidqMxqLx4fZjMQmJ": "2026-12-29T08:08:01-05:00"
  },
  "counters": {
-  "cycles": 106,
-  "scanned": 1132,
-  "skipped": 1126,
+  "cycles": 107,
+  "scanned": 1133,
+  "skipped": 1127,
   "skip_reasons": {
    "not_memecoin": 20,
    "age_over_60d": 404,
@@ -1451,17 +1466,18 @@
    "no_green_bounce": 26,
    "already_recovered": 1,
    "no_35pct_dip": 1,
-   "under_24_hourly_candles": 1
+   "under_24_hourly_candles": 1,
+   "no_live_price": 1
   },
   "passed_not_bought": 0,
   "buys": 6,
   "sells": 3,
   "rugs": 0,
   "wins": 0,
-  "signals": 6,
-  "gt_calls": 381
+  "signals": 7,
+  "gt_calls": 382
  },
- "last_cycle": "2026-12-29T08:08:01-05:00",
+ "last_cycle": "2026-12-29T08:11:15-05:00",
  "pool_cache": {
   "ts": 1798549642.0520666,
   "pools": [
