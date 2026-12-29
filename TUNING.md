@@ -192,4 +192,6 @@ and the 2026-12-22 NEW_MIN_AGE_H change; those notes no longer apply to paper-tr
   so auto_tuner would skip paper-trader even without the pause. paper-portfolio is unchanged and still tuned.
 NOTE FOR paper tuner: do not tune, roll back or reset paper-trader during this 14-day test unless Nate asks.
 
+- 11:30 PM ET follow-up (same test, no reset): the first live cycle got a GeckoTerminal 429 (GitHub runners share IPs), so GeckoTerminal calls are now spaced 6 s apart (max 14 per cycle), a 429 waits 15 s and retries once, and the pool lists refresh every 15 minutes (cached in state.json) instead of every cycle.
+
 AUTO_TUNER_PAUSE: paper-trader

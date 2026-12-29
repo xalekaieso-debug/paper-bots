@@ -72,8 +72,10 @@ GT_LISTS = [
     GT + "/networks/solana/trending_pools?page=1&duration=6h",
     GT + "/networks/solana/pools?page=1&sort=h24_tx_count_desc",
 ]
-GT_MIN_GAP_S = 2.5
-GT_MAX_CALLS_PER_CYCLE = 22
+GT_MIN_GAP_S = 6.0         # about 10 calls/min max (GitHub runners share IPs, so stay far under the limit)
+GT_MAX_CALLS_PER_CYCLE = 14
+GT_429_WAIT_S = 15         # on a 429: wait once, retry once, then stop GeckoTerminal calls for this cycle
+DISCOVERY_EVERY_S = 900    # refresh the pool lists every 15 min; candle checks use the cached list in between
 CYCLE_BUDGET_S = 200      # stop starting new candle fetches after this many seconds
 EXCLUDE_BASES = {
     "So11111111111111111111111111111111111111112",   # wrapped SOL
@@ -127,16 +129,21 @@ def gt_json(url):
         raise RuntimeError("gt_budget")
     wait = _gt["last"] + GT_MIN_GAP_S - time.time()
     if wait > 0: time.sleep(wait)
-    _gt["calls"] += 1
-    try:
-        return http_json(url, timeout=20, retries=1)
-    except urllib.error.HTTPError as e:
-        if e.code == 429:
-            _gt["blocked"] = True   # rate limited: no more GeckoTerminal calls this cycle
+    for attempt in (1, 2):
+        _gt["calls"] += 1
+        try:
+            return http_json(url, timeout=20, retries=1)
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+            if attempt == 1 and _gt["calls"] < GT_MAX_CALLS_PER_CYCLE:
+                time.sleep(GT_429_WAIT_S)
+                continue
+            _gt["blocked"] = True   # still rate limited: no more GeckoTerminal calls this cycle
             log(f"geckoterminal 429 on {url}; pausing GeckoTerminal until next cycle")
-        raise
-    finally:
-        _gt["last"] = time.time()
+            raise
+        finally:
+            _gt["last"] = time.time()
 
 def fnum(x):
     try:
@@ -274,9 +281,16 @@ def parse_pools(payload):
         })
     return out
 
-def discover():
-    """Returns (pools deduped by base token keeping the deepest pool, number of lists that loaded)."""
+def discover(s=None):
+    """Returns (pools deduped by base token keeping the deepest pool, number of lists that loaded).
+    With a state, the lists are refreshed at most every DISCOVERY_EVERY_S and cached in state["pool_cache"]."""
+    cache = (s or {}).get("pool_cache") or {}
+    if s is not None and cache.get("pools") and time.time() - float(cache.get("ts") or 0) < DISCOVERY_EVERY_S:
+        return cache["pools"], -1
     by_base, ok = {}, 0
+    if s is not None:
+        for p in cache.get("pools") or []:     # keep last known pools if some lists fail now
+            by_base[p["base"]] = p
     for url in GT_LISTS:
         try:
             pools = parse_pools(gt_json(url))
@@ -290,7 +304,13 @@ def discover():
             cur = by_base.get(p["base"])
             if cur is None or (p["liq"] or 0) > (cur["liq"] or 0):
                 by_base[p["base"]] = p
-    return sorted(by_base.values(), key=lambda p: -(p["liq"] or 0)), ok
+    pools = sorted(by_base.values(), key=lambda p: -(p["liq"] or 0))
+    if s is not None and ok > 0:
+        if ok == len(GT_LISTS) or not cache.get("pools"):
+            s["pool_cache"] = {"ts": time.time(), "pools": pools}
+        else:   # partial refresh: keep it, but try a full refresh again next cycle
+            s["pool_cache"] = {"ts": float(cache.get("ts") or 0), "pools": pools}
+    return pools, ok
 
 def age_days(created_iso, now):
     try:
@@ -537,8 +557,9 @@ def scan(s, t_start):
     if now - hour < CANDLE_SETTLE_S:
         cyc["reasons"]["waiting_for_hour_candle"] = 1
         return cyc
-    pools, ok = discover()
-    if ok == 0:
+    pools, ok = discover(s)
+    cyc["lists_loaded"] = ok
+    if ok == 0 and not pools:
         csv_row(event="scan", reason="discovery_failed_all_sources", cash_after=s["cash"],
                 scanned_total=c["scanned"], skipped_total=c["skipped"])
         return cyc
