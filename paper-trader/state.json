@@ -14,11 +14,11 @@
    "entry_price": 0.00083232,
    "amount_usd": 3.0,
    "qty": 3604.382929642445,
-   "last_price": 0.001159,
+   "last_price": 0.001193,
    "peak_price": 0.00133,
    "trail_armed": true,
-   "last_liq": 101353.92,
-   "last_seen_epoch": 1798584730.1641736,
+   "last_liq": 102811.71,
+   "last_seen_epoch": 1798585029.856108,
    "miss_count": 0,
    "details": {
     "age_d": 8.437108575751385,
@@ -763,6 +763,11 @@
     [
      1798584730,
      0.001159,
+     "c"
+    ],
+    [
+     1798585029,
+     0.001193,
      "c"
     ]
    ]
@@ -2868,7 +2873,7 @@
   "6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump": "2026-12-29T17:27:55-05:00"
  },
  "counters": {
-  "cycles": 225,
+  "cycles": 226,
   "scanned": 2711,
   "skipped": 2704,
   "skip_reasons": {
@@ -2891,9 +2896,9 @@
   "rugs": 0,
   "wins": 1,
   "signals": 8,
-  "gt_calls": 800
+  "gt_calls": 807
  },
- "last_cycle": "2026-12-29T17:52:55-05:00",
+ "last_cycle": "2026-12-29T17:57:55-05:00",
  "pool_cache": {
   "ts": 1798575442.915471,
   "pools": [
@@ -3768,6 +3773,16 @@
     "price": 0.0012920073644895795
    },
    {
+    "pool": "ArFbfr7Yg9XMEZWRYJzRnSdhBWCrczLfiXxx5VHi2CPm",
+    "name": "Max / SOL",
+    "base": "DBnPnstQcwkPc4GHu3attE75SpTPq1wR87dvJhcTpump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-12-29T21:12:48Z",
+    "mcap": 1204123.42991257,
+    "liq": 73013.3004,
+    "price": 0.001208897247399011
+   },
+   {
     "pool": "FCiJLAZd28MNbSFTCqkBR1iFWcngutemqePio8wqFE44",
     "name": "FRONTIER / SOL",
     "base": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
@@ -3776,16 +3791,6 @@
     "mcap": 400907.80107629,
     "liq": 71269.0974,
     "price": 0.9334092831329853
-   },
-   {
-    "pool": "ArFbfr7Yg9XMEZWRYJzRnSdhBWCrczLfiXxx5VHi2CPm",
-    "name": "Max / SOL",
-    "base": "DBnPnstQcwkPc4GHu3attE75SpTPq1wR87dvJhcTpump",
-    "quote": "So11111111111111111111111111111111111111112",
-    "created": "2026-12-29T21:12:48Z",
-    "mcap": 1041154.66590136,
-    "liq": 68231.4025,
-    "price": 0.0010447776332599178
    },
    {
     "pool": "DVZm14ho9NfRLaCk9PCmxS27org4YSfJNUrv4up4NHSb",
@@ -3928,6 +3933,26 @@
     "price": 0.0003594831918368956
    },
    {
+    "pool": "G9sHS1uvujR2vHWG16NHARpmv1hsXmCF9F2JN2ZDBGDE",
+    "name": "2027 / SOL",
+    "base": "GUXxtLxzx4WDJjgJA2mtJayJdvADUudVrqHahTmkpump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-12-29T21:09:57Z",
+    "mcap": 528437.09224098,
+    "liq": 49203.7782,
+    "price": 0.0005344254368751016
+   },
+   {
+    "pool": "HG4MRVR2xgibsyinyGGRaXBP1mu2Xxzg8dzqNZMYAELT",
+    "name": "TENEO / SOL",
+    "base": "Ertpg4zHSESvvwDmv1WLv7h8BpypZLLjTi2DDFnEpump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-12-29T13:35:43Z",
+    "mcap": 63786.1378300817,
+    "liq": 49197.0486,
+    "price": 6.61207131791143e-05
+   },
+   {
     "pool": "GT1cci1w3HEAFriVJEQcDdaS4hckc5VZcBKZAtqkCdfp",
     "name": "PCT / SOL",
     "base": "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump",
@@ -3936,16 +3961,6 @@
     "mcap": 365432.201445881,
     "liq": 49046.9191,
     "price": 0.0003720620639159817
-   },
-   {
-    "pool": "HG4MRVR2xgibsyinyGGRaXBP1mu2Xxzg8dzqNZMYAELT",
-    "name": "TENEO / SOL",
-    "base": "Ertpg4zHSESvvwDmv1WLv7h8BpypZLLjTi2DDFnEpump",
-    "quote": "So11111111111111111111111111111111111111112",
-    "created": "2026-12-29T13:35:43Z",
-    "mcap": 62621.6205790165,
-    "liq": 48717.7852,
-    "price": 6.50499728788909e-05
    },
    {
     "pool": "Yrbx4c9HthD3BaLkdLwoFu8UdG12jjKgQX79E5FkP79",
@@ -3976,16 +3991,6 @@
     "mcap": 234134.775362481,
     "liq": 47553.4523,
     "price": 0.0002392339163055849
-   },
-   {
-    "pool": "G9sHS1uvujR2vHWG16NHARpmv1hsXmCF9F2JN2ZDBGDE",
-    "name": "2027 / SOL",
-    "base": "GUXxtLxzx4WDJjgJA2mtJayJdvADUudVrqHahTmkpump",
-    "quote": "So11111111111111111111111111111111111111112",
-    "created": "2026-12-29T21:09:57Z",
-    "mcap": 521856.462813627,
-    "liq": 47156.5405,
-    "price": 0.0004857449194326389
    },
    {
     "pool": "54WYfr36oVTX2b2hEmsm8TKSM77ugaeipAHLEZrEXQ89",
