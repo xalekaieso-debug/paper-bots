@@ -8,16 +8,16 @@
     "qty": "0.02187177"
   },
   "daytrader": {
-    "cash": "3.1E-7",
-    "closed_trades": 28,
-    "fees_paid": "87.66175121",
+    "cash": "465.97737586",
+    "closed_trades": 30,
+    "fees_paid": "90.47449191",
     "last_entry_date_et": "2026-12-29",
     "last_exit_candle": {
       "AERO-USD": 1798050600,
       "ALGO-USD": 1798231500,
       "BTC-USD": 1797969600,
       "DIA-USD": 1798474500,
-      "HOME-USD": 1798036200,
+      "HOME-USD": 1798556400,
       "INJ-USD": 1798231500,
       "LIGHTER-USD": 1798311600,
       "LTC-USD": 1798404300,
@@ -26,7 +26,7 @@
       "NOICE-USD": 1797951600,
       "O-USD": 1798128900,
       "ONDO-USD": 1798404300,
-      "STRK-USD": 1798122600,
+      "STRK-USD": 1798556400,
       "SUPER-USD": 1798304400,
       "TAO-USD": 1798404300,
       "VVV-USD": 1798471800,
@@ -34,100 +34,12 @@
       "XRP-USD": 1798231500,
       "ZEC-USD": 1798036200
     },
-    "losses": 12,
-    "max_drawdown": "0.0603794058406774",
+    "losses": 13,
+    "max_drawdown": "0.0686114822917",
     "peak": "1000",
     "positions": [
       {
-        "checked_until": 1798556400,
-        "cost": "236.39240951",
-        "entry_price": "0.05694",
-        "entry_ts": 1798555357,
-        "entry_utc": "2026-12-29T14:42:37Z",
-        "fee": "1.40989509",
-        "momentum_4h": "0.0756",
-        "price_history": [
-          [
-            1798555357,
-            0.05694,
-            0.05694,
-            0.05694,
-            "b"
-          ],
-          [
-            1798556258,
-            0.05672,
-            0.05672,
-            0.05672,
-            "p"
-          ],
-          [
-            1798555500,
-            0.05617,
-            0.0572,
-            0.05704,
-            "c"
-          ],
-          [
-            1798557157,
-            0.058,
-            0.058,
-            0.058,
-            "p"
-          ]
-        ],
-        "product": "STRK-USD",
-        "qty": "4126.84429958",
-        "stop": "0.05551650",
-        "strategy": "morning_close",
-        "target": "0.0580788"
-      },
-      {
-        "checked_until": 1798556400,
-        "cost": "236.39240951",
-        "entry_price": "0.0142728",
-        "entry_ts": 1798555357,
-        "entry_utc": "2026-12-29T14:42:37Z",
-        "fee": "1.40989509",
-        "momentum_4h": "0.0445",
-        "price_history": [
-          [
-            1798555357,
-            0.0142728,
-            0.0142728,
-            0.0142728,
-            "b"
-          ],
-          [
-            1798556258,
-            0.01425,
-            0.01425,
-            0.01425,
-            "p"
-          ],
-          [
-            1798555500,
-            0.0141,
-            0.0144096,
-            0.0141307,
-            "c"
-          ],
-          [
-            1798557157,
-            0.0142584,
-            0.0142584,
-            0.0142584,
-            "p"
-          ]
-        ],
-        "product": "HOME-USD",
-        "qty": "16463.65915714",
-        "stop": "0.0139159800",
-        "strategy": "morning_close",
-        "target": "0.014558256"
-      },
-      {
-        "checked_until": 1798556400,
+        "checked_until": 1798557300,
         "cost": "236.39240762",
         "entry_price": "837.4",
         "entry_ts": 1798555357,
@@ -162,6 +74,20 @@
             832.2,
             832.2,
             "p"
+          ],
+          [
+            1798556400,
+            830.75,
+            842.69,
+            832.95,
+            "c"
+          ],
+          [
+            1798558057,
+            828.26,
+            828.26,
+            828.26,
+            "p"
           ]
         ],
         "product": "ZEC-USD",
@@ -171,7 +97,7 @@
         "target": "854.148"
       },
       {
-        "checked_until": 1798556400,
+        "checked_until": 1798557300,
         "cost": "236.39241111",
         "entry_price": "176.02",
         "entry_ts": 1798555357,
@@ -206,6 +132,20 @@
             174.8,
             174.8,
             "p"
+          ],
+          [
+            1798556400,
+            174.52,
+            175.6,
+            174.87,
+            "c"
+          ],
+          [
+            1798558057,
+            174.53,
+            174.53,
+            174.53,
+            "p"
           ]
         ],
         "product": "TAO-USD",
@@ -215,8 +155,8 @@
         "target": "179.5404"
       }
     ],
-    "realized_pnl": "-54.43036194",
-    "wins": 16
+    "realized_pnl": "-61.23780541",
+    "wins": 17
   },
   "hold": {
     "cash": "0.0000640199999999999999999999999999999",
@@ -241,14 +181,14 @@
     "max_drawdown": "0.05866129158261799667348091186988649303298",
     "peak": "1093.345396026100000000000000000000000000"
   },
-  "last_cycle_slot": 1798556400,
-  "last_cycle_ts": 1798557157,
+  "last_cycle_slot": 1798557300,
+  "last_cycle_ts": 1798558057,
   "last_history_hour": 1798556400,
   "last_values": {
-    "btc": "1053.3850527645",
-    "daytrader": "940.979594823804976",
-    "hold": "1042.029332011800000000000000000000000000",
-    "utc": "2026-12-29T15:12:37Z"
+    "btc": "1049.4807231018",
+    "daytrader": "931.3885177083",
+    "hold": "1037.609998144000000000000000000000000000",
+    "utc": "2026-12-29T15:27:37Z"
   },
   "rules_version": "2026-12-14 fixed",
   "start_ts": 1797952191,
@@ -257,124 +197,124 @@
   "universe": [
     {
       "product": "BTC-USD",
-      "usd_volume_24h": "494458453.61"
+      "usd_volume_24h": "347319815.31"
     },
     {
       "product": "ETH-USD",
-      "usd_volume_24h": "154771027.98"
+      "usd_volume_24h": "123220037.88"
     },
     {
       "product": "ZEC-USD",
-      "usd_volume_24h": "77000909.68"
+      "usd_volume_24h": "79290159.73"
     },
     {
       "product": "XRP-USD",
-      "usd_volume_24h": "46953571.37"
+      "usd_volume_24h": "46962565.00"
     },
     {
       "product": "SOL-USD",
-      "usd_volume_24h": "43179227.02"
-    },
-    {
-      "product": "HYPE-USD",
-      "usd_volume_24h": "16391922.91"
-    },
-    {
-      "product": "ADA-USD",
-      "usd_volume_24h": "10055627.01"
-    },
-    {
-      "product": "TAO-USD",
-      "usd_volume_24h": "8422704.57"
-    },
-    {
-      "product": "NEAR-USD",
-      "usd_volume_24h": "8370848.65"
+      "usd_volume_24h": "41830139.82"
     },
     {
       "product": "VVV-USD",
-      "usd_volume_24h": "7700526.59"
+      "usd_volume_24h": "25991078.87"
     },
     {
-      "product": "LINK-USD",
-      "usd_volume_24h": "4128221.58"
+      "product": "HYPE-USD",
+      "usd_volume_24h": "14891492.03"
+    },
+    {
+      "product": "ADA-USD",
+      "usd_volume_24h": "14212785.43"
+    },
+    {
+      "product": "NEAR-USD",
+      "usd_volume_24h": "11396466.15"
     },
     {
       "product": "LTC-USD",
-      "usd_volume_24h": "3993404.09"
-    },
-    {
-      "product": "STRK-USD",
-      "usd_volume_24h": "3959455.11"
+      "usd_volume_24h": "5991568.87"
     },
     {
       "product": "UNI-USD",
-      "usd_volume_24h": "3955124.82"
+      "usd_volume_24h": "5713922.16"
     },
     {
-      "product": "SUI-USD",
-      "usd_volume_24h": "3831906.56"
+      "product": "STRK-USD",
+      "usd_volume_24h": "5450960.25"
     },
     {
-      "product": "XLM-USD",
-      "usd_volume_24h": "2834747.86"
-    },
-    {
-      "product": "AAVE-USD",
-      "usd_volume_24h": "2825674.48"
+      "product": "LINK-USD",
+      "usd_volume_24h": "5222611.71"
     },
     {
       "product": "HOME-USD",
-      "usd_volume_24h": "2591734.73"
+      "usd_volume_24h": "5216455.76"
     },
     {
-      "product": "HBAR-USD",
-      "usd_volume_24h": "2294413.15"
+      "product": "TAO-USD",
+      "usd_volume_24h": "5214547.73"
     },
     {
-      "product": "ONDO-USD",
-      "usd_volume_24h": "2123605.39"
+      "product": "SUI-USD",
+      "usd_volume_24h": "4588093.01"
     },
     {
-      "product": "AVAX-USD",
-      "usd_volume_24h": "2046856.57"
-    },
-    {
-      "product": "MON-USD",
-      "usd_volume_24h": "1971604.74"
-    },
-    {
-      "product": "ENA-USD",
-      "usd_volume_24h": "1888035.82"
-    },
-    {
-      "product": "AERO-USD",
-      "usd_volume_24h": "1809341.25"
-    },
-    {
-      "product": "QNT-USD",
-      "usd_volume_24h": "1685502.42"
-    },
-    {
-      "product": "ICP-USD",
-      "usd_volume_24h": "1567432.82"
+      "product": "XLM-USD",
+      "usd_volume_24h": "4458848.38"
     },
     {
       "product": "ICNT-USD",
-      "usd_volume_24h": "1524944.27"
+      "usd_volume_24h": "4055063.52"
     },
     {
-      "product": "LIGHTER-USD",
-      "usd_volume_24h": "1394653.56"
+      "product": "ALGO-USD",
+      "usd_volume_24h": "3097492.82"
     },
     {
-      "product": "TON-USD",
-      "usd_volume_24h": "1352341.16"
+      "product": "HBAR-USD",
+      "usd_volume_24h": "2919850.57"
+    },
+    {
+      "product": "QNT-USD",
+      "usd_volume_24h": "2583053.84"
+    },
+    {
+      "product": "ONDO-USD",
+      "usd_volume_24h": "2544388.74"
+    },
+    {
+      "product": "MON-USD",
+      "usd_volume_24h": "2501241.63"
+    },
+    {
+      "product": "AERO-USD",
+      "usd_volume_24h": "2450157.91"
+    },
+    {
+      "product": "AVAX-USD",
+      "usd_volume_24h": "2387164.05"
+    },
+    {
+      "product": "AAVE-USD",
+      "usd_volume_24h": "2170761.51"
     },
     {
       "product": "BCH-USD",
-      "usd_volume_24h": "1300345.74"
+      "usd_volume_24h": "2082672.03"
+    },
+    {
+      "product": "ICP-USD",
+      "usd_volume_24h": "1944273.82"
+    },
+    {
+      "product": "PEARL-USD",
+      "usd_volume_24h": "1891115.51"
+    },
+    {
+      "product": "BNB-USD",
+      "usd_volume_24h": "1717660.68"
     }
   ],
-  "universe_refreshed_ts": 1798471524
+  "universe_refreshed_ts": 1798558057
 }
