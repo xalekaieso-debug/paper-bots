@@ -14,11 +14,11 @@
    "entry_price": 0.00083232,
    "amount_usd": 3.0,
    "qty": 3604.382929642445,
-   "last_price": 0.001143,
-   "peak_price": 0.00133,
+   "last_price": 0.001411,
+   "peak_price": 0.001411,
    "trail_armed": true,
-   "last_liq": 100731.61,
-   "last_seen_epoch": 1798586529.716564,
+   "last_liq": 111982.0,
+   "last_seen_epoch": 1798586829.6026459,
    "miss_count": 0,
    "details": {
     "age_d": 8.437108575751385,
@@ -793,6 +793,11 @@
     [
      1798586529,
      0.001143,
+     "c"
+    ],
+    [
+     1798586829,
+     0.001411,
      "c"
     ]
    ]
@@ -2914,7 +2919,7 @@
   "9ACJivErcKxqSLkdntHpT5WLYbuWGsKqXenpCJ9Gpump": "2026-12-29T18:12:56-05:00"
  },
  "counters": {
-  "cycles": 231,
+  "cycles": 232,
   "scanned": 2931,
   "skipped": 2924,
   "skip_reasons": {
@@ -2937,9 +2942,9 @@
   "rugs": 0,
   "wins": 1,
   "signals": 8,
-  "gt_calls": 842
+  "gt_calls": 849
  },
- "last_cycle": "2026-12-29T18:22:55-05:00",
+ "last_cycle": "2026-12-29T18:27:55-05:00",
  "pool_cache": {
   "ts": 1798575442.915471,
   "pools": [
@@ -3519,9 +3524,9 @@
     "base": "DM3xtyV85y7rHGTu8d5fxe27Tfk2cqBKbiEzoKZDXfun",
     "quote": "So11111111111111111111111111111111111111112",
     "created": "2026-12-29T16:01:44Z",
-    "mcap": 221644.04247367,
-    "liq": 208294.9944,
-    "price": 0.00022174387691203248
+    "mcap": 223212.440573484,
+    "liq": 208899.1379,
+    "price": 0.00022319484944902828
    },
    {
     "pool": "HGBRh3kSdQwSgM8y36KcxoLYbboPmuYK4R7RCthPNpCr",
@@ -3704,6 +3709,16 @@
     "price": 0.001317671135998669
    },
    {
+    "pool": "4uUZpgTTnksnD8cwAD3wxsxPcPpxcKvoYwyKHLDfmon1",
+    "name": "Imagine / SOL",
+    "base": "EpFTb2XcGiMyGLykZ9VYmyPWz2AHEwAggqSbwJpypump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-08-14T18:55:22Z",
+    "mcap": 1821132.88976403,
+    "liq": 129442.0034,
+    "price": 0.0019125428572468026
+   },
+   {
     "pool": "CfunZa8LNqcCNqjm3xJKqmQiQ9qBujwGV3JgWt4wmYLe",
     "name": "HOGWARTS / SOL",
     "base": "kwD1EmJwCxw7McLoQ3ayQh4zjBHZzXBqULGQGtJpump",
@@ -3722,16 +3737,6 @@
     "mcap": 54086074.468,
     "liq": 122001.7414,
     "price": 0.026382427329384398
-   },
-   {
-    "pool": "4uUZpgTTnksnD8cwAD3wxsxPcPpxcKvoYwyKHLDfmon1",
-    "name": "Imagine / SOL",
-    "base": "EpFTb2XcGiMyGLykZ9VYmyPWz2AHEwAggqSbwJpypump",
-    "quote": "So11111111111111111111111111111111111111112",
-    "created": "2026-08-14T18:55:22Z",
-    "mcap": 1483058.09590207,
-    "liq": 117758.5604,
-    "price": 0.0015244866492579957
    },
    {
     "pool": "6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH",
@@ -3774,6 +3779,16 @@
     "price": 0.0029825152106303246
    },
    {
+    "pool": "3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC",
+    "name": "SOLC / SOL",
+    "base": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-12-21T00:28:28Z",
+    "mcap": 1360114.3086368,
+    "liq": 110786.6697,
+    "price": 0.0014039659070961923
+   },
+   {
     "pool": "3MuAdn4XziMwHBuj3eheBrZPuKUpAmPF14SK1zwzDJoJ",
     "name": "Max / SOL",
     "base": "6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh",
@@ -3782,16 +3797,6 @@
     "mcap": 1729529.15050073,
     "liq": 108632.7405,
     "price": 0.0017107166694481583
-   },
-   {
-    "pool": "3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC",
-    "name": "SOLC / SOL",
-    "base": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
-    "quote": "So11111111111111111111111111111111111111112",
-    "created": "2026-12-21T00:28:28Z",
-    "mcap": 1269886.33972809,
-    "liq": 107272.3003,
-    "price": 0.001310828888064985
    },
    {
     "pool": "BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD",
@@ -4659,9 +4664,9 @@
     "base": "GLcWAav7RkCSppapEqaAe2r9WReYb4k2ZuuWsS7Xpump",
     "quote": "So11111111111111111111111111111111111111112",
     "created": "2026-12-29T08:49:15Z",
-    "mcap": 25940.13388,
-    "liq": 9406.437,
-    "price": 2.5978024688407827e-05
+    "mcap": 27311.29493,
+    "liq": 9452.0908,
+    "price": 2.6935050902653527e-05
    },
    {
     "pool": "7GuSoRcrL5Td7iZKkyaGCj9hUvACQB3cVEEJYtB8Yb6Y",
