@@ -355,3 +355,7 @@
 2026-12-29T17:07:55-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1&duration=6h: <HTTPError 429: 'Too Many Requests'>
 2026-12-29T17:07:55-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/pools?page=1&sort=h24_tx_count_desc: RuntimeError('gt_budget')
 2026-12-29T17:07:55-05:00 cycle 216 done in 46s: {'discovered': 220, 'evaluated': 0, 'scanned': 11, 'skipped': 11, 'signals': 0, 'buys': 0, 'deferred': 11, 'reasons': {'age_over_60d': 3, 'mcap_under_250k': 10, 'liquidity_under_50k': 10, 'age_under_1d': 6}, 'lists_loaded': 5} gt_calls=7 cash=34.25875411374949 open=1
+2026-12-29T17:12:55-05:00 geckoterminal 429 on https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1&duration=6h; pausing GeckoTerminal until next cycle
+2026-12-29T17:12:55-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1&duration=6h: <HTTPError 429: 'Too Many Requests'>
+2026-12-29T17:12:55-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/pools?page=1&sort=h24_tx_count_desc: RuntimeError('gt_budget')
+2026-12-29T17:12:55-05:00 cycle 217 done in 46s: {'discovered': 223, 'evaluated': 0, 'scanned': 3, 'skipped': 3, 'signals': 0, 'buys': 0, 'deferred': 11, 'reasons': {'age_over_60d': 1, 'mcap_over_20m': 1, 'mcap_under_250k': 2, 'liquidity_under_50k': 2}, 'lists_loaded': 5} gt_calls=7 cash=34.25875411374949 open=1
