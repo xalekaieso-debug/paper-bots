@@ -14,11 +14,11 @@
    "entry_price": 0.00083232,
    "amount_usd": 3.0,
    "qty": 3604.382929642445,
-   "last_price": 0.001226,
+   "last_price": 0.001234,
    "peak_price": 0.001411,
    "trail_armed": true,
-   "last_liq": 104302.06,
-   "last_seen_epoch": 1798588930.4211996,
+   "last_liq": 104614.6,
+   "last_seen_epoch": 1798589230.25962,
    "miss_count": 0,
    "details": {
     "age_d": 8.437108575751385,
@@ -833,6 +833,11 @@
     [
      1798588930,
      0.001226,
+     "c"
+    ],
+    [
+     1798589230,
+     0.001234,
      "c"
     ]
    ]
@@ -2710,7 +2715,10 @@
   "FVVPSei9zhTewfs4zWcq8mjoQBT1MrycFJd7L2hRZT2M": 1798588800,
   "Bk8MnEDbZWeKoQ2YhNeKHyinD7wh7cYxBpQJRt9FLWpd": 1798588800,
   "2G2JK1sh2Mff1x51jZGrbmAkT3ZdkFWh25JQ2TPuHAJG": 1798588800,
-  "8HENqQoaGxJ3G9wgX1dgPB5X6YxpdYFzjK3nfZq2Giym": 1798588800
+  "8HENqQoaGxJ3G9wgX1dgPB5X6YxpdYFzjK3nfZq2Giym": 1798588800,
+  "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn": 1798588800,
+  "937nYYCPzqygDm71FX5XJzepDCnJLca9GSfe5essZK2H": 1798588800,
+  "13FJcPeH65yomQ72xrq9cdwHzbRbBFn8pQLiDynrLPmv": 1798588800
  },
  "coins_seen": {
   "So11111111111111111111111111111111111111112": "2026-12-28T23:25:32-05:00",
@@ -2948,19 +2956,22 @@
   "9ACJivErcKxqSLkdntHpT5WLYbuWGsKqXenpCJ9Gpump": "2026-12-29T18:12:56-05:00",
   "Hfx5frT7yYfnvkK66tPPenL7ngm5jv48jCdR1RJkpump": "2026-12-29T18:32:55-05:00",
   "7bRtEPhED4Xn5MpDxeJyYgoxKoE7kpJLzhXknhwopump": "2026-12-29T18:37:55-05:00",
-  "GGUBQzLJSHoKnWj8bTQFTG5cHKS8EM5DD8GjB1rzpump": "2026-12-29T18:42:55-05:00"
+  "GGUBQzLJSHoKnWj8bTQFTG5cHKS8EM5DD8GjB1rzpump": "2026-12-29T18:42:55-05:00",
+  "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ": "2026-12-29T19:07:56-05:00",
+  "7Y7V1a4m2nWK7BMgbka5B4vR1pDvCK7yva3Hnrqkraze": "2026-12-29T19:07:56-05:00",
+  "Fe9MHvKYuUL7YXPN8TWzgS77vQqcuA8hWtNCb4tEpump": "2026-12-29T19:07:56-05:00"
  },
  "counters": {
-  "cycles": 239,
-  "scanned": 3157,
-  "skipped": 3150,
+  "cycles": 240,
+  "scanned": 3160,
+  "skipped": 3153,
   "skip_reasons": {
    "not_memecoin": 42,
-   "age_over_60d": 1117,
+   "age_over_60d": 1119,
    "mcap_over_20m": 750,
    "age_under_1d": 1140,
-   "mcap_under_250k": 1367,
-   "liquidity_under_50k": 1716,
+   "mcap_under_250k": 1369,
+   "liquidity_under_50k": 1718,
    "no_green_bounce": 56,
    "already_recovered": 9,
    "no_35pct_dip": 3,
@@ -2974,9 +2985,9 @@
   "rugs": 0,
   "wins": 1,
   "signals": 8,
-  "gt_calls": 898
+  "gt_calls": 905
  },
- "last_cycle": "2026-12-29T19:02:56-05:00",
+ "last_cycle": "2026-12-29T19:07:56-05:00",
  "pool_cache": {
   "ts": 1798575442.915471,
   "pools": [
@@ -3546,9 +3557,9 @@
     "base": "DM3xtyV85y7rHGTu8d5fxe27Tfk2cqBKbiEzoKZDXfun",
     "quote": "So11111111111111111111111111111111111111112",
     "created": "2026-12-29T16:01:44Z",
-    "mcap": 230445.253172625,
-    "liq": 212337.566,
-    "price": 0.00023039906993382948
+    "mcap": 230576.871672609,
+    "liq": 213885.2,
+    "price": 0.00023072187134758531
    },
    {
     "pool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
@@ -3839,6 +3850,16 @@
     "mcap": 1377183.44227757,
     "liq": 99598.2667,
     "price": 0.0014839157462852338
+   },
+   {
+    "pool": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+    "name": "QI / SOL",
+    "base": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-10-09T04:48:07Z",
+    "mcap": 480685.6981443,
+    "liq": 80838.6092,
+    "price": 0.0005046099814486203
    },
    {
     "pool": "2AQY8FQfVxeAJAT1fQkPGbBzqEDCjp9iVcgGxvfydvdL",
@@ -4571,6 +4592,16 @@
     "price": 6.914608235307178e-05
    },
    {
+    "pool": "937nYYCPzqygDm71FX5XJzepDCnJLca9GSfe5essZK2H",
+    "name": "Nasduck / SOL",
+    "base": "7Y7V1a4m2nWK7BMgbka5B4vR1pDvCK7yva3Hnrqkraze",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-09-07T00:46:43Z",
+    "mcap": 25190.9395792766,
+    "liq": 16921.4121,
+    "price": 2.6202918915705132e-05
+   },
+   {
     "pool": "BPfvE1jwbLe6BonMopxZ4T9fMqRBMtVibw4AX3LBKTkh",
     "name": "fomo / SOL",
     "base": "CspBkNy2pctxdDpXsvwura2qCnDYXAUzhJkPovas2uyj",
@@ -4989,6 +5020,16 @@
     "mcap": 2537.904411,
     "liq": 2080.1663,
     "price": 2.5379044113173247e-06
+   },
+   {
+    "pool": "13FJcPeH65yomQ72xrq9cdwHzbRbBFn8pQLiDynrLPmv",
+    "name": "Naruto / SOL",
+    "base": "Fe9MHvKYuUL7YXPN8TWzgS77vQqcuA8hWtNCb4tEpump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-11-27T02:50:55Z",
+    "mcap": 2493.2933179696,
+    "liq": 1883.8929,
+    "price": 2.493293317627751e-06
    },
    {
     "pool": "CBwTuQEkWzKgrnBkvYmyhHQ38Ax4dBtaJZ3V4QXkHqMd",
