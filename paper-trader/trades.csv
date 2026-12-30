@@ -1,3 +1,4 @@
 timestamp,event,token_symbol,mint,pair_address,price_usd,amount_usd,qty,pnl_usd,pnl_pct,reason,cash_after,scanned_total,skipped_total
 2026-12-29T19:37:09-05:00,reset,,,,,,,,,new_run strategy=dip_bounce_v2 start_bankroll=40.0,40.0,0,0
 2026-12-29T19:37:54-05:00,scan_cycle,,,,,,,,,"cycle=1 strategy=dip_bounce_v2 discovered=62 evaluated=0 scanned=58 skipped=58 signals=0 buys=0 deferred=4 gt_calls=7 reasons={""age_over_60d"": 23, ""age_under_1d"": 29, ""liquidity_under_50k"": 30, ""mcap_over_20m"": 15, ""mcap_under_250k"": 21, ""not_memecoin"": 1} open=0 open_value=0 secs=45",40.0,58,58
+2026-12-29T19:42:28-05:00,scan_cycle,,,,,,,,,"cycle=2 strategy=dip_bounce_v2 discovered=62 evaluated=4 scanned=4 skipped=4 signals=0 buys=0 deferred=0 gt_calls=4 reasons={""already_recovered"": 1, ""no_green_bounce"": 3} open=0 open_value=0 secs=19",40.0,62,62
