@@ -14,11 +14,11 @@
    "entry_price": 0.000569568,
    "amount_usd": 3.0,
    "qty": 5267.149839878645,
-   "last_price": 0.0004925,
+   "last_price": 0.0004869,
    "peak_price": 0.0006022,
    "trail_armed": false,
-   "last_liq": 47361.0,
-   "last_seen_epoch": 1798656016.5015829,
+   "last_liq": 47084.88,
+   "last_seen_epoch": 1798656316.7124925,
    "miss_count": 0,
    "details": {
     "age_d": 33.371601749454385,
@@ -804,6 +804,11 @@
      1798656016,
      0.0004925,
      "c"
+    ],
+    [
+     1798656316,
+     0.0004869,
+     "c"
     ]
    ]
   },
@@ -817,11 +822,11 @@
    "entry_price": 0.000357612,
    "amount_usd": 3.0,
    "qty": 8388.980235562565,
-   "last_price": 0.0002989,
+   "last_price": 0.0002975,
    "peak_price": 0.0004387,
    "trail_armed": false,
-   "last_liq": 46807.71,
-   "last_seen_epoch": 1798656016.9257903,
+   "last_liq": 46728.26,
+   "last_seen_epoch": 1798656317.1359293,
    "miss_count": 0,
    "details": {
     "age_d": 10.511723503277258,
@@ -1547,6 +1552,11 @@
      1798656016,
      0.0002989,
      "c"
+    ],
+    [
+     1798656317,
+     0.0002975,
+     "c"
     ]
    ]
   },
@@ -1560,11 +1570,11 @@
    "entry_price": 0.00308958,
    "amount_usd": 3.0,
    "qty": 971.0057677742606,
-   "last_price": 0.004207,
+   "last_price": 0.004199,
    "peak_price": 0.00453,
    "trail_armed": true,
-   "last_liq": 177048.02,
-   "last_seen_epoch": 1798656017.3539202,
+   "last_liq": 176925.52,
+   "last_seen_epoch": 1798656317.5584931,
    "miss_count": 0,
    "details": {
     "age_d": 2.617012336342423,
@@ -2045,6 +2055,11 @@
      1798656017,
      0.004207,
      "c"
+    ],
+    [
+     1798656317,
+     0.004199,
+     "c"
     ]
    ]
   }
@@ -2399,7 +2414,11 @@
   "HyMgQzmmG4TwUY59CXMPsdiPFsXbyeQHsrStH2bV5tx9": 1798653600,
   "Gg55SNRFrmtSUYfbMASHqwJkB33ZQeJEGqkFpFn99vuj": 1798653600,
   "G9tPNSWX72tBeDZBrjsEYCxaxLw3RWPgzkiwvyKy7L7J": 1798653600,
-  "5Frm1QuGTHiakMQBogyBvWppQM7WpTChW1J4LCX1f7M7": 1798653600
+  "5Frm1QuGTHiakMQBogyBvWppQM7WpTChW1J4LCX1f7M7": 1798653600,
+  "4AZRPNEfCJ7iw28rJu5aUyeQhYcvdcNm8cswyL51AY9i": 1798653600,
+  "FCiJLAZd28MNbSFTCqkBR1iFWcngutemqePio8wqFE44": 1798653600,
+  "CUN2rU8bT5LDAf869kbNtA7RVEcUS9aeRdBv1sdzMCJu": 1798653600,
+  "7UeGVqqMThQngoJZmELr5XQVmapvoCbZ6CSvvNKvpbJN": 1798653600
  },
  "coins_seen": {
   "So11111111111111111111111111111111111111112": "2026-12-29T19:37:54-05:00",
@@ -2637,19 +2656,23 @@
   "DrC3PH4es5G8yDqyMeds9VV6x7qnvfZaZVEYSDp6pump": "2026-12-30T13:06:55-05:00",
   "8PJDG7JRrp71FBQbkTujunnZN7Df2jBdNKn6AKmNpump": "2026-12-30T13:26:24-05:00",
   "8Qx6SJVkjyf7nn9CMdXPD1vDXsnYhZsQ2XffPQesZWTP": "2026-12-30T13:26:24-05:00",
-  "iHVa5GSgGKG3YxvsPLXdi99ZPxf9Ya4u5yqKWCvpump": "2026-12-30T13:26:24-05:00"
+  "iHVa5GSgGKG3YxvsPLXdi99ZPxf9Ya4u5yqKWCvpump": "2026-12-30T13:26:24-05:00",
+  "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump": "2026-12-30T13:46:24-05:00",
+  "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ": "2026-12-30T13:46:24-05:00",
+  "GJAoPKj6GzP5EWFMgz4Qx1iJpCQjPS6ZE646DNdgpump": "2026-12-30T13:46:24-05:00",
+  "Gvn2a7EpKKXCxwAsSCvK9ZMbRaAnHxj7TsBbhVxGpump": "2026-12-30T13:46:24-05:00"
  },
  "counters": {
-  "cycles": 220,
-  "scanned": 3170,
-  "skipped": 3161,
+  "cycles": 221,
+  "scanned": 3174,
+  "skipped": 3165,
   "skip_reasons": {
    "not_memecoin": 31,
-   "age_over_60d": 892,
+   "age_over_60d": 894,
    "mcap_over_20m": 532,
-   "age_under_1d": 1272,
-   "mcap_under_250k": 1567,
-   "liquidity_under_50k": 1885,
+   "age_under_1d": 1274,
+   "mcap_under_250k": 1569,
+   "liquidity_under_50k": 1887,
    "no_green_bounce": 73,
    "already_recovered": 2,
    "under_24_hourly_candles": 20,
@@ -2665,11 +2688,11 @@
   "rugs": 0,
   "wins": 0,
   "signals": 16,
-  "gt_calls": 701
+  "gt_calls": 710
  },
- "last_cycle": "2026-12-30T13:40:17-05:00",
+ "last_cycle": "2026-12-30T13:46:24-05:00",
  "pool_cache": {
-  "ts": 1798655184.735789,
+  "ts": 1798656384.2150393,
   "pools": [
    {
     "pool": "F3DmuJ13rbdtiEgPS3rbJDbbgPaV5vzs8FxFh4EprHDT",
@@ -2688,7 +2711,7 @@
     "quote": "So11111111111111111111111111111111111111112",
     "created": "2026-12-25T06:08:54Z",
     "mcap": 4861.299170764,
-    "liq": 64249186.0587,
+    "liq": 64969482.5846,
     "price": 4.861340516936025e-06
    },
    {
@@ -2827,9 +2850,9 @@
     "base": "MBcHpJ6HUkgVfWeJgUiryMBzgHLv2rEsqmMvA7qpump",
     "quote": "So11111111111111111111111111111111111111112",
     "created": "2026-12-28T18:51:05Z",
-    "mcap": 1226422739.82257,
-    "liq": 2266298.0009,
-    "price": 1.2286809234342255
+    "mcap": 1237031841.30749,
+    "liq": 2274069.7853,
+    "price": 1.2444752633720164
    },
    {
     "pool": "4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
@@ -2950,6 +2973,16 @@
     "mcap": 16847160.7641399,
     "liq": 686018.3688,
     "price": 0.01686901502064583
+   },
+   {
+    "pool": "4AZRPNEfCJ7iw28rJu5aUyeQhYcvdcNm8cswyL51AY9i",
+    "name": "Pnut / SOL",
+    "base": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2024-10-31T15:06:47Z",
+    "mcap": 1716502.75445534,
+    "liq": 482829.8057,
+    "price": 0.0017081417804549791
    },
    {
     "pool": "Cb7ZRgPLhji3Th7htXyKEqbXvNjPpeTvckXuWakBUhXu",
@@ -3132,6 +3165,16 @@
     "price": 0.00015967745824780434
    },
    {
+    "pool": "6XMA2zG2kR7Epk5hVzXh4kj3r29tNvZWzfUbkUDPNYSz",
+    "name": "QUANT / SOL",
+    "base": "A7CppCRScyMGi67ee5aiE6txkZcRobidG1sqFh9wHXEw",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-12-30T13:52:27Z",
+    "mcap": 342944.1074,
+    "liq": 189006.9962,
+    "price": 0.0003409310860381224
+   },
+   {
     "pool": "AuUtQZ73h6fii7gGUbgxeosmgsyfobTMNpiBV7wGhe2h",
     "name": "XIAOMEI / SOL",
     "base": "DDhj8FnHgLDcS38xDCLV71PMGbfZJHEp7ucgDZxRt6MH",
@@ -3160,16 +3203,6 @@
     "mcap": 4414675.91815977,
     "liq": 184449.2355,
     "price": 0.004514886507743048
-   },
-   {
-    "pool": "6XMA2zG2kR7Epk5hVzXh4kj3r29tNvZWzfUbkUDPNYSz",
-    "name": "QUANT / SOL",
-    "base": "A7CppCRScyMGi67ee5aiE6txkZcRobidG1sqFh9wHXEw",
-    "quote": "So11111111111111111111111111111111111111112",
-    "created": "2026-12-30T13:52:27Z",
-    "mcap": 319157.8234,
-    "liq": 180487.4372,
-    "price": 0.0003191803514277843
    },
    {
     "pool": "DA4pM4xSDY4M9V4CgAKKBVH1pw1yscTQQa5nEkGHuKpt",
@@ -3380,6 +3413,16 @@
     "mcap": 1168334.8987455,
     "liq": 83825.3921,
     "price": 0.0011986975598040665
+   },
+   {
+    "pool": "FCiJLAZd28MNbSFTCqkBR1iFWcngutemqePio8wqFE44",
+    "name": "FRONTIER / SOL",
+    "base": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-10-15T18:26:00Z",
+    "mcap": 400250.429548316,
+    "liq": 80663.6974,
+    "price": 0.8988930114845556
    },
    {
     "pool": "2y6PCqa4fEp3jLiFdan9jVMw7LSK8F3gwsTfy8p7traE",
@@ -3760,6 +3803,16 @@
     "mcap": 468784.8642,
     "liq": 43154.0753,
     "price": 0.00046869846960820945
+   },
+   {
+    "pool": "CUN2rU8bT5LDAf869kbNtA7RVEcUS9aeRdBv1sdzMCJu",
+    "name": "XPAY / SOL",
+    "base": "GJAoPKj6GzP5EWFMgz4Qx1iJpCQjPS6ZE646DNdgpump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-12-30T12:54:28Z",
+    "mcap": 44078.6272791311,
+    "liq": 42649.5016,
+    "price": 4.577839563273887e-05
    },
    {
     "pool": "GT1cci1w3HEAFriVJEQcDdaS4hckc5VZcBKZAtqkCdfp",
@@ -4280,6 +4333,16 @@
     "mcap": 36462.0931184688,
     "liq": 12929.5698,
     "price": 3.806925916484665e-05
+   },
+   {
+    "pool": "7UeGVqqMThQngoJZmELr5XQVmapvoCbZ6CSvvNKvpbJN",
+    "name": "PROMPT / SOL",
+    "base": "Gvn2a7EpKKXCxwAsSCvK9ZMbRaAnHxj7TsBbhVxGpump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2026-12-30T18:02:18Z",
+    "mcap": 39546.6509385288,
+    "liq": 12567.6846,
+    "price": 4.2004300468357416e-05
    },
    {
     "pool": "XjZwacyJZsNqLNV73skS5tTBxb5bq4pYKEf5g3T3UwZ",
