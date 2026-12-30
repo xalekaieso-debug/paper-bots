@@ -2,7 +2,7 @@
  "strategy": "dip_bounce_v2",
  "start_time": "2026-12-29T19:37:09-05:00",
  "start_bankroll": 40.0,
- "cash": 31.0,
+ "cash": 33.34721420643729,
  "open_positions": [
   {
    "mint": "Bwwc9n2mPn1k5rGv6UjAudiPPYmQpSzYevddjdmHpump",
@@ -18,7 +18,7 @@
    "peak_price": 0.0005815,
    "trail_armed": false,
    "last_liq": 51885.26,
-   "last_seen_epoch": 1798621484.8521967,
+   "last_seen_epoch": 1798621785.2039533,
    "miss_count": 0,
    "details": {
     "age_d": 33.371601749454385,
@@ -224,6 +224,11 @@
      1798621484,
      0.0005728,
      "c"
+    ],
+    [
+     1798621785,
+     0.0005728,
+     "c"
     ]
    ]
   },
@@ -237,11 +242,11 @@
    "entry_price": 0.000357612,
    "amount_usd": 3.0,
    "qty": 8388.980235562565,
-   "last_price": 0.0003967,
+   "last_price": 0.0003956,
    "peak_price": 0.0004387,
    "trail_armed": false,
-   "last_liq": 54789.43,
-   "last_seen_epoch": 1798621485.3917327,
+   "last_liq": 54689.95,
+   "last_seen_epoch": 1798621785.7473435,
    "miss_count": 0,
    "details": {
     "age_d": 10.511723503277258,
@@ -387,9 +392,16 @@
      1798621485,
      0.0003967,
      "c"
+    ],
+    [
+     1798621785,
+     0.0003956,
+     "c"
     ]
    ]
-  },
+  }
+ ],
+ "closed_trades": [
   {
    "mint": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
    "symbol": "SOLC",
@@ -400,11 +412,11 @@
    "entry_price": 0.0013515,
    "amount_usd": 3.0,
    "qty": 2219.7558268590456,
-   "last_price": 0.001123,
+   "last_price": 0.001079,
    "peak_price": 0.001325,
    "trail_armed": false,
-   "last_liq": 101233.08,
-   "last_seen_epoch": 1798621485.9344885,
+   "last_liq": 99091.31,
+   "last_seen_epoch": 1798621786.2323923,
    "miss_count": 0,
    "details": {
     "age_d": 9.32035640851767,
@@ -480,12 +492,25 @@
      1798621485,
      0.001123,
      "c"
+    ],
+    [
+     1798621786,
+     0.001079,
+     "c"
     ]
-   ]
+   ],
+   "sell_time": "2026-12-30T04:09:46-05:00",
+   "exit_price": 0.001079,
+   "proceeds_usd": 2.347214206437292,
+   "pnl_usd": -0.6527857935627082,
+   "pnl_pct": -21.75952645209027,
+   "exit_reason": "stop_loss_20pct",
+   "rug": false
   }
  ],
- "closed_trades": [],
- "rebuy_cooldowns": {},
+ "rebuy_cooldowns": {
+  "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1798621786.2324722
+ },
  "evals": {
   "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": 1798621200,
   "2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C": 1798621200,
@@ -547,7 +572,7 @@
   "Rd3cUubAvp1V43QhGGsqunFbpSDnBU8a7iykyVM5CDN": 1798621200,
   "3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC": 1798621200,
   "3MuAdn4XziMwHBuj3eheBrZPuKUpAmPF14SK1zwzDJoJ": 1798621200,
-  "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo": 1798617600,
+  "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo": 1798621200,
   "8HENqQoaGxJ3G9wgX1dgPB5X6YxpdYFzjK3nfZq2Giym": 1798621200,
   "3Q2xQH7EGuqLjeQAFghkF6g5CkLD6aPCp9MpqYpup5iT": 1798621200,
   "5ByL7MZoLABYnwMPZKPKjf4MGkZ7FeBzrAnos19Pre2z": 1798621200,
@@ -601,7 +626,7 @@
   "HG4MRVR2xgibsyinyGGRaXBP1mu2Xxzg8dzqNZMYAELT": 1798621200,
   "EK9Vc6NavpsK7mSLBwfWWdbDPyipowhSCQLNojXiRygz": 1798621200,
   "E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU": 1798621200,
-  "AzdiJFMVeWCRNqTStPcLHfX4EZqJPYMXLqKMaDzbAzAg": 1798617600,
+  "AzdiJFMVeWCRNqTStPcLHfX4EZqJPYMXLqKMaDzbAzAg": 1798621200,
   "G7nR24eLFiW1WkTwHbyCYwfnWVyjkfFMMonrrgCzWstG": 1798621200,
   "2UPJt5MpwRfLQRACLk1yCPwfJZYpzQr3s1F3vE4DtXsC": 1798621200,
   "AiFMhg7V2VBpWm5GgSv5PKgEYjHzqnydw9PnRuBiaAvC": 1798621200,
@@ -640,7 +665,7 @@
   "7z5oYmr8PW447Y6XWHVzbz7zR1fT2X2eLXPzaaHa1JkV": 1798621200,
   "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw": 1798621200,
   "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT": 1798621200,
-  "uQSejNKHSTUSxKz3a33G9ZT5F3YFN4HaUG1aYZMkFye": 1798617600,
+  "uQSejNKHSTUSxKz3a33G9ZT5F3YFN4HaUG1aYZMkFye": 1798621200,
   "GTL872VUMrWnC34AsQLzctih8Co2FcwD9zpkzY2Y1LQc": 1798621200,
   "AiGRqBm8zaM3ZKrEdDCg3bsTZYoh2YBvx71hzUSz5AXA": 1798621200,
   "6wXTJaLNN3GCUJajJ9Vj2te51zsNgPVXV37EbFGRAjLz": 1798621200,
@@ -655,7 +680,8 @@
   "A2XSQKe59JabNaGqySqzEqUTmCmY8H4zSCyBY56Auzi5": 1798621200,
   "4eDZD6sQFpEwtJ26hrzGsgc7ARno8QhACPsXJHqjwaWr": 1798621200,
   "BFFByqgpYXaVicek1y4aZDG6DfsnUcxcq5AWGLD14zKW": 1798621200,
-  "9dp6pBoppCUeLMqBJzj112GbnvGYNCTEKdje3TyhyP9": 1798621200
+  "9dp6pBoppCUeLMqBJzj112GbnvGYNCTEKdje3TyhyP9": 1798621200,
+  "GgwjQaHvx1JCctqPBgxfnYLHqc5SvEQs1rgY2gqtXb2A": 1798621200
  },
  "coins_seen": {
   "So11111111111111111111111111111111111111112": "2026-12-29T19:37:54-05:00",
@@ -829,9 +855,9 @@
   "54XPNsstD7vv8TozX6cJQAnZMNyo36GpJy382ngapump": "2026-12-30T04:06:36-05:00"
  },
  "counters": {
-  "cycles": 104,
-  "scanned": 1318,
-  "skipped": 1313,
+  "cycles": 105,
+  "scanned": 1322,
+  "skipped": 1317,
   "skip_reasons": {
    "not_memecoin": 13,
    "age_over_60d": 395,
@@ -839,23 +865,23 @@
    "age_under_1d": 548,
    "mcap_under_250k": 613,
    "liquidity_under_50k": 779,
-   "no_green_bounce": 43,
+   "no_green_bounce": 45,
    "already_recovered": 2,
    "under_24_hourly_candles": 8,
    "no_live_price": 1,
    "already_recovered_live": 1,
-   "no_35pct_dip": 5,
+   "no_35pct_dip": 7,
    "lp_not_locked": 1
   },
   "passed_not_bought": 2,
   "buys": 3,
-  "sells": 0,
+  "sells": 1,
   "rugs": 0,
   "wins": 0,
   "signals": 8,
-  "gt_calls": 370
+  "gt_calls": 374
  },
- "last_cycle": "2026-12-30T04:06:36-05:00",
+ "last_cycle": "2026-12-30T04:10:05-05:00",
  "pool_cache": {
   "ts": 1798621522.8390794,
   "pools": [
