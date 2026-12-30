@@ -2,7 +2,7 @@
 """FAKE-money paper trader for Solana memecoins. Public read-only APIs only.
 No wallets, no keys, no signing, no real trades.
 
-Strategy "dip_bounce_v1" (Nate approved 2026-12-28): surviving-coin dip-bounce.
+Strategy "dip_bounce_v2" (Nate approved 2026-12-28; 24h rebuy cooldown approved 2026-12-29): surviving-coin dip-bounce.
   Coins:  Solana memecoin pools 1-60 days old, market cap 250k-20M USD, liquidity >= 50k USD,
           found on GeckoTerminal's free trending + top-volume pool lists. Scam checks kept
           (RugCheck danger/rugged, mint/freeze authority, LP not locked, top-10 holders).
@@ -15,6 +15,7 @@ Strategy "dip_bounce_v1" (Nate approved 2026-12-28): surviving-coin dip-bounce.
           30% from its peak. Sell after 7 days regardless. Fake sell at price - 2%.
           Liquidity vanishing or price data stopping = total loss (rug).
   Size:   3 USD fake per trade, at most 3 open; no buy when cash is under 3 USD.
+  Rebuy:  after any sell (including a rug), do not buy the same mint again for 24 hours.
 On the first cycle of this strategy the previous run is archived to archive/run-<ET stamp>/
 and the bankroll resets to a fresh 40 USD once (marker: state["strategy"]).
 """
@@ -30,7 +31,8 @@ PID = os.path.join(BASE, "trader.pid")
 ARCHIVE = os.path.join(BASE, "archive")
 ET = ZoneInfo("America/Detroit")
 
-STRATEGY = "dip_bounce_v1"
+STRATEGY = "dip_bounce_v2"
+REBUY_COOLDOWN_S = 24 * 3600   # seconds after any sell before the same mint can be bought again
 START_BANKROLL = 40.0
 MAX_TRADE = 3.0           # 3 USD fake per trade
 MAX_OPEN = 3
@@ -161,6 +163,7 @@ def new_state():
         "cash": START_BANKROLL,
         "open_positions": [],
         "closed_trades": [],
+        "rebuy_cooldowns": {}, # mint -> unix time of its last sell
         "evals": {},           # pool -> hour bucket (unix) of the last completed evaluation
         "coins_seen": {},      # mint -> first time seen in discovery
         "counters": {"cycles": 0, "scanned": 0, "skipped": 0, "skip_reasons": {},
@@ -254,7 +257,7 @@ def start_strategy_run():
             note = f" previous files archived to paper-trader/{rel}"
     s = new_state()
     save_state(s)
-    log(f"NEW RUN strategy={STRATEGY} fresh bankroll {START_BANKROLL:.2f} USD (Nate approved 2026-12-28).{note} moved={moved}")
+    log(f"NEW RUN strategy={STRATEGY} fresh bankroll {START_BANKROLL:.2f} USD (Nate approved 2026-12-29).{note} moved={moved}")
     csv_row(event="reset", reason=f"new_run strategy={STRATEGY} start_bankroll={START_BANKROLL}", cash_after=s["cash"],
             scanned_total=0, skipped_total=0)
     return s
@@ -451,6 +454,16 @@ def scam_check(mint, pair_addr):
     return reasons, det
 
 # ---------------- trading ----------------
+def prune_rebuy_cooldowns(s):
+    cd = s.setdefault("rebuy_cooldowns", {})
+    t = time.time()
+    for mint in [m for m, sold_at in cd.items() if t - float(sold_at) >= REBUY_COOLDOWN_S]:
+        del cd[mint]
+
+def sold_recently(s, mint):
+    cd = s.get("rebuy_cooldowns") or {}
+    return mint in cd and time.time() - float(cd[mint]) < REBUY_COOLDOWN_S
+
 def buy(s, mint, det):
     if s["cash"] < MAX_TRADE:
         return False
@@ -486,6 +499,7 @@ def close(s, pos, proceeds, exit_price, reason, rug=False):
     rec.update(sell_time=now_iso(), exit_price=exit_price, proceeds_usd=proceeds,
                pnl_usd=pnl, pnl_pct=pnl_pct, exit_reason=reason, rug=rug)
     s["closed_trades"].append(rec)
+    s.setdefault("rebuy_cooldowns", {})[pos["mint"]] = time.time()
     s["counters"]["sells"] += 1
     if rug: s["counters"]["rugs"] += 1
     if pnl > 0: s["counters"]["wins"] += 1
@@ -567,12 +581,25 @@ def scan(s, t_start):
     evals = s["evals"]
     for k in [k for k, v in evals.items() if v < hour - 3 * 3600]:
         evals.pop(k, None)
+    cooldown_skips = s.setdefault("rebuy_cooldown_skips", {})
+    for pool in list(cooldown_skips):
+        if not sold_recently(s, cooldown_skips[pool]) or evals.get(pool) != hour:
+            # An expired cooldown frees this hour's candle for a normal check.
+            if not sold_recently(s, cooldown_skips[pool]) and evals.get(pool) == hour:
+                evals.pop(pool, None)
+            del cooldown_skips[pool]
     for p in pools:
         s["coins_seen"].setdefault(p["base"], now_iso())
         if evals.get(p["pool"]) == hour:
             continue                      # already checked against this hour's candle
         if any(o["mint"] == p["base"] for o in s["open_positions"]):
             evals[p["pool"]] = hour
+            continue
+        if sold_recently(s, p["base"]):
+            c["scanned"] += 1; cyc["scanned"] += 1; c["skipped"] += 1; cyc["skipped"] += 1
+            bump(s, cyc, "sold_recently_24h")
+            evals[p["pool"]] = hour
+            cooldown_skips[p["pool"]] = p["base"]
             continue
         reasons = prefilter(p, time.time())
         if reasons:
@@ -622,6 +649,12 @@ def scan(s, t_start):
                     scanned_total=c["scanned"], skipped_total=c["skipped"])
             log(f"SIGNAL SKIPPED {det.get('symbol')} {p['base']} reasons={reasons} det={det}")
             continue
+        if sold_recently(s, p["base"]):
+            c["skipped"] += 1; cyc["skipped"] += 1
+            bump(s, cyc, "sold_recently_24h")
+            cooldown_skips[p["pool"]] = p["base"]
+            save_state(s)
+            continue
         if len(s["open_positions"]) >= MAX_OPEN: res = "passed_max_open_positions"
         elif cyc["buys"] >= MAX_BUYS_PER_CYCLE: res = "passed_cycle_buy_cap"
         elif s["cash"] < MAX_TRADE: res = "passed_cash_under_3"
@@ -638,6 +671,7 @@ def scan(s, t_start):
 def cycle(s):
     t0 = time.time()
     _gt.update(calls=0, blocked=False)
+    prune_rebuy_cooldowns(s)
     s["counters"]["cycles"] += 1
     try:
         check_positions(s)
@@ -648,6 +682,7 @@ def cycle(s):
         cyc = scan(s, t0)
     except Exception:
         log("scan crashed: " + traceback.format_exc().replace("\n", " | "))
+    prune_rebuy_cooldowns(s)
     s["counters"]["gt_calls"] += _gt["calls"]
     s["last_cycle"] = now_iso()
     held = sum(p["qty"] * (fnum(p.get("last_price")) or 0) for p in s["open_positions"])

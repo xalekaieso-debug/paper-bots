@@ -194,4 +194,18 @@ NOTE FOR paper tuner: do not tune, roll back or reset paper-trader during this 1
 
 - 11:30 PM ET follow-up (same test, no reset): the first live cycle got a GeckoTerminal 429 (GitHub runners share IPs), so GeckoTerminal calls are now spaced 6 s apart (max 14 per cycle), a 429 waits 15 s and retries once, and the pool lists refresh every 15 minutes (cached in state.json) instead of every cycle.
 
+## 2026-12-29 7:33 PM ET: Nate's own change (not paper tuner): paper-trader 24-hour rebuy cooldown (dip_bounce_v2)
+
+Nate approved this change ("yes") on 2026-12-29. Reason: on 2026-12-29 the bot sold MEOWZILLA at 2:05:19 AM ET on a
+trailing stop, bought the same coin again one second later at 2:05:20 AM ET, and lost $1.28 on that second buy 5 minutes later.
+- After any sell (including a rug), the same coin, identified by its mint address rather than its symbol, cannot be bought
+  again for 24 hours. Skipped coins are counted in skip_reasons as sold_recently_24h.
+- Cooldowns are saved in state.json across cycles, and entries are removed when 24 hours have passed.
+- All other dip_bounce_v1 rules are unchanged.
+- Backup of the previous script: paper-trader/archive/rules-2026-12-29-1933/trader.py.
+- Archive + reset (standing rule): the first live cycle of the new script moves the then-current state.json, trades.csv and
+  trader.log to paper-trader/archive/run-<YYYY-MM-DD-HHMM ET>/ and starts a fresh $40.00 run, exactly once
+  (state.json "strategy": "dip_bounce_v2"). paper-portfolio is unchanged.
+NOTE FOR paper tuner: keep paper-trader paused; do not tune, roll back or reset it during this test unless Nate asks.
+
 AUTO_TUNER_PAUSE: paper-trader
