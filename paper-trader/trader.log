@@ -885,3 +885,7 @@
 2026-12-31T12:55:57-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/pools?page=1&sort=h24_tx_count_desc: RuntimeError('gt_budget')
 2026-12-31T12:55:57-05:00 cycle 471 done in 46s: {'discovered': 386, 'evaluated': 0, 'scanned': 0, 'skipped': 0, 'signals': 0, 'buys': 0, 'deferred': 13, 'reasons': {}, 'lists_loaded': 5} gt_calls=7 cash=31.90645563375551 open=1
 2026-12-31T13:00:12-05:00 cycle 472 done in 0s: {'discovered': 0, 'evaluated': 0, 'scanned': 0, 'skipped': 0, 'signals': 0, 'buys': 0, 'deferred': 0, 'reasons': {'waiting_for_hour_candle': 1}} gt_calls=0 cash=31.90645563375551 open=1
+2026-12-31T13:05:57-05:00 geckoterminal 429 on https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1&duration=6h; pausing GeckoTerminal until next cycle
+2026-12-31T13:05:57-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1&duration=6h: <HTTPError 429: 'Too Many Requests'>
+2026-12-31T13:05:57-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/pools?page=1&sort=h24_tx_count_desc: RuntimeError('gt_budget')
+2026-12-31T13:05:57-05:00 cycle 473 done in 46s: {'discovered': 392, 'evaluated': 0, 'scanned': 368, 'skipped': 368, 'signals': 0, 'buys': 0, 'deferred': 23, 'reasons': {'mcap_over_20m': 58, 'mcap_under_250k': 213, 'not_memecoin': 2, 'age_over_60d': 108, 'age_under_1d': 76, 'sold_recently_24h': 7, 'liquidity_under_50k': 237}, 'lists_loaded': 5} gt_calls=7 cash=31.90645563375551 open=1
