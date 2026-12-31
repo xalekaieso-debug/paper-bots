@@ -586,3 +586,4 @@
 2026-12-31T00:09:11-05:00 geckoterminal 429 on https://api.geckoterminal.com/api/v2/networks/solana/pools/9dp6pBoppCUeLMqBJzj112GbnvGYNCTEKdje3TyhyP9/ohlcv/hour?aggregate=1&limit=100&currency=usd; pausing GeckoTerminal until next cycle
 2026-12-31T00:09:11-05:00 candles error MAX / SOL 9dp6pBoppCUeLMqBJzj112GbnvGYNCTEKdje3TyhyP9: <HTTPError 429: 'Too Many Requests'>
 2026-12-31T00:09:11-05:00 cycle 316 done in 98s: {'discovered': 313, 'evaluated': 4, 'scanned': 5, 'skipped': 5, 'signals': 0, 'buys': 0, 'deferred': 2, 'reasons': {'age_over_60d': 1, 'mcap_over_20m': 1, 'no_35pct_dip': 2, 'no_candle_last_hour': 2}, 'lists_loaded': 7} gt_calls=14 cash=32.52873922034904 open=2
+2026-12-31T00:12:40-05:00 cycle 317 done in 8s: {'discovered': 313, 'evaluated': 2, 'scanned': 2, 'skipped': 2, 'signals': 0, 'buys': 0, 'deferred': 0, 'reasons': {'under_24_hourly_candles': 1, 'no_candle_last_hour': 1}, 'lists_loaded': -1} gt_calls=2 cash=32.52873922034904 open=2
