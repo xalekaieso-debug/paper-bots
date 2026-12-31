@@ -548,3 +548,6 @@
 2026-12-30T22:26:55-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1&duration=6h: <HTTPError 429: 'Too Many Requests'>
 2026-12-30T22:26:55-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/pools?page=1&sort=h24_tx_count_desc: RuntimeError('gt_budget')
 2026-12-30T22:26:55-05:00 cycle 295 done in 46s: {'discovered': 307, 'evaluated': 0, 'scanned': 0, 'skipped': 0, 'signals': 0, 'buys': 0, 'deferred': 16, 'reasons': {}, 'lists_loaded': 5} gt_calls=7 cash=35.52873922034904 open=1
+2026-12-30T22:29:12-05:00 geckoterminal 429 on https://api.geckoterminal.com/api/v2/networks/solana/pools/Rd3cUubAvp1V43QhGGsqunFbpSDnBU8a7iykyVM5CDN/ohlcv/hour?aggregate=1&limit=100&currency=usd; pausing GeckoTerminal until next cycle
+2026-12-30T22:29:12-05:00 candles error 2027 / SOL Rd3cUubAvp1V43QhGGsqunFbpSDnBU8a7iykyVM5CDN: <HTTPError 429: 'Too Many Requests'>
+2026-12-30T22:29:12-05:00 cycle 296 done in 98s: {'discovered': 308, 'evaluated': 4, 'scanned': 6, 'skipped': 6, 'signals': 0, 'buys': 0, 'deferred': 12, 'reasons': {'age_under_1d': 2, 'mcap_over_20m': 1, 'under_24_hourly_candles': 2, 'no_35pct_dip': 1, 'no_green_bounce': 1, 'mcap_under_250k': 1, 'liquidity_under_50k': 1}, 'lists_loaded': 7} gt_calls=14 cash=35.52873922034904 open=1
