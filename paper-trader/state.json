@@ -2,7 +2,7 @@
  "strategy": "dip_bounce_v2",
  "start_time": "2026-12-29T19:37:09-05:00",
  "start_bankroll": 40.0,
- "cash": 31.90645563375551,
+ "cash": 28.90645563375551,
  "open_positions": [
   {
    "mint": "aNUgcuMZmyA8vYJoshBn1vtRA8XqJb1zxoH4SMHpump",
@@ -14,11 +14,11 @@
    "entry_price": 0.00731748,
    "amount_usd": 3.0,
    "qty": 409.9772052673871,
-   "last_price": 0.008876,
-   "peak_price": 0.008876,
+   "last_price": 0.008926,
+   "peak_price": 0.008926,
    "trail_armed": false,
-   "last_liq": 194589.82,
-   "last_seen_epoch": 1798749379.2253976,
+   "last_liq": 195274.65,
+   "last_seen_epoch": 1798749678.737081,
    "miss_count": 0,
    "details": {
     "age_d": 1.2824040981685674,
@@ -439,6 +439,49 @@
      1798749379,
      0.008876,
      "c"
+    ],
+    [
+     1798749678,
+     0.008926,
+     "c"
+    ]
+   ]
+  },
+  {
+   "mint": "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR",
+   "symbol": "OBLIT",
+   "pair": "CMsaLDspUGLJnVS8fCe3b5dYAv66xodSNhJFWR9n2UKa",
+   "buy_time": "2026-12-31T15:41:20-05:00",
+   "buy_epoch": 1798749680.7597275,
+   "market_price_at_buy": 0.0005735,
+   "entry_price": 0.00058497,
+   "amount_usd": 3.0,
+   "qty": 5128.468126570594,
+   "last_price": 0.0005735,
+   "peak_price": 0.0005735,
+   "trail_armed": false,
+   "last_liq": 64867.08,
+   "last_seen_epoch": 1798749680.7597275,
+   "miss_count": 0,
+   "details": {
+    "age_d": 9.92096625784205,
+    "mcap": 606786.19551854,
+    "liq": 64867.08,
+    "high_72h": 0.0007773581310514963,
+    "low_12h": 0.0004672955410575323,
+    "dip_pct": 39.88671084903386,
+    "signal_close": 0.0006612993299537532,
+    "prev_high": 0.0006026050540964213,
+    "signal_candle": 1798743600,
+    "top10_ex_pools": 25.91835697123151,
+    "lp_locked_pct": 100.0,
+    "market_type": "pump_fun_amm"
+   },
+   "price_history": [
+    [
+     1798749680,
+     0.0005735,
+     "b"
     ]
    ]
   }
@@ -5447,7 +5490,16 @@
   "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo": 1798747200,
   "7hGxjx98f8JfTsDXdEPxWgJBSHbYvwYmRmEjhCvaxmoT": 1798747200,
   "DVQuMJ4m3wk5rRnWAoSG8TUsVG3BPZUTFhmraMkKySZS": 1798747200,
-  "8XaK2NrSqHPvKPEAGb8emmzZn9iRQ2QPcxDcqT8picfW": 1798747200
+  "8XaK2NrSqHPvKPEAGb8emmzZn9iRQ2QPcxDcqT8picfW": 1798747200,
+  "CMsaLDspUGLJnVS8fCe3b5dYAv66xodSNhJFWR9n2UKa": 1798747200,
+  "FnHWfV49ywCtGCDTyf34AVN8BiXxcgXUKqLctkrkP1gQ": 1798747200,
+  "2UPJt5MpwRfLQRACLk1yCPwfJZYpzQr3s1F3vE4DtXsC": 1798747200,
+  "DWWGLXadcrAQ819QXN3DpY8xc3wwjFqM9hdAMo3Qvf4p": 1798747200,
+  "9S6L21Ft1QrUqYvdURYwFTajxQeCTvg3Y5QHfFBza13G": 1798747200,
+  "BFbCEFmwkbJEwqM5aYCEpZFwX9kdtJ4zaGfsZ3jr9DnH": 1798747200,
+  "GgwjQaHvx1JCctqPBgxfnYLHqc5SvEQs1rgY2gqtXb2A": 1798747200,
+  "9dp6pBoppCUeLMqBJzj112GbnvGYNCTEKdje3TyhyP9": 1798747200,
+  "G9sHS1uvujR2vHWG16NHARpmv1hsXmCF9F2JN2ZDBGDE": 1798747200
  },
  "coins_seen": {
   "So11111111111111111111111111111111111111112": "2026-12-29T19:37:54-05:00",
@@ -5864,9 +5916,9 @@
   "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": "2026-12-31T15:20:57-05:00"
  },
  "counters": {
-  "cycles": 504,
-  "scanned": 11351,
-  "skipped": 11333,
+  "cycles": 505,
+  "scanned": 11360,
+  "skipped": 11341,
   "skip_reasons": {
    "not_memecoin": 81,
    "age_over_60d": 3212,
@@ -5874,25 +5926,25 @@
    "age_under_1d": 3393,
    "mcap_under_250k": 6096,
    "liquidity_under_50k": 6952,
-   "no_green_bounce": 150,
+   "no_green_bounce": 154,
    "already_recovered": 6,
-   "under_24_hourly_candles": 75,
+   "under_24_hourly_candles": 76,
    "no_live_price": 3,
    "already_recovered_live": 1,
-   "no_35pct_dip": 110,
+   "no_35pct_dip": 111,
    "lp_not_locked": 6,
    "sold_recently_24h": 110,
-   "no_candle_last_hour": 29
+   "no_candle_last_hour": 31
   },
   "passed_not_bought": 9,
-  "buys": 9,
+  "buys": 10,
   "sells": 8,
   "rugs": 0,
   "wins": 0,
-  "signals": 44,
-  "gt_calls": 2198
+  "signals": 45,
+  "gt_calls": 2209
  },
- "last_cycle": "2026-12-31T15:38:07-05:00",
+ "last_cycle": "2026-12-31T15:42:39-05:00",
  "pool_cache": {
   "ts": 1798749145.6537206,
   "pools": [
