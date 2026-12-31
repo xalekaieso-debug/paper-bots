@@ -2,7 +2,7 @@
  "strategy": "dip_bounce_v2",
  "start_time": "2026-12-29T19:37:09-05:00",
  "start_bankroll": 40.0,
- "cash": 28.142411933614422,
+ "cash": 30.480599221587283,
  "open_positions": [
   {
    "mint": "Bwwc9n2mPn1k5rGv6UjAudiPPYmQpSzYevddjdmHpump",
@@ -18,7 +18,7 @@
    "peak_price": 0.0006022,
    "trail_armed": false,
    "last_liq": 49318.13,
-   "last_seen_epoch": 1798725286.8760335,
+   "last_seen_epoch": 1798725586.9334068,
    "miss_count": 0,
    "details": {
     "age_d": 33.371601749454385,
@@ -1814,6 +1814,11 @@
      1798725286,
      0.0005026,
      "c"
+    ],
+    [
+     1798725586,
+     0.0005026,
+     "c"
     ]
    ]
   },
@@ -1831,7 +1836,7 @@
    "peak_price": 0.002276,
    "trail_armed": false,
    "last_liq": 109417.75,
-   "last_seen_epoch": 1798725287.335804,
+   "last_seen_epoch": 1798725587.395816,
    "miss_count": 0,
    "details": {
     "age_d": 23.314238463093837,
@@ -2327,88 +2332,10 @@
      1798725287,
      0.001856,
      "c"
-    ]
-   ]
-  },
-  {
-   "mint": "kYviW4zcJdkZ4ChbCurxr1aZPKCtSgWwLgqceqjpump",
-   "symbol": "AINN",
-   "pair": "8hQmHW8rAgQ9DfkQGJVr7qTr9WgAUG5MazYw3963phL8",
-   "buy_time": "2026-12-31T08:10:07-05:00",
-   "buy_epoch": 1798722607.9164593,
-   "market_price_at_buy": 0.001838,
-   "entry_price": 0.00187476,
-   "amount_usd": 3.0,
-   "qty": 1600.204826217756,
-   "last_price": 0.001582,
-   "peak_price": 0.001838,
-   "trail_armed": false,
-   "last_liq": 104309.14,
-   "last_seen_epoch": 1798725287.763063,
-   "miss_count": 0,
-   "details": {
-    "age_d": 1.3501899191544011,
-    "mcap": 2093057.27904609,
-    "liq": 112486.07,
-    "high_72h": 0.0027538625116351515,
-    "low_12h": 0.000528650014097223,
-    "dip_pct": 80.80332580643874,
-    "signal_close": 0.0017807925572787384,
-    "prev_high": 0.0016788528561098356,
-    "signal_candle": 1798718400,
-    "top10_ex_pools": 16.065020548324984,
-    "lp_locked_pct": 100.0,
-    "market_type": "pump_fun_amm"
-   },
-   "price_history": [
-    [
-     1798722607,
-     0.001838,
-     "b"
     ],
     [
-     1798722887,
-     0.001801,
-     "c"
-    ],
-    [
-     1798723187,
-     0.001706,
-     "c"
-    ],
-    [
-     1798723488,
-     0.001654,
-     "c"
-    ],
-    [
-     1798723787,
-     0.001561,
-     "c"
-    ],
-    [
-     1798724087,
-     0.00162,
-     "c"
-    ],
-    [
-     1798724387,
-     0.001604,
-     "c"
-    ],
-    [
-     1798724687,
-     0.001643,
-     "c"
-    ],
-    [
-     1798724988,
-     0.001619,
-     "c"
-    ],
-    [
-     1798725287,
-     0.001582,
+     1798725587,
+     0.001856,
      "c"
     ]
    ]
@@ -4379,13 +4306,109 @@
    "pnl_pct": -22.854945766553346,
    "exit_reason": "stop_loss_20pct",
    "rug": false
+  },
+  {
+   "mint": "kYviW4zcJdkZ4ChbCurxr1aZPKCtSgWwLgqceqjpump",
+   "symbol": "AINN",
+   "pair": "8hQmHW8rAgQ9DfkQGJVr7qTr9WgAUG5MazYw3963phL8",
+   "buy_time": "2026-12-31T08:10:07-05:00",
+   "buy_epoch": 1798722607.9164593,
+   "market_price_at_buy": 0.001838,
+   "entry_price": 0.00187476,
+   "amount_usd": 3.0,
+   "qty": 1600.204826217756,
+   "last_price": 0.001491,
+   "peak_price": 0.001838,
+   "trail_armed": false,
+   "last_liq": 101328.02,
+   "last_seen_epoch": 1798725587.8232539,
+   "miss_count": 0,
+   "details": {
+    "age_d": 1.3501899191544011,
+    "mcap": 2093057.27904609,
+    "liq": 112486.07,
+    "high_72h": 0.0027538625116351515,
+    "low_12h": 0.000528650014097223,
+    "dip_pct": 80.80332580643874,
+    "signal_close": 0.0017807925572787384,
+    "prev_high": 0.0016788528561098356,
+    "signal_candle": 1798718400,
+    "top10_ex_pools": 16.065020548324984,
+    "lp_locked_pct": 100.0,
+    "market_type": "pump_fun_amm"
+   },
+   "price_history": [
+    [
+     1798722607,
+     0.001838,
+     "b"
+    ],
+    [
+     1798722887,
+     0.001801,
+     "c"
+    ],
+    [
+     1798723187,
+     0.001706,
+     "c"
+    ],
+    [
+     1798723488,
+     0.001654,
+     "c"
+    ],
+    [
+     1798723787,
+     0.001561,
+     "c"
+    ],
+    [
+     1798724087,
+     0.00162,
+     "c"
+    ],
+    [
+     1798724387,
+     0.001604,
+     "c"
+    ],
+    [
+     1798724687,
+     0.001643,
+     "c"
+    ],
+    [
+     1798724988,
+     0.001619,
+     "c"
+    ],
+    [
+     1798725287,
+     0.001582,
+     "c"
+    ],
+    [
+     1798725587,
+     0.001491,
+     "c"
+    ]
+   ],
+   "sell_time": "2026-12-31T08:59:47-05:00",
+   "exit_price": 0.001491,
+   "proceeds_usd": 2.3381872879728602,
+   "pnl_usd": -0.6618127120271398,
+   "pnl_pct": -22.06042373423799,
+   "exit_reason": "stop_loss_20pct",
+   "rug": false
   }
  ],
  "rebuy_cooldowns": {
   "6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh": 1798667470.8912923,
   "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": 1798676170.7209835,
   "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": 1798696053.0518928,
-  "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": 1798706253.0245628
+  "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": 1798706253.0245628,
+  "kYviW4zcJdkZ4ChbCurxr1aZPKCtSgWwLgqceqjpump": 1798725587.8233078
  },
  "evals": {
   "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": 1798722000,
@@ -5139,7 +5162,7 @@
   "DroD1m6wAJXTUoLsXfaUvZrbRmNVVLLXoayFMkvmw3oc": "2026-12-31T08:25:39-05:00"
  },
  "counters": {
-  "cycles": 422,
+  "cycles": 423,
   "scanned": 8719,
   "skipped": 8702,
   "skip_reasons": {
@@ -5161,13 +5184,13 @@
   },
   "passed_not_bought": 9,
   "buys": 8,
-  "sells": 5,
+  "sells": 6,
   "rugs": 0,
   "wins": 0,
   "signals": 41,
   "gt_calls": 1683
  },
- "last_cycle": "2026-12-31T08:54:48-05:00",
+ "last_cycle": "2026-12-31T08:59:47-05:00",
  "pool_cache": {
   "ts": 1798724739.5511165,
   "pools": [
