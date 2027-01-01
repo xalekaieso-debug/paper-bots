@@ -8,10 +8,10 @@
     "qty": "0.02187177"
   },
   "daytrader": {
-    "cash": "889.59916968",
+    "cash": "0E-8",
     "closed_trades": 40,
-    "fees_paid": "115.37017577",
-    "last_entry_date_et": "2026-12-31",
+    "fees_paid": "120.67593625",
+    "last_entry_date_et": "2027-01-01",
     "last_exit_candle": {
       "AAVE-USD": 1798650000,
       "AERO-USD": 1798050600,
@@ -41,9 +41,102 @@
       "ZEC-USD": 1798560000
     },
     "losses": 20,
-    "max_drawdown": "0.11040083032",
+    "max_drawdown": "0.1157065908180041",
     "peak": "1000",
-    "positions": [],
+    "positions": [
+      {
+        "checked_until": 1798813800,
+        "cost": "222.39979228",
+        "entry_price": "37.491",
+        "entry_ts": 1798814054,
+        "entry_utc": "2027-01-01T14:34:14Z",
+        "fee": "1.32644012",
+        "momentum_4h": "0.0635",
+        "price_history": [
+          [
+            1798814054,
+            37.491,
+            37.491,
+            37.491,
+            "b"
+          ]
+        ],
+        "product": "VVV-USD",
+        "qty": "5.89670460",
+        "stop": "36.553725",
+        "strategy": "morning_close",
+        "target": "38.24082"
+      },
+      {
+        "checked_until": 1798813800,
+        "cost": "222.39979242",
+        "entry_price": "2.444",
+        "entry_ts": 1798814054,
+        "entry_utc": "2027-01-01T14:34:14Z",
+        "fee": "1.32644012",
+        "momentum_4h": "0.0273",
+        "price_history": [
+          [
+            1798814054,
+            2.444,
+            2.444,
+            2.444,
+            "b"
+          ]
+        ],
+        "product": "LIGHTER-USD",
+        "qty": "90.45554513",
+        "stop": "2.382900",
+        "strategy": "morning_close",
+        "target": "2.49288"
+      },
+      {
+        "checked_until": 1798813800,
+        "cost": "222.39979242",
+        "entry_price": "2.663",
+        "entry_ts": 1798814054,
+        "entry_utc": "2027-01-01T14:34:14Z",
+        "fee": "1.32644012",
+        "momentum_4h": "0.0247",
+        "price_history": [
+          [
+            1798814054,
+            2.663,
+            2.663,
+            2.663,
+            "b"
+          ]
+        ],
+        "product": "NEAR-USD",
+        "qty": "83.01665501",
+        "stop": "2.596425",
+        "strategy": "morning_close",
+        "target": "2.71626"
+      },
+      {
+        "checked_until": 1798813800,
+        "cost": "222.39979256",
+        "entry_price": "0.12849",
+        "entry_ts": 1798814054,
+        "entry_utc": "2027-01-01T14:34:14Z",
+        "fee": "1.32644012",
+        "momentum_4h": "0.0220",
+        "price_history": [
+          [
+            1798814054,
+            0.12849,
+            0.12849,
+            0.12849,
+            "b"
+          ]
+        ],
+        "product": "ADA-USD",
+        "qty": "1720.54908891",
+        "stop": "0.12527775",
+        "strategy": "morning_close",
+        "target": "0.1310598"
+      }
+    ],
     "realized_pnl": "-110.40083032",
     "wins": 20
   },
@@ -70,14 +163,14 @@
     "max_drawdown": "0.05866129158261799667348091186988649303298",
     "peak": "1104.789487768200000000000000000000000000"
   },
-  "last_cycle_slot": 1798812900,
-  "last_cycle_ts": 1798813154,
+  "last_cycle_slot": 1798813800,
+  "last_cycle_ts": 1798814054,
   "last_history_hour": 1798812000,
   "last_values": {
-    "btc": "1078.4218866012",
-    "daytrader": "889.59916968",
-    "hold": "1074.688682697000000000000000000000000000",
-    "utc": "2027-01-01T14:19:14Z"
+    "btc": "1068.4826981601",
+    "daytrader": "884.2934091819959",
+    "hold": "1064.746101051000000000000000000000000000",
+    "utc": "2027-01-01T14:34:14Z"
   },
   "rules_version": "2026-12-14 fixed",
   "start_ts": 1797952191,
