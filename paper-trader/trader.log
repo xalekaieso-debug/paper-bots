@@ -1505,3 +1505,4 @@
 2027-01-01T09:55:56-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1&duration=6h: <HTTPError 429: 'Too Many Requests'>
 2027-01-01T09:55:56-05:00 discovery error https://api.geckoterminal.com/api/v2/networks/solana/pools?page=1&sort=h24_tx_count_desc: RuntimeError('gt_budget')
 2027-01-01T09:55:56-05:00 cycle 726 done in 46s: {'discovered': 511, 'evaluated': 0, 'scanned': 0, 'skipped': 0, 'signals': 0, 'buys': 0, 'deferred': 30, 'reasons': {}, 'lists_loaded': 5} gt_calls=7 cash=28.720389613028004 open=2
+2027-01-01T10:00:10-05:00 cycle 727 done in 1s: {'discovered': 0, 'evaluated': 0, 'scanned': 0, 'skipped': 0, 'signals': 0, 'buys': 0, 'deferred': 0, 'reasons': {'waiting_for_hour_candle': 1}} gt_calls=0 cash=28.720389613028004 open=2
