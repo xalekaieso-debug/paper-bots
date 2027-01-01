@@ -14,11 +14,11 @@
    "entry_price": 0.000314466,
    "amount_usd": 3.0,
    "qty": 9539.982064833717,
-   "last_price": 0.0002709,
+   "last_price": 0.0002746,
    "peak_price": 0.0003713,
    "trail_armed": false,
-   "last_liq": 52845.29,
-   "last_seen_epoch": 1798808642.6910913,
+   "last_liq": 53249.18,
+   "last_seen_epoch": 1798808942.8073084,
    "miss_count": 0,
    "details": {
     "age_d": 38.00357624611369,
@@ -994,6 +994,11 @@
      1798808642,
      0.0002709,
      "c"
+    ],
+    [
+     1798808942,
+     0.0002746,
+     "c"
     ]
    ]
   },
@@ -1007,11 +1012,11 @@
    "entry_price": 0.00042013799999999997,
    "amount_usd": 3.0,
    "qty": 7140.510974965369,
-   "last_price": 0.0003898,
+   "last_price": 0.0003901,
    "peak_price": 0.0004311,
    "trail_armed": false,
-   "last_liq": 66508.08,
-   "last_seen_epoch": 1798808643.213882,
+   "last_liq": 66583.5,
+   "last_seen_epoch": 1798808943.35931,
    "miss_count": 0,
    "details": {
     "age_d": 26.321464167471838,
@@ -1686,6 +1691,11 @@
     [
      1798808643,
      0.0003898,
+     "c"
+    ],
+    [
+     1798808943,
+     0.0003901,
      "c"
     ]
    ]
@@ -8272,7 +8282,8 @@
   "HH4D2z7SkBtoS2DAwzs1XCwSRWYbk14KNueU1KhmZcEV": 1798808400,
   "BQ48Fub8VJx4ME7XCaG743waxMfynR1c3ykmXtV1EKuD": 1798808400,
   "78pwT58x7Ar7E6941NVJjHCDjHvBpeHiNkR5r2TguYHi": 1798808400,
-  "6RC5taDkUd1L8D31XEjL2j7r7kYUddcAMfBBnw8Y8X2n": 1798808400
+  "6RC5taDkUd1L8D31XEjL2j7r7kYUddcAMfBBnw8Y8X2n": 1798808400,
+  "9AwL5p3KdWN3i6VNmUE9KN5sEe5JvsmSbZwLeTBviT3j": 1798808400
  },
  "coins_seen": {
   "So11111111111111111111111111111111111111112": "2026-12-29T19:37:54-05:00",
@@ -8778,19 +8789,20 @@
   "69LjZUUzxj3Cb3Fxeo1X4QpYEQTboApkhXTysPpbpump": "2027-01-01T07:34:49-05:00",
   "8qhncbyPqQFDWdiJcyydAn8DWMU17Hd1bnxpKvQgPs86": "2027-01-01T07:39:48-05:00",
   "8LFGWRzXgEMW5rFiiZTMr52Byk5S3qUchH5Q2dr4pump": "2027-01-01T08:04:48-05:00",
-  "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": "2027-01-01T08:04:48-05:00"
+  "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": "2027-01-01T08:04:48-05:00",
+  "9SmWsEvN3kAegR51gu2Dv6z5kcVaVD8PPXBVQ4Gipump": "2027-01-01T08:09:49-05:00"
  },
  "counters": {
-  "cycles": 703,
-  "scanned": 18885,
-  "skipped": 18852,
+  "cycles": 704,
+  "scanned": 18886,
+  "skipped": 18853,
   "skip_reasons": {
    "not_memecoin": 115,
    "age_over_60d": 5240,
    "mcap_over_20m": 2809,
-   "age_under_1d": 4753,
-   "mcap_under_250k": 10514,
-   "liquidity_under_50k": 11713,
+   "age_under_1d": 4754,
+   "mcap_under_250k": 10515,
+   "liquidity_under_50k": 11714,
    "no_green_bounce": 253,
    "already_recovered": 6,
    "under_24_hourly_candles": 144,
@@ -8807,9 +8819,9 @@
   "rugs": 0,
   "wins": 1,
   "signals": 68,
-  "gt_calls": 3269
+  "gt_calls": 3276
  },
- "last_cycle": "2027-01-01T08:04:48-05:00",
+ "last_cycle": "2027-01-01T08:09:49-05:00",
  "pool_cache": {
   "ts": 1798789762.3826103,
   "pools": [
@@ -13362,6 +13374,16 @@
     "mcap": 1717.407925,
     "liq": 1403.2377,
     "price": 1.7174079247771405e-06
+   },
+   {
+    "pool": "9AwL5p3KdWN3i6VNmUE9KN5sEe5JvsmSbZwLeTBviT3j",
+    "name": "PEPE / SOL",
+    "base": "9SmWsEvN3kAegR51gu2Dv6z5kcVaVD8PPXBVQ4Gipump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2027-01-01T12:12:41Z",
+    "mcap": 1752.624379698,
+    "liq": 1390.5052,
+    "price": 1.752634448293496e-06
    },
    {
     "pool": "9bpUMpcvWHJU93rBiyEQigZLFgNUkWHRbCvYDbKQFsph",
