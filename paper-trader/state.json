@@ -14,11 +14,11 @@
    "entry_price": 0.000314466,
    "amount_usd": 3.0,
    "qty": 9539.982064833717,
-   "last_price": 0.0002785,
+   "last_price": 0.0002753,
    "peak_price": 0.0003713,
    "trail_armed": false,
-   "last_liq": 53594.49,
-   "last_seen_epoch": 1798807142.695636,
+   "last_liq": 53307.48,
+   "last_seen_epoch": 1798807442.6300597,
    "miss_count": 0,
    "details": {
     "age_d": 38.00357624611369,
@@ -969,6 +969,11 @@
      1798807142,
      0.0002785,
      "c"
+    ],
+    [
+     1798807442,
+     0.0002753,
+     "c"
     ]
    ]
   },
@@ -986,7 +991,7 @@
    "peak_price": 0.0004311,
    "trail_armed": false,
    "last_liq": 67325.43,
-   "last_seen_epoch": 1798807143.2371988,
+   "last_seen_epoch": 1798807443.1586573,
    "miss_count": 0,
    "details": {
     "age_d": 26.321464167471838,
@@ -1635,6 +1640,11 @@
     ],
     [
      1798807143,
+     0.0003981,
+     "c"
+    ],
+    [
+     1798807443,
      0.0003981,
      "c"
     ]
@@ -8729,7 +8739,7 @@
   "8qhncbyPqQFDWdiJcyydAn8DWMU17Hd1bnxpKvQgPs86": "2027-01-01T07:39:48-05:00"
  },
  "counters": {
-  "cycles": 698,
+  "cycles": 699,
   "scanned": 18411,
   "skipped": 18378,
   "skip_reasons": {
@@ -8755,9 +8765,9 @@
   "rugs": 0,
   "wins": 1,
   "signals": 68,
-  "gt_calls": 3234
+  "gt_calls": 3241
  },
- "last_cycle": "2027-01-01T07:39:48-05:00",
+ "last_cycle": "2027-01-01T07:44:48-05:00",
  "pool_cache": {
   "ts": 1798789762.3826103,
   "pools": [
@@ -9548,7 +9558,7 @@
     "quote": "So11111111111111111111111111111111111111112",
     "created": "2025-04-24T21:58:20Z",
     "mcap": 3292236.16290661,
-    "liq": 211159.6389,
+    "liq": 211256.4732,
     "price": 0.003292597730205182
    },
    {
@@ -9682,6 +9692,16 @@
     "price": 0.00010906282720469934
    },
    {
+    "pool": "3MpKRNmDaN7esfCzcLuuAWeVWjXiQ16EHYjWzxGtwovQ",
+    "name": "Mango / SOL",
+    "base": "3ZwcgPZqRaW9pph3DFDU2U4qbZhqNdPwnFDRFNPHSchU",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2027-01-01T09:24:25Z",
+    "mcap": 108637.2842,
+    "liq": 174406.2488,
+    "price": 0.0001092021567078362
+   },
+   {
     "pool": "G8fNZEM1b24zFkKnmnieEoxWVxARqh6GM6FEabf6Feud",
     "name": "US.CUBA / SOL",
     "base": "5gxrbMLcjC5F2uTCCfh9Z6sXPQjn4JbVBeTW6RN6fPTD",
@@ -9700,16 +9720,6 @@
     "mcap": 11970280.0068787,
     "liq": 174338.8736,
     "price": 0.011970280667228324
-   },
-   {
-    "pool": "3MpKRNmDaN7esfCzcLuuAWeVWjXiQ16EHYjWzxGtwovQ",
-    "name": "Mango / SOL",
-    "base": "3ZwcgPZqRaW9pph3DFDU2U4qbZhqNdPwnFDRFNPHSchU",
-    "quote": "So11111111111111111111111111111111111111112",
-    "created": "2027-01-01T09:24:25Z",
-    "mcap": 107157.5187,
-    "liq": 172343.6777,
-    "price": 0.00010785741099020245
    },
    {
     "pool": "GC3hpHmtGRsDVtZg17FVAquAUkVo2vk8Jkbdzp5Cj6ZA",
@@ -10272,6 +10282,16 @@
     "price": 0.0008919805683049828
    },
    {
+    "pool": "4GcrkeUNJmtVJgUEQ2JSFyxJrPxbCzswMRDc6H11x1fF",
+    "name": "SF / SPCX",
+    "base": "Dw6jWCK37paFMkwtN6A3sw8vLHRB3aL6ZCmXMXUg8eSS",
+    "quote": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+    "created": "2027-01-01T00:24:54Z",
+    "mcap": 367260.008083561,
+    "liq": 68779.3252,
+    "price": 0.00037777436396396107
+   },
+   {
     "pool": "BD78xDvYTnxaGBCyttGisNMY6pmz5kdMTuZvDLQiB5mF",
     "name": "ZECT / ZEC",
     "base": "699K4kfFvvbn3yFgEt8UgXLBRrvqT2udut1JLCcKpump",
@@ -10300,16 +10320,6 @@
     "mcap": 475753.828154141,
     "liq": 67201.0139,
     "price": 0.00047576960478057346
-   },
-   {
-    "pool": "4GcrkeUNJmtVJgUEQ2JSFyxJrPxbCzswMRDc6H11x1fF",
-    "name": "SF / SPCX",
-    "base": "Dw6jWCK37paFMkwtN6A3sw8vLHRB3aL6ZCmXMXUg8eSS",
-    "quote": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
-    "created": "2027-01-01T00:24:54Z",
-    "mcap": 366911.146263212,
-    "liq": 66804.9474,
-    "price": 0.0003774151452550196
    },
    {
     "pool": "5UTHSmvUw2azTdNXwRdMZKwR1RTaP1i56hbek2eWDiLL",
@@ -12307,9 +12317,9 @@
     "base": "8qhncbyPqQFDWdiJcyydAn8DWMU17Hd1bnxpKvQgPs86",
     "quote": "So11111111111111111111111111111111111111112",
     "created": "2027-01-01T12:24:31Z",
-    "mcap": 19296.0807185004,
-    "liq": 8038.5234,
-    "price": 1.9302126206001513e-05
+    "mcap": 20027.3822206251,
+    "liq": 8271.3343,
+    "price": 2.003365682997772e-05
    },
    {
     "pool": "Geo68iteQZ93D82ZgXedCLRroMNV7m3QKapFfrqWWBs9",
