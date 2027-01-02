@@ -14,11 +14,11 @@
    "entry_price": 0.0006735059999999999,
    "amount_usd": 3.0,
    "qty": 4454.303302420469,
-   "last_price": 0.0006872,
+   "last_price": 0.0006764,
    "peak_price": 0.0007167,
    "trail_armed": false,
-   "last_liq": 62787.28,
-   "last_seen_epoch": 1798871267.1485136,
+   "last_liq": 62314.98,
+   "last_seen_epoch": 1798871567.0537457,
    "miss_count": 0,
    "details": {
     "age_d": 6.995315097702874,
@@ -479,6 +479,11 @@
      1798871267,
      0.0006872,
      "c"
+    ],
+    [
+     1798871567,
+     0.0006764,
+     "c"
     ]
    ]
   },
@@ -492,11 +497,11 @@
    "entry_price": 0.00059466,
    "amount_usd": 3.0,
    "qty": 5044.899606497831,
-   "last_price": 0.0005768,
+   "last_price": 0.0005767,
    "peak_price": 0.000765,
    "trail_armed": false,
-   "last_liq": 56916.73,
-   "last_seen_epoch": 1798871267.6043615,
+   "last_liq": 56950.36,
+   "last_seen_epoch": 1798871567.5044832,
    "miss_count": 0,
    "details": {
     "age_d": 12.689020814117459,
@@ -886,6 +891,11 @@
     [
      1798871267,
      0.0005768,
+     "c"
+    ],
+    [
+     1798871567,
+     0.0005767,
      "c"
     ]
    ]
@@ -12032,7 +12042,7 @@
   "5VXNhhE4jWPsfT3pEQfKGfC7T31V5FHdk5uA4hz7Zo1N": "2027-01-02T01:14:00-05:00"
  },
  "counters": {
-  "cycles": 914,
+  "cycles": 915,
   "scanned": 28377,
   "skipped": 28330,
   "skip_reasons": {
@@ -12059,11 +12069,11 @@
   "rugs": 0,
   "wins": 1,
   "signals": 102,
-  "gt_calls": 4546
+  "gt_calls": 4554
  },
- "last_cycle": "2027-01-02T01:27:48-05:00",
+ "last_cycle": "2027-01-02T01:33:39-05:00",
  "pool_cache": {
-  "ts": 1798870419.548856,
+  "ts": 1798871619.2571313,
   "pools": [
    {
     "pool": "CoJH6Ch1xax8ikei2km6C8cXFUyQGJrudCsU7aYuwTA1",
@@ -15066,6 +15076,16 @@
     "price": 0.00013731839919370786
    },
    {
+    "pool": "4qp48KpL1gPHHjwMSnJD9BiE8Ar4HWWxKRkW1gPkJXu9",
+    "name": "GROKBOY / SOL",
+    "base": "3uNM6kPk8QKut216se7wpJJ5gVhjycuJtgE5gCjjpump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2027-01-02T05:29:24Z",
+    "mcap": 135419.542877411,
+    "liq": 23999.3009,
+    "price": 0.00014936358632175895
+   },
+   {
     "pool": "E4cPVeSHf5c1pbrXuYSHRKrBKybbhyuCSGbEApySz7it",
     "name": "PNN / SOL",
     "base": "2ALBRvXAjbbSjC8YgfRq117jDUFrvqoajuxgbGQ8pump",
@@ -15454,16 +15474,6 @@
     "mcap": 70669.06065,
     "liq": 17297.2217,
     "price": 7.546443398624041e-05
-   },
-   {
-    "pool": "4qp48KpL1gPHHjwMSnJD9BiE8Ar4HWWxKRkW1gPkJXu9",
-    "name": "GROKBOY / SOL",
-    "base": "3uNM6kPk8QKut216se7wpJJ5gVhjycuJtgE5gCjjpump",
-    "quote": "So11111111111111111111111111111111111111112",
-    "created": "2027-01-02T05:29:24Z",
-    "mcap": 68669.8284835797,
-    "liq": 17246.603,
-    "price": 7.002245916123498e-05
    },
    {
     "pool": "7Xsa3Xy83rkH2bBDo47mScyG8kXCxKyg7D3enyRNQqMa",
@@ -16086,6 +16096,16 @@
     "price": 2.94762678585195e-05
    },
    {
+    "pool": "4ih2usSEJXTbaSMqMtK3uKxQU5YADGtvc3fBcRgicZFV",
+    "name": "KERMIT / SOL",
+    "base": "F7zuCoxhVNgKNfD1FJPmnDSKRXqvnkGFE7r72m7kR9SW",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2027-01-01T16:17:30Z",
+    "mcap": 33665.5018863508,
+    "liq": 10886.5186,
+    "price": 3.378155423501737e-05
+   },
+   {
     "pool": "HJn5MoRVqFqsXrKqZPAVuWSmZTuCtF8zmPC9t3mMUxSG",
     "name": "VIRUS / SOL",
     "base": "GFF3YnAKAoEAgsQQjvSrvYbqQtxFtaE2BXbeHRxepump",
@@ -16114,16 +16134,6 @@
     "mcap": 31985.26147,
     "liq": 10747.1227,
     "price": 3.183373687218842e-05
-   },
-   {
-    "pool": "4ih2usSEJXTbaSMqMtK3uKxQU5YADGtvc3fBcRgicZFV",
-    "name": "KERMIT / SOL",
-    "base": "F7zuCoxhVNgKNfD1FJPmnDSKRXqvnkGFE7r72m7kR9SW",
-    "quote": "So11111111111111111111111111111111111111112",
-    "created": "2027-01-01T16:17:30Z",
-    "mcap": 32061.2546337496,
-    "liq": 10683.6171,
-    "price": 3.208636260050596e-05
    },
    {
     "pool": "GBZRLdK9FqzffRDrV9fY1EyPFosqBnVZ639GCDZ4TLcx",
