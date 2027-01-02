@@ -14,11 +14,11 @@
    "entry_price": 0.0006735059999999999,
    "amount_usd": 3.0,
    "qty": 4454.303302420469,
-   "last_price": 0.0006522,
+   "last_price": 0.0006421,
    "peak_price": 0.0007167,
    "trail_armed": false,
-   "last_liq": 61115.99,
-   "last_seen_epoch": 1798872787.7028403,
+   "last_liq": 60613.16,
+   "last_seen_epoch": 1798873087.6024153,
    "miss_count": 0,
    "details": {
     "age_d": 6.995315097702874,
@@ -509,6 +509,11 @@
      1798872787,
      0.0006522,
      "c"
+    ],
+    [
+     1798873087,
+     0.0006421,
+     "c"
     ]
    ]
   },
@@ -522,11 +527,11 @@
    "entry_price": 0.00059466,
    "amount_usd": 3.0,
    "qty": 5044.899606497831,
-   "last_price": 0.000572,
+   "last_price": 0.0005646,
    "peak_price": 0.000765,
    "trail_armed": false,
-   "last_liq": 56640.55,
-   "last_seen_epoch": 1798872788.1398613,
+   "last_liq": 56265.15,
+   "last_seen_epoch": 1798873088.053681,
    "miss_count": 0,
    "details": {
     "age_d": 12.689020814117459,
@@ -946,6 +951,11 @@
     [
      1798872788,
      0.000572,
+     "c"
+    ],
+    [
+     1798873088,
+     0.0005646,
      "c"
     ]
    ]
@@ -11477,7 +11487,8 @@
   "4ih2usSEJXTbaSMqMtK3uKxQU5YADGtvc3fBcRgicZFV": 1798869600,
   "ZsAR86S8Yoc777HEXdV86CZSYAyLb3JbqdwfkKo8aEd": 1798869600,
   "BL59KarsHKRLdEXYi4dnuKSUFsEuPz9x5z17JsaXHP3D": 1798869600,
-  "8djpmqey4ZcuK6P1zcKzpmr2zvUHqdruAFRt9EDePPwH": 1798869600
+  "8djpmqey4ZcuK6P1zcKzpmr2zvUHqdruAFRt9EDePPwH": 1798869600,
+  "Bjsc512LY6ZAhUNZ5M5jeAnkp1Ba6ZeAByi84kiqkYJE": 1798869600
  },
  "coins_seen": {
   "So11111111111111111111111111111111111111112": "2026-12-29T19:37:54-05:00",
@@ -12096,16 +12107,16 @@
   "5mqwhzbKU6h35fATQSxzpK2eosRkGruP9vFziHwcpump": "2027-01-02T01:53:53-05:00"
  },
  "counters": {
-  "cycles": 920,
-  "scanned": 28379,
-  "skipped": 28332,
+  "cycles": 921,
+  "scanned": 28380,
+  "skipped": 28333,
   "skip_reasons": {
    "not_memecoin": 149,
    "age_over_60d": 7479,
    "mcap_over_20m": 4001,
-   "age_under_1d": 6629,
-   "mcap_under_250k": 16444,
-   "liquidity_under_50k": 18081,
+   "age_under_1d": 6630,
+   "mcap_under_250k": 16445,
+   "liquidity_under_50k": 18082,
    "no_green_bounce": 434,
    "already_recovered": 8,
    "under_24_hourly_candles": 216,
@@ -12123,9 +12134,9 @@
   "rugs": 0,
   "wins": 1,
   "signals": 102,
-  "gt_calls": 4561
+  "gt_calls": 4568
  },
- "last_cycle": "2027-01-02T01:53:53-05:00",
+ "last_cycle": "2027-01-02T01:58:53-05:00",
  "pool_cache": {
   "ts": 1798871619.2571313,
   "pools": [
@@ -13315,9 +13326,9 @@
     "base": "Defd1EA3Sh3apsih6a5cef5pGYR8ADRk46zw2RSZzrmc",
     "quote": "So11111111111111111111111111111111111111112",
     "created": "2027-01-02T04:16:37Z",
-    "mcap": 89888.32982,
-    "liq": 149151.9659,
-    "price": 9.019359093666842e-05
+    "mcap": 91697.92398,
+    "liq": 152000.9462,
+    "price": 9.167486563411578e-05
    },
    {
     "pool": "GKteiYexp351ZDqY2N84vvsS84tQxbywVd2NXfrWx8RN",
@@ -16520,6 +16531,16 @@
     "price": 8.970785370536705e-06
    },
    {
+    "pool": "Bjsc512LY6ZAhUNZ5M5jeAnkp1Ba6ZeAByi84kiqkYJE",
+    "name": "IPG / SOL",
+    "base": "5mqwhzbKU6h35fATQSxzpK2eosRkGruP9vFziHwcpump",
+    "quote": "So11111111111111111111111111111111111111112",
+    "created": "2027-01-02T06:31:37Z",
+    "mcap": 11695.4824803221,
+    "liq": 6347.5545,
+    "price": 1.067554059323662e-05
+   },
+   {
     "pool": "3tMBdoSE63LFSPNaYGrsJ5EafqVLobwsKZL3qU3iMWq5",
     "name": "2027 / SOL",
     "base": "Hmeju3J16Cbx1D6snGFNDGTV32AS9TYPaXyVYHBqpump",
@@ -18258,16 +18279,6 @@
     "mcap": 22854.3220161981,
     "liq": 0.0,
     "price": 2.33843936334904e-05
-   },
-   {
-    "pool": "8djpmqey4ZcuK6P1zcKzpmr2zvUHqdruAFRt9EDePPwH",
-    "name": "IPG / SOL",
-    "base": "5mqwhzbKU6h35fATQSxzpK2eosRkGruP9vFziHwcpump",
-    "quote": "So11111111111111111111111111111111111111112",
-    "created": "2027-01-02T06:19:46Z",
-    "mcap": 23432.1852862347,
-    "liq": 0.0,
-    "price": 2.362687463128995e-05
    }
   ]
  },
